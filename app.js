@@ -1951,6 +1951,56 @@ function serializeResultRowsForComparison(rows, respectOrder = false) {
   return rowSignatures.join(';;');
 }
 
+/**
+ * Analisa erros comuns de sintaxe SQL na query do aluno e retorna dicas claras em português
+ * (em vez de mostrar apenas o "Parse error" técnico em inglês do motor SQL).
+ */
+function diagnoseCommonSqlMistakes(rawSql, engineError) {
+  const tips = [];
+  const text = rawSql || '';
+
+  // 1. Comandos grudados sem espaço (ex: INNERJOIN, LEFTJOIN, GROUPBY, ORDERBY)
+  if (/\bINNERJOIN\b/i.test(text)) {
+    tips.push('Você escreveu "INNERJOIN" tudo junto. Em SQL precisa ter espaço: escreva "INNER JOIN".');
+  }
+  if (/\bLEFTJOIN\b/i.test(text)) {
+    tips.push('Você escreveu "LEFTJOIN" tudo junto. Escreva separado: "LEFT JOIN".');
+  }
+  if (/\bGROUPBY\b/i.test(text)) {
+    tips.push('Você escreveu "GROUPBY" tudo junto. Escreva separado: "GROUP BY".');
+  }
+  if (/\bORDERBY\b/i.test(text)) {
+    tips.push('Você escreveu "ORDERBY" tudo junto. Escreva separado: "ORDER BY".');
+  }
+
+  // 2. Vírgula indevida antes do ON, WHERE, FROM, JOIN ou GROUP BY (ex: INNER JOIN vendas, ON ...)
+  if (/,\s*\b(ON|FROM|WHERE|JOIN|INNER|LEFT|GROUP|HAVING|ORDER)\b/i.test(text)) {
+    tips.push('Há uma vírgula (,) sobrando antes de uma cláusula SQL (como antes do ON, FROM ou WHERE). Remova essa vírgula.');
+  }
+
+  // 3. Nome de tabela no singular quando a tabela real é no plural (ex: vendedor.id_vendedor vs vendedores.id_vendedor)
+  if (/\bvendedor\./i.test(text) && !/\bJOIN\s+\w+\s+(AS\s+)?vendedor\b/i.test(text) && !/\bFROM\s+\w+\s+(AS\s+)?vendedor\b/i.test(text)) {
+    tips.push('O nome da tabela é "vendedores" (no plural), mas foi usado "vendedor.id_vendedor". Use "vendedores.id_vendedor".');
+  }
+  if (/\bvenda\./i.test(text) && !/\bJOIN\s+\w+\s+(AS\s+)?venda\b/i.test(text) && !/\bFROM\s+\w+\s+(AS\s+)?venda\b/i.test(text)) {
+    tips.push('O nome da tabela é "vendas" (no plural), mas foi usado "venda.". Use "vendas.".');
+  }
+  if (/\bapuracao\./i.test(text)) {
+    tips.push('O nome da tabela é "apuracoes" (no plural). Use "apuracoes.".');
+  }
+
+  // 4. Uso de aspas duplas ("PAGO") em vez de aspas simples ('PAGO') em filtro de texto
+  if (/=\s*"[^"]+"/.test(text)) {
+    tips.push('Em SQL padrão, valores de texto no WHERE devem ficar entre aspas simples (ex: \'PAGO\') em vez de aspas duplas ("PAGO").');
+  }
+
+  if (tips.length > 0) {
+    return `Corrija os seguintes detalhes de sintaxe na sua query: ${tips.join(' • ')}`;
+  }
+
+  return `Erro de sintaxe SQL próximo a: ${(engineError || '').replace(/^Parse error on line \d+:\s*/i, '').slice(0, 140)}`;
+}
+
 function executeSqlInBrowserDb(sqlQuery) {
   if (!ensureSplitcInBrowserDatabase()) {
     return {
@@ -1963,7 +2013,11 @@ function executeSqlInBrowserDb(sqlQuery) {
   }
 
   try {
-    const cleaned = (sqlQuery || '').trim().replace(/;+\s*$/, '');
+    // Converte aspas duplas em comparações `= "VALOR"` para aspas simples `= 'VALOR'` para evitar que o motor trate como nome de coluna
+    const cleaned = (sqlQuery || '')
+      .trim()
+      .replace(/;+\s*$/, '')
+      .replace(/(=|<>|!=)\s*"([^"]+)"/g, "$1 '$2'");
     const res = window.alasql(cleaned);
     const rows = Array.isArray(res) ? res : [];
     const columns = rows.length > 0 && typeof rows[0] === 'object' ? Object.keys(rows[0]) : [];
@@ -1975,12 +2029,13 @@ function executeSqlInBrowserDb(sqlQuery) {
       error: null
     };
   } catch (err) {
+    const rawErr = err && err.message ? err.message : String(err);
     return {
       available: true,
       success: false,
       rows: [],
       columns: [],
-      error: err && err.message ? err.message : String(err)
+      error: diagnoseCommonSqlMistakes(sqlQuery, rawErr)
     };
   }
 }
@@ -2131,6 +2186,26 @@ function evaluateQuizAnswer(questionObj, userValue) {
     let matchesReferenceData = null;
 
     if (userExec.available && questionObj.referenceSolution && questionObj.referenceSolution.trim()) {
+      // Verifica se o aluno usou um prefixo de tabela inexistente no ON ou SELECT (ex: vendedor.id_vendedor quando a tabela é vendedores)
+      const tipSingular = diagnoseCommonSqlMistakes(rawCode, '');
+      if (tipSingular.startsWith('Corrija os seguintes detalhes')) {
+        return {
+          passed: false,
+          score: 50,
+          feedback: tipSingular,
+          matchedTokens,
+          missingTokens,
+          sqlExecution: {
+            executed: true,
+            error: tipSingular,
+            rows: userExec.rows,
+            columns: userExec.columns,
+            expectedRows: [],
+            matchesReferenceData: false
+          }
+        };
+      }
+
       refExec = executeSqlInBrowserDb(questionObj.referenceSolution);
       if (refExec.success && refExec.rows.length > 0) {
         const hasOrderBy = /\bORDER\s+BY\b/i.test(questionObj.referenceSolution);
