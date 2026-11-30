@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universidade SplitC — Portal de Capacitação e Certificação</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Oficial Universidade SplitC -->
+      <div class="flex items-center gap-8 flex-1">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img
+            src="logo-universidade-splitc.png"
+            alt="Universidade SplitC"
+            class="h-11 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <!-- Barra de busca clean estilo Udemy com foco Laranja SplitC -->
+        <div class="relative hidden sm:block w-full max-w-md">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderCatalog()"
+            placeholder="Pesquisar cursos (ex: SQL, Excel, Handoff, Comunicação...)"
+            class="w-full rounded-full bg-[#f7f7f7] border border-[#e5e5e5] pl-10 pr-4 py-2 text-xs text-[#242424] placeholder-[#525252] focus:outline-none focus:border-[#f87f06] focus:bg-white focus:ring-2 focus:ring-[#fee5cd] transition"
+          />
+          <svg class="w-4 h-4 text-[#525252] absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Navegação Direita -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="admin.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+          </svg>
+          <span>Admin</span>
+        </a>
+
+        <a href="profile.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+          <span>Meus Broches</span>
+          <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fee5cd] text-[#9b5108]">2</span>
+        </a>
+
+        <a href="profile.html" class="flex items-center gap-2 border border-[#e5e5e5] hover:border-[#f87f06] bg-white px-2.5 py-1.5 rounded-full transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white">
+            VC
+          </div>
+          <span id="navUserName" class="hidden md:inline text-xs font-semibold text-[#190d01] pr-1">Vinícius Colaborador</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ======================================================================= -->
+    <!-- CARROSSEL DE 3 BANNERS COM TAMANHO 100% FIXO (Engenharia, CS & Revenue) -->
+    <!-- Todos os ícones utilizam o padrão oficial Ikonik do site splitc.com.br  -->
+    <!-- ======================================================================= -->
+    <section
+      class="relative rounded-3xl overflow-hidden shadow-lg border border-[#fee5cd] mb-10"
+      onmouseenter="pauseBannerCarousel()"
+      onmouseleave="resumeBannerCarousel()"
+    >
+      <!-- Container de Altura Fixa para impedir qualquer variação de tamanho na transição -->
+      <div class="relative w-full h-[360px] sm:h-[340px]">
+
+        <!-- BANNER 1: ENGENHARIA DE SOFTWARE (Ícone oficial "Integração" Ikonik SplitC) -->
+        <div
+          id="heroSlide0"
+          class="banner-slide absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out opacity-100 z-10 bg-gradient-to-r from-[#190d01] via-[#2b1603] to-[#462302] text-white px-7 sm:px-14 py-6 flex flex-col lg:flex-row items-center justify-between gap-8"
+        >
+          <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#f87f06]/25 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-[#ffa84b]/15 blur-3xl"></div>
+
+          <!-- Texto Esquerda -->
+          <div class="relative z-10 max-w-2xl space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f87f06]/20 border border-[#f87f06]/40 text-[#ffa84b] text-xs font-bold uppercase tracking-wider">
+              <!-- Ícone Oficial "Integração" do site SplitC -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-[#f87f06]">
+                <path d="M9 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 15V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15 12H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 6V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="12" cy="20" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+                <circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+                <circle cx="20" cy="12" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+                <circle cx="12" cy="4" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+              </svg>
+              <span>Trilha Engenharia de Software • Universidade SplitC</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white">
+              Arquitetura, APIs e o motor de cálculo por trás da <span class="text-[#f87f06] underline decoration-[#f87f06]/40 underline-offset-4">SplitC</span>.
+            </h1>
+
+            <p class="text-xs sm:text-sm text-[#fee5cd]/90 leading-relaxed max-w-xl line-clamp-3">
+              Domine nossa stack técnica, performance de banco de dados, segurança e conectores para +500 fontes (ERPs e CRMs). Assista às aulas técnicas, realize a prova e conquiste seu broche de Engenharia.
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                onclick="openCourseModal('proc-dados', 'lessons')"
+                class="px-5 py-2.5 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#f87f06]/30 transition flex items-center gap-2"
+              >
+                <span>Ver trilha de Engenharia</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <a
+                href="#catalogContainer"
+                class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/15 transition"
+              >
+                Explorar todos os cursos
+              </a>
+            </div>
+          </div>
+
+          <!-- Card Visual Direita Fixo -->
+          <div class="relative z-10 hidden lg:flex flex-col justify-between w-80 h-52 shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span class="text-xs font-bold text-[#ffa84b] uppercase tracking-wider flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-[#f87f06]">
+                  <path d="M9 12H6M12 15V18M15 12H18M12 6V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="20" r="2" stroke="currentColor" stroke-width="2"></circle>
+                  <circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="2"></circle>
+                  <circle cx="20" cy="12" r="2" stroke="currentColor" stroke-width="2"></circle>
+                  <circle cx="12" cy="4" r="2" stroke="currentColor" stroke-width="2"></circle>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"></circle>
+                </svg>
+                <span>Engenharia & Produto</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[#f87f06] text-[10px] font-extrabold text-white">TECH</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+              <div class="p-2.5 rounded-xl bg-[#190d01]/70 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Ecossistema</span>
+                <p class="text-xs font-bold text-white mt-0.5">APIs & Webhooks</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#190d01]/70 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Motor SplitC</span>
+                <p class="text-xs font-bold text-[#ffa84b] mt-0.5">Regras & Cálculo</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#190d01]/70 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Confiabilidade</span>
+                <p class="text-xs font-bold text-white mt-0.5">QA & Segurança</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#190d01]/70 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Certificação</span>
+                <p class="text-xs font-bold text-emerald-400 mt-0.5">Broche Dev</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BANNER 2: CS & DADOS (Ícone oficial "Regras e cálculos" Ikonik SplitC) -->
+        <div
+          id="heroSlide1"
+          class="banner-slide absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out opacity-0 pointer-events-none z-0 bg-gradient-to-r from-[#fff7f0] via-[#fee5cd]/75 to-[#fff7f0] text-[#190d01] px-7 sm:px-14 py-6 flex flex-col lg:flex-row items-center justify-between gap-8"
+        >
+          <!-- Texto Esquerda -->
+          <div class="relative z-10 max-w-2xl space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f87f06] text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+              <!-- Ícone Oficial "Regras e cálculos" do site SplitC -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-white">
+                <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span>Trilha CS & Dados • SQL, BigQuery e Implantação</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-[#190d01]">
+              Excelência em <span class="text-[#f87f06]">Dados, SQL e Sucesso do Cliente</span> nas apurações.
+            </h2>
+
+            <p class="text-xs sm:text-sm text-[#525252] leading-relaxed max-w-xl line-clamp-3">
+              Capacitação completa para times de CS, Implantação e Dados: domine consultas no <strong class="text-[#190d01]">BigQuery (SQL 1 ao 5)</strong>, migração de planilhas Excel para a SplitC e atendimento consultivo em ciclos de comissão.
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                onclick="openCourseModal('dados-sql-1', 'lessons')"
+                class="px-5 py-2.5 rounded-full bg-[#190d01] hover:bg-[#3b3b3b] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2"
+              >
+                <span>Começar por SQL 1 & BigQuery</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button
+                onclick="openCourseModal('com-cliente', 'lessons')"
+                class="px-4 py-2.5 rounded-full bg-white hover:bg-[#fee5cd]/60 text-[#190d01] font-semibold text-xs sm:text-sm border border-[#fccc9c] transition"
+              >
+                Comunicação com Cliente
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Visual Direita Fixo -->
+          <div class="relative z-10 hidden lg:flex flex-col justify-between w-80 h-52 shrink-0 bg-white border border-[#fccc9c] rounded-2xl p-5 shadow-md">
+            <div class="flex items-center justify-between border-b border-[#fee5cd] pb-2.5">
+              <span class="text-xs font-bold text-[#9b5108] uppercase tracking-wider flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-[#f87f06]">
+                  <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <span>Especialista CS & Dados</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[#fee5cd] text-[10px] font-extrabold text-[#9b5108]">CS • DATA</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+              <div class="p-2.5 rounded-xl bg-[#fff7f0] border border-[#fee5cd]">
+                <span class="text-[10px] text-[#9b5108]">Banco de Dados</span>
+                <p class="text-xs font-bold text-[#190d01] mt-0.5">SQL 1 ao 5 & BQ</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#fff7f0] border border-[#fee5cd]">
+                <span class="text-[10px] text-[#9b5108]">Tratamento</span>
+                <p class="text-xs font-bold text-[#f87f06] mt-0.5">Excel para SplitC</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#fff7f0] border border-[#fee5cd]">
+                <span class="text-[10px] text-[#9b5108]">Atendimento</span>
+                <p class="text-xs font-bold text-[#190d01] mt-0.5">CS Consultivo</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#fff7f0] border border-[#fee5cd]">
+                <span class="text-[10px] text-[#9b5108]">Certificação</span>
+                <p class="text-xs font-bold text-emerald-700 mt-0.5">Broche CS/Data</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BANNER 3: REVENUE & OPERAÇÕES (Ícone oficial "Pagamento" Ikonik SplitC) -->
+        <div
+          id="heroSlide2"
+          class="banner-slide absolute inset-0 w-full h-full transition-opacity duration-500 ease-in-out opacity-0 pointer-events-none z-0 bg-gradient-to-r from-[#242424] via-[#190d01] to-[#cc6805] text-white px-7 sm:px-14 py-6 flex flex-col lg:flex-row items-center justify-between gap-8"
+        >
+          <div class="pointer-events-none absolute -top-20 left-1/2 w-80 h-80 rounded-full bg-[#f87f06]/20 blur-3xl"></div>
+
+          <!-- Texto Esquerda -->
+          <div class="relative z-10 max-w-2xl space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-[#fee5cd] text-xs font-bold uppercase tracking-wider">
+              <!-- Ícone Oficial "Pagamento" do site SplitC -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ffa84b]">
+                <path d="M19 14v1"></path>
+                <path d="M19 21v1"></path>
+                <path d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"></path>
+                <path d="M8 11v-4a4 4 0 1 1 8 0v4"></path>
+                <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path>
+                <path d="M13 21h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10"></path>
+              </svg>
+              <span>Trilha Revenue & Corporativo • Sales, Financeiro & RH</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight tracking-tight text-white">
+              Processos, Handoff e Comunicação para <span class="text-[#ffa84b]">Sales, Financeiro e RH</span>.
+            </h2>
+
+            <p class="text-xs sm:text-sm text-[#fee5cd]/90 leading-relaxed max-w-xl line-clamp-3">
+              Alinhe toda a jornada comercial e corporativa da SplitC: passagem de bastão perfeita entre áreas (Handoff), regras de negócio de remuneração variável, gestão financeira de notas/pagamentos e cultura interna.
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                onclick="openCourseModal('proc-handoff', 'lessons')"
+                class="px-5 py-2.5 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2"
+              >
+                <span>Acessar Processos de Handoff</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <button
+                onclick="openCourseModal('com-corporativa', 'lessons')"
+                class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/15 transition"
+              >
+                Comunicação Corporativa
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Visual Direita Fixo -->
+          <div class="relative z-10 hidden lg:flex flex-col justify-between w-80 h-52 shrink-0 bg-black/30 backdrop-blur-md border border-white/15 rounded-2xl p-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+              <span class="text-xs font-bold text-[#ffa84b] uppercase tracking-wider flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#ffa84b]">
+                  <path d="M19 14v1"></path>
+                  <path d="M19 21v1"></path>
+                  <path d="M21 15h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5"></path>
+                  <path d="M8 11v-4a4 4 0 1 1 8 0v4"></path>
+                  <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path>
+                  <path d="M13 21h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2h10"></path>
+                </svg>
+                <span>Revenue & G&A</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-[#f87f06] text-[10px] font-extrabold text-white">REVENUE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Comercial</span>
+                <p class="text-xs font-bold text-white mt-0.5">Sales & Handoff</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Financeiro</span>
+                <p class="text-xs font-bold text-[#ffa84b] mt-0.5">NFs & Pagamentos</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">People & RH</span>
+                <p class="text-xs font-bold text-white mt-0.5">Cultura & Ritos</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-[10px] text-[#fee5cd]">Certificação</span>
+                <p class="text-xs font-bold text-emerald-400 mt-0.5">Broche Revenue</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Setas Laterais e Indicadores (Dots) dos 3 Banners -->
+      <button
+        onclick="prevBannerSlide()"
+        class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#190d01] shadow-md border border-[#e5e5e5] flex items-center justify-center transition"
+        aria-label="Banner anterior"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button
+        onclick="nextBannerSlide()"
+        class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#190d01] shadow-md border border-[#e5e5e5] flex items-center justify-center transition"
+        aria-label="Próximo banner"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Bolinhas de paginação dos 3 banners (Engenharia, CS/Dados, Revenue) -->
+      <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/35 backdrop-blur-sm px-3.5 py-1.5 rounded-full">
+        <button
+          id="bannerDot0"
+          onclick="goToBannerSlide(0)"
+          class="w-6 h-2 rounded-full bg-[#f87f06] transition-all"
+          title="Engenharia de Software"
+          aria-label="Banner Engenharia de Software"
+        ></button>
+        <button
+          id="bannerDot1"
+          onclick="goToBannerSlide(1)"
+          class="w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all"
+          title="CS (Dados)"
+          aria-label="Banner CS (Dados)"
+        ></button>
+        <button
+          id="bannerDot2"
+          onclick="goToBannerSlide(2)"
+          class="w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all"
+          title="Revenue (Sales, Financeiro, RH)"
+          aria-label="Banner Revenue"
+        ></button>
+      </div>
+    </section>
+
+    <!-- Cabeçalho Centralizado da Coleção de Cursos (Estilo Site Oficial SplitC com Degradê #f87f06, #f7a205, #ff5e69) -->
+    <div class="mb-6 text-center max-w-3xl mx-auto space-y-2.5">
+      <span class="block text-xs font-bold uppercase tracking-widest text-[#f87f06]">
+        UNIVERSIDADE SPLITC
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#190d01] tracking-tight">
+        Explore a <span class="bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] bg-clip-text text-transparent">coleção de cursos</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-[#525252] leading-relaxed max-w-2xl mx-auto">
+        Capacitação prática em dados, SQL, BigQuery, comunicação e processos internos para automatizar e escalar nossa operação de remuneração variável.
+      </p>
+    </div>
+
+    <!-- Barra de Filtros Clean Centralizada com Fundo Branco e Dropdowns de Múltipla Seleção -->
+    <div id="filterDropdownBar" class="mb-9 relative z-20 flex flex-col items-center">
+      <div class="bg-white border border-[#e5e5e5] rounded-2xl px-5 py-3 shadow-sm inline-flex flex-wrap items-center justify-center gap-2.5">
+        
+        <!-- Apenas o ícone de filtro (sem escrita) -->
+        <div class="flex items-center justify-center pr-1 text-[#f87f06]" title="Filtros">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </div>
+
+        <!-- Container onde os 5 botões de dropdown são renderizados centralizados -->
+        <div id="dropdownButtonsContainer" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+        <!-- Botão limpar (só aparece quando há filtro selecionado) -->
+        <button
+          id="clearFiltersBtn"
+          type="button"
+          onclick="clearAllFilters()"
+          class="hidden pl-1 text-xs font-bold text-[#f87f06] hover:text-[#cc6805] transition"
+        >
+          Limpar
+        </button>
+      </div>
+
+      <!-- Linha de pílulas ativas centralizada (aparece apenas quando o colaborador seleciona filtros nos dropdowns) -->
+      <div id="activeFilterPillsRow" class="hidden mt-2.5 flex-wrap items-center justify-center gap-1.5 px-1"></div>
+    </div>
+
+    <!-- Lista de Cursos Centralizada (Cards centralizados inclusive na última linha) -->
+    <div id="catalogContainer" class="flex flex-wrap justify-center gap-5"></div>
+
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Cálculo Automático de Remuneração Variável</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil & Broches</a>
+        <a href="login.html" class="hover:text-[#f87f06] font-semibold transition">Login Institucional</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- MODAL DO CURSO: ABA DE CURSO (AULAS + INDICAÇÕES) & ABA DE PROVA     -->
+  <!-- Zero emojis — 100% ícones Ikonik no padrão oficial do site SplitC    -->
+  <!-- =================================================================== -->
+  <div id="courseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#190d01]/65 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-white border border-[#e5e5e5] rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      
+      <!-- Cabeçalho do Modal -->
+      <div class="p-5 sm:p-6 bg-[#fff7f0] border-b border-[#fee5cd] flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalCourseCode" class="px-2.5 py-0.5 rounded text-xs font-bold bg-[#f87f06] text-white">
+              SQL 1
+            </span>
+            <span id="modalCourseLevel" class="text-xs text-[#525252] font-medium">Iniciante • 3h 10m</span>
+            <span id="modalCompletedPill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Broche Conquistado</span>
+            </span>
+          </div>
+          <h2 id="modalCourseTitle" class="text-lg sm:text-xl font-bold text-[#190d01]">Título do Curso</h2>
+        </div>
+
+        <button onclick="closeCourseModal()" class="p-2 rounded-lg bg-white hover:bg-[#fee5cd]/50 text-[#525252] hover:text-[#190d01] border border-[#e5e5e5] transition" aria-label="Fechar modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Abas com Ícones Ikonik SplitC: [Aba de Curso] e [Aba de Prova] -->
+      <div class="px-5 sm:px-6 bg-white border-b border-[#e5e5e5] flex items-center gap-6">
+        <button
+          id="tabBtnLessons"
+          onclick="switchModalTab('lessons')"
+          class="py-3 text-xs sm:text-sm font-bold border-b-2 border-[#f87f06] text-[#f87f06] transition flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <polygon points="10 9 15 12 10 15 10 9"></polygon>
+          </svg>
+          <span>Aba de Curso (Aulas Gravadas & Indicações)</span>
+        </button>
+        <button
+          id="tabBtnExam"
+          onclick="switchModalTab('exam')"
+          class="py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#525252] hover:text-[#190d01] transition flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+          </svg>
+          <span>Aba de Prova (Comprovar & Ganhar Broche)</span>
+        </button>
+      </div>
+
+      <!-- Corpo do Modal -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1 bg-white">
+
+        <!-- ABA 1: CURSO (Aulas Gravadas + Indicações) -->
+        <div id="tabContentLessons" class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Player -->
+            <div class="lg:col-span-2 border border-[#e5e5e5] rounded-xl overflow-hidden flex flex-col justify-between bg-[#f7f7f7]">
+              <div class="aspect-video bg-[#190d01] relative flex flex-col items-center justify-center p-6 text-center group">
+                <div class="w-14 h-14 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-105 cursor-pointer" onclick="toggleSimulatedPlay()">
+                  <svg class="w-6 h-6 ml-0.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <polygon points="8 5 19 12 8 19 8 5"></polygon>
+                  </svg>
+                </div>
+                <span id="playerStatusBadge" class="mt-3 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-[#ffa84b]">
+                  Aula Gravada SplitC • Clique para reproduzir
+                </span>
+                <h4 id="activeLessonTitle" class="mt-2 text-sm sm:text-base font-bold text-white max-w-lg"></h4>
+                <p id="activeLessonVideoSubtitle" class="text-xs text-[#fee5cd]/80 mt-1 max-w-md"></p>
+              </div>
+              <div class="p-4 bg-white border-t border-[#e5e5e5]">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#f87f06]">Resumo & Notas da Aula</span>
+                <p id="activeLessonNotes" class="text-xs text-[#525252] mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Lista de Aulas -->
+            <div class="border border-[#e5e5e5] rounded-xl p-4 flex flex-col justify-between bg-[#fff7f0]/50">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#525252] mb-3">
+                  Conteúdo do Curso
+                </h3>
+                <div id="lessonListContainer" class="space-y-2"></div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#e5e5e5]">
+                <button
+                  onclick="switchModalTab('exam')"
+                  class="w-full py-2.5 px-4 rounded-lg bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <span>Ir para a Prova do Curso</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indicações de Cursos com Ícone Ikonik Oficial -->
+          <div class="border border-[#e5e5e5] rounded-xl p-5 bg-[#fff7f0]/40">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12H6M12 15V18M15 12H18M12 6V9"></path>
+                <circle cx="12" cy="20" r="2"></circle>
+                <circle cx="4" cy="12" r="2"></circle>
+                <circle cx="20" cy="12" r="2"></circle>
+                <circle cx="12" cy="4" r="2"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <h3 class="text-sm font-bold text-[#190d01]">Indicações de Cursos & Materiais Complementares</h3>
+            </div>
+            <p class="text-xs text-[#525252] mt-1">Recomendações selecionadas para aprofundar este tema.</p>
+            <div id="recommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3"></div>
+          </div>
+        </div>
+
+        <!-- ABA 2: PROVA -->
+        <div id="tabContentExam" class="hidden space-y-6">
+          <div class="bg-[#fff7f0] border border-[#fee5cd] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#f87f06]">Mini Prova de Certificação</span>
+              <h3 class="text-sm sm:text-base font-bold text-[#190d01] mt-0.5">Comprove seu conhecimento para receber o Broche</h3>
+              <p class="text-xs text-[#525252] mt-0.5">
+                Acerte pelo menos <strong>2 de 3 questões</strong> para liberar o broche baixável e adicioná-lo ao seu perfil.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="fillCorrectExamAnswers()"
+              class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-lg bg-white hover:bg-[#fee5cd] text-[#9b5108] border border-[#fccc9c] transition flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Marcar Gabarito (Teste)</span>
+            </button>
+          </div>
+
+          <!-- Box de Sucesso com Broche Baixável -->
+          <div id="examSuccessBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-5">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <div id="modalBadgePreview" class="w-40 h-48 shrink-0"></div>
+              <div class="space-y-2.5 text-center md:text-left flex-1">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6"></circle>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                  </svg>
+                  <span>Aprovado! Broche Desbloqueado</span>
+                </span>
+                <h4 id="examResultHeading" class="text-lg font-extrabold text-[#190d01]"></h4>
+                <p id="examResultSubtext" class="text-xs sm:text-sm text-[#525252]"></p>
+                <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                  <button
+                    type="button"
+                    onclick="downloadActiveCourseBadge()"
+                    class="px-4 py-2 rounded-lg bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs transition flex items-center gap-1.5"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Baixar Broche (PNG)</span>
+                  </button>
+                  <a href="profile.html" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-[#242424] font-semibold text-xs border border-[#ccc] transition flex items-center gap-1.5">
+                    <span>Ver no Meu Perfil</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="examFailBox" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-4 text-xs text-rose-700"></div>
+
+          <form id="quizForm" class="space-y-4">
+            <div id="quizQuestionsContainer" class="space-y-4"></div>
+            <div class="pt-2 flex justify-end">
+              <button
+                type="submit"
+                class="px-6 py-2.5 rounded-lg bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs sm:text-sm transition"
+              >
+                Enviar Prova
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    let activeCourse = null;
+    let activeLessonIndex = 0;
+    let isPlayingSimulated = false;
+
+    // Estado dos filtros multi-seleção em dropdowns clean
+    let openDropdownKey = null;
+    let activeFilters = {
+      areas: [],
+      levels: [],
+      examTypes: [],
+      keywords: [],
+      progress: []
+    };
+
+    // --- Controle do Carrossel de 3 Banners no Topo (Engenharia, CS/Dados, Revenue) ---
+    const TOTAL_BANNERS = 3;
+    let currentBannerIndex = 0;
+    let bannerTimer = null;
+
+    function goToBannerSlide(index) {
+      currentBannerIndex = index;
+
+      for (let i = 0; i < TOTAL_BANNERS; i++) {
+        const slide = document.getElementById(`heroSlide${i}`);
+        const dot = document.getElementById(`bannerDot${i}`);
+        if (!slide || !dot) continue;
+
+        if (i === index) {
+          slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+          slide.classList.add('opacity-100', 'z-10');
+          dot.className = 'w-6 h-2 rounded-full bg-[#f87f06] transition-all';
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+          dot.className = 'w-2 h-2 rounded-full bg-white/60 hover:bg-white transition-all';
+        }
+      }
+    }
+
+    function nextBannerSlide() {
+      const next = (currentBannerIndex + 1) % TOTAL_BANNERS;
+      goToBannerSlide(next);
+    }
+
+    function prevBannerSlide() {
+      const prev = (currentBannerIndex - 1 + TOTAL_BANNERS) % TOTAL_BANNERS;
+      goToBannerSlide(prev);
+    }
+
+    function startBannerCarousel() {
+      stopBannerCarousel();
+      bannerTimer = setInterval(nextBannerSlide, 6000);
+    }
+
+    function stopBannerCarousel() {
+      if (bannerTimer) {
+        clearInterval(bannerTimer);
+        bannerTimer = null;
+      }
+    }
+
+    function pauseBannerCarousel() {
+      stopBannerCarousel();
+    }
+
+    function resumeBannerCarousel() {
+      startBannerCarousel();
+    }
+
+    function initHomePage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+      const state = getAppState();
+      document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
+      document.getElementById('navAvatar').textContent = state.avatarSeed || 'VC';
+      document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
+      renderFilterDropdowns();
+      renderCatalog();
+      startBannerCarousel();
+    }
+
+    // Fecha o dropdown ao clicar fora da barra de filtros
+    document.addEventListener('click', function (e) {
+      const bar = document.getElementById('filterDropdownBar');
+      if (openDropdownKey && bar && !bar.contains(e.target)) {
+        openDropdownKey = null;
+        renderFilterDropdowns();
+      }
+    });
+
+    function toggleDropdownMenu(groupKey, event) {
+      if (event) event.stopPropagation();
+      openDropdownKey = openDropdownKey === groupKey ? null : groupKey;
+      renderFilterDropdowns();
+    }
+
+    function toggleFilterOption(groupKey, optionValue, event) {
+      if (event) event.stopPropagation();
+      const list = activeFilters[groupKey] || [];
+      if (list.includes(optionValue)) {
+        activeFilters[groupKey] = list.filter(item => item !== optionValue);
+      } else {
+        activeFilters[groupKey] = [...list, optionValue];
+      }
+      renderFilterDropdowns();
+      renderCatalog();
+    }
+
+    function clearGroupFilter(groupKey, event) {
+      if (event) event.stopPropagation();
+      activeFilters[groupKey] = [];
+      renderFilterDropdowns();
+      renderCatalog();
+    }
+
+    function clearAllFilters() {
+      activeFilters = {
+        areas: [],
+        levels: [],
+        examTypes: [],
+        keywords: [],
+        progress: []
+      };
+      openDropdownKey = null;
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      renderFilterDropdowns();
+      renderCatalog();
+    }
+
+    function getTotalActiveFiltersCount() {
+      return Object.values(activeFilters).reduce((acc, arr) => acc + arr.length, 0);
+    }
+
+    function renderFilterDropdowns() {
+      const container = document.getElementById('dropdownButtonsContainer');
+      const pillsRow = document.getElementById('activeFilterPillsRow');
+      if (!container) return;
+
+      const groupKeys = ['areas', 'levels', 'examTypes', 'keywords', 'progress'];
+
+      container.innerHTML = groupKeys.map(key => {
+        const group = FILTER_GROUPS[key];
+        const selected = activeFilters[key] || [];
+        const isOpen = openDropdownKey === key;
+        const hasSelection = selected.length > 0;
+
+        // Opções internas do dropdown com checkboxes customizados no padrão SplitC
+        const optionsHtml = group.options.map(opt => {
+          const isChecked = selected.includes(opt);
+          return `
+            <button
+              type="button"
+              onclick="toggleFilterOption('${key}', '${opt}', event)"
+              class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium transition flex items-center justify-between gap-3 ${
+                isChecked
+                  ? 'bg-[#fff7f0] text-[#190d01] font-bold'
+                  : 'text-[#3b3b3b] hover:bg-[#f7f7f7]'
+              }"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded border flex items-center justify-center transition ${
+                  isChecked
+                    ? 'bg-[#f87f06] border-[#f87f06] text-white'
+                    : 'bg-white border-[#ccc]'
+                }">
+                  ${
+                    isChecked
+                      ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                      : ''
+                  }
+                </span>
+                <span>${opt}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="relative">
+            <button
+              type="button"
+              onclick="toggleDropdownMenu('${key}', event)"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-2 ${
+                hasSelection
+                  ? 'bg-[#fff7f0] border-[#f87f06] text-[#190d01]'
+                  : isOpen
+                  ? 'bg-white border-[#190d01] text-[#190d01]'
+                  : 'bg-white border-[#e5e5e5] text-[#3b3b3b] hover:border-[#ccc]'
+              }"
+            >
+              <span>${group.label}</span>
+              ${
+                hasSelection
+                  ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-[#f87f06] text-white">${selected.length}</span>`
+                  : ''
+              }
+              <svg class="w-3.5 h-3.5 text-[#525252] transition-transform ${isOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            ${
+              isOpen
+                ? `
+                  <div
+                    onclick="event.stopPropagation()"
+                    class="absolute left-0 mt-2 w-64 bg-white border border-[#e5e5e5] rounded-2xl shadow-xl p-2 z-40"
+                  >
+                    <div class="px-3 py-1.5 border-b border-[#f2f2f2] flex items-center justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-[#525252]">${group.label}</span>
+                      ${
+                        hasSelection
+                          ? `<button type="button" onclick="clearGroupFilter('${key}', event)" class="text-[11px] font-bold text-[#f87f06] hover:text-[#cc6805]">Limpar</button>`
+                          : `<span class="text-[10px] text-[#ababab]">Múltipla escolha</span>`
+                      }
+                    </div>
+                    <div class="max-h-60 overflow-y-auto py-1 space-y-0.5">
+                      ${optionsHtml}
+                    </div>
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      // Renderiza pílulas removíveis abaixo da barra caso haja algum filtro marcado
+      if (pillsRow) {
+        const allSelectedPills = [];
+        groupKeys.forEach(key => {
+          (activeFilters[key] || []).forEach(val => {
+            allSelectedPills.push({ key, val });
+          });
+        });
+
+        if (allSelectedPills.length === 0) {
+          pillsRow.classList.add('hidden');
+          pillsRow.classList.remove('flex');
+          pillsRow.innerHTML = '';
+        } else {
+          pillsRow.classList.remove('hidden');
+          pillsRow.classList.add('flex');
+          pillsRow.innerHTML = allSelectedPills.map(item => `
+            <button
+              type="button"
+              onclick="toggleFilterOption('${item.key}', '${item.val}', event)"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#e5e5e5] hover:border-[#f87f06] text-[11px] font-semibold text-[#190d01] shadow-2xs transition"
+            >
+              <span>${item.val}</span>
+              <svg class="w-3 h-3 text-[#525252] hover:text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          `).join('');
+        }
+      }
+    }
+
+    function renderCatalog() {
+      const state = getAppState();
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const container = document.getElementById('catalogContainer');
+      const countEl = document.getElementById('filterResultCount');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      const filteredCourses = COURSES.filter(c => {
+        const courseKeywords = Array.isArray(c.keywords) ? c.keywords : [];
+        const courseAreas = Array.isArray(c.areas) ? c.areas : [c.area];
+        const courseLevels = Array.isArray(c.levelCodes) ? c.levelCodes : [c.levelCode];
+        const levels = c.levels || [];
+        const completedCount = levels.filter(lvl => state.completedCourses.includes(lvl.id)).length;
+        const examLabel = c.hasExam ? 'Com prova' : 'Sem prova';
+        const progressLabel = completedCount > 0 ? 'Broche conquistado' : 'Em andamento';
+
+        // 1. Filtro por Área de Atuação (CS, Engenharia, Revenue)
+        if (activeFilters.areas.length > 0) {
+          const matchArea = activeFilters.areas.some(a => courseAreas.includes(a));
+          if (!matchArea) return false;
+        }
+
+        // 2. Filtro por Nível (N1 a N6)
+        if (activeFilters.levels.length > 0) {
+          const matchLvl = activeFilters.levels.some(l => courseLevels.includes(l));
+          if (!matchLvl) return false;
+        }
+
+        // 3. Filtro por Avaliação (Com prova / Sem prova)
+        if (activeFilters.examTypes.length > 0) {
+          if (!activeFilters.examTypes.includes(examLabel)) return false;
+        }
+
+        // 4. Filtro por Palavras-chave do Admin
+        if (activeFilters.keywords.length > 0) {
+          const matchKw = activeFilters.keywords.some(kw => courseKeywords.includes(kw));
+          if (!matchKw) return false;
+        }
+
+        // 5. Filtro por Status do Broche
+        if (activeFilters.progress.length > 0) {
+          if (!activeFilters.progress.includes(progressLabel)) return false;
+        }
+
+        // 6. Busca por texto na barra superior
+        if (!query) return true;
+        return (
+          c.title.toLowerCase().includes(query) ||
+          (c.subtitle && c.subtitle.toLowerCase().includes(query)) ||
+          c.topicTag.toLowerCase().includes(query) ||
+          c.summary.toLowerCase().includes(query) ||
+          courseAreas.some(a => a && a.toLowerCase().includes(query)) ||
+          courseKeywords.some(k => k.toLowerCase().includes(query))
+        );
+      });
+
+      const totalFilters = getTotalActiveFiltersCount();
+      if (countEl) {
+        countEl.textContent = `${filteredCourses.length} ${filteredCourses.length === 1 ? 'curso' : 'cursos'}`;
+      }
+      if (clearBtn) {
+        if (totalFilters > 0 || query.length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+
+      if (filteredCourses.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-12 border border-[#e5e5e5] rounded-2xl bg-white space-y-2">
+            <p class="text-sm font-bold text-[#190d01]">Nenhum curso encontrado para a combinação selecionada.</p>
+            <button onclick="clearAllFilters()" class="text-xs font-bold text-[#f87f06] hover:text-[#cc6805] underline">
+              Limpar todos os filtros
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Renderiza cada card usando o template padronizado `renderCourseCardTemplate` (pronto para cadastro automático via Admin)
+      container.innerHTML = filteredCourses
+        .map(course => renderCourseCardTemplate(course, state))
+        .join('');
+    }
+
+    // Redireciona chamadas dos botões dos banners do topo para a página dedicada do curso
+    function openCourseModal(courseId, initialTab = 'lessons') {
+      const mapLegacyId = {
+        'dados-sql-1': 'sql',
+        'dados-excel-splitc': 'excel-splitc'
+      };
+      const targetId = mapLegacyId[courseId] || courseId;
+      window.location.href = `course.html?id=${encodeURIComponent(targetId)}`;
+    }
+
+    initHomePage();
+  </script>
+</body>
+</html>

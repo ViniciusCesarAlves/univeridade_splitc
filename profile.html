@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Perfil & Broches — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Oficial Universidade SplitC -->
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img
+            src="logo-universidade-splitc.png"
+            alt="Universidade SplitC"
+            class="h-11 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <!-- Links Navegação Clean -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition">
+            Coleção de Cursos
+          </a>
+          <a href="profile.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#fff7f0] text-[#190d01] border border-[#fee5cd] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            <span>Meu Perfil & Broches</span>
+            <span id="navBadgeCount" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f87f06] text-white">2</span>
+          </a>
+          <a href="admin.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+            </svg>
+            <span>Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Ações Direita (Botão no padrão oficial do site SplitC) -->
+      <div class="flex items-center gap-3">
+        <a
+          href="index.html"
+          class="group/btn pl-4 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-sm transition flex items-center gap-2"
+        >
+          <span>Explorar Cursos</span>
+          <span class="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </a>
+        <a
+          href="login.html"
+          class="text-xs font-semibold text-[#525252] hover:text-[#190d01] px-3 py-2 rounded-lg hover:bg-[#f7f7f7] transition"
+        >
+          Sair
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Minimalista & Clean do Perfil -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- =================================================================== -->
+    <!-- CARD DE PERFIL MINIMALISTA (SEM SOBREPOSIÇÃO DE TEXTO, ULTRA CLEAN) -->
+    <!-- =================================================================== -->
+    <section class="rounded-3xl bg-white border border-[#e5e5e5] overflow-hidden shadow-xs">
+      
+      <!-- Faixa Superior Minimalista SplitC (Apenas Identidade Visual Suave) -->
+      <div class="h-24 sm:h-28 bg-gradient-to-r from-[#fff7f0] via-[#fee5cd]/65 to-[#fff7f0] border-b border-[#fee5cd] px-6 sm:px-8 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#fee5cd] text-[11px] font-bold uppercase tracking-wider text-[#9b5108] shadow-2xs">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" class="text-[#f87f06]">
+            <path d="M9 12H6M12 15V18M15 12H18M12 6V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="12" cy="20" r="2" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="20" cy="12" r="2" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="12" cy="4" r="2" stroke="currentColor" stroke-width="2"></circle>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"></circle>
+          </svg>
+          <span>Perfil do Colaborador SplitC</span>
+        </div>
+
+        <button
+          type="button"
+          onclick="openEditProfileModal()"
+          class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#fff7f0] text-[#190d01] font-bold text-xs border border-[#e5e5e5] hover:border-[#f87f06] transition flex items-center gap-1.5 shadow-2xs"
+        >
+          <svg class="w-3.5 h-3.5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Editar Perfil</span>
+        </button>
+      </div>
+
+      <!-- Corpo Clean Alinhado (Avatar Redondo + Dados + Métricas) -->
+      <div class="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        
+        <!-- Esquerda: Avatar Redondo Minimalista + Informações -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <div class="relative shrink-0">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-[#f87f06] via-[#f7a205] to-[#ff5e69] shadow-md">
+              <div id="profileAvatarBox" class="w-full h-full rounded-full bg-[#190d01] flex items-center justify-center overflow-hidden border-2 border-white">
+                <img id="profileCustomPhoto" src="" alt="Foto do Colaborador" class="hidden w-full h-full object-cover" />
+                <span id="profileInitials" class="text-2xl sm:text-3xl font-extrabold text-white">VC</span>
+              </div>
+            </div>
+
+            <!-- Botão discreto para trocar foto -->
+            <label
+              for="photoUploadInput"
+              title="Alterar foto de perfil"
+              class="cursor-pointer absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white hover:bg-[#fff7f0] text-[#190d01] border border-[#e5e5e5] shadow flex items-center justify-center transition"
+            >
+              <svg class="w-3.5 h-3.5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </label>
+            <input id="photoUploadInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 id="profileName" class="text-2xl font-bold text-[#190d01] tracking-tight">Vinícius Colaborador</h1>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+                <svg class="w-3 h-3 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Verificado</span>
+              </span>
+            </div>
+            <p id="profileRoleDept" class="text-sm font-semibold text-[#3b3b3b]">
+              Analista de Dados & Operações • Tecnologia & Produto
+            </p>
+            <p id="profileEmail" class="text-xs text-[#525252]">
+              vinicius@splitc.com.br
+            </p>
+            <p id="profileBio" class="text-xs text-[#525252] pt-1 max-w-xl leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Direita: 3 Indicadores Minimalistas -->
+        <div class="grid grid-cols-3 gap-3 sm:w-auto w-full shrink-0">
+          <div class="px-5 py-3.5 rounded-2xl bg-[#fff7f0] border border-[#fee5cd] text-center">
+            <span id="profileStatBadges" class="block text-2xl font-extrabold text-[#f87f06]">2</span>
+            <span class="text-[11px] font-semibold text-[#9b5108]">Broches</span>
+          </div>
+          <div class="px-5 py-3.5 rounded-2xl bg-[#f7f7f7] border border-[#e5e5e5] text-center">
+            <span id="profileStatPending" class="block text-2xl font-extrabold text-[#190d01]">12</span>
+            <span class="text-[11px] font-semibold text-[#525252]">Restantes</span>
+          </div>
+          <div class="px-5 py-3.5 rounded-2xl bg-white border border-[#e5e5e5] text-center">
+            <span id="profileStatRank" class="block text-2xl font-extrabold text-[#190d01]">N2</span>
+            <span class="text-[11px] font-semibold text-[#525252]">Nível Atual</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VITRINE DE BROCHES REDONDOS & MINIMALISTAS                          -->
+    <!-- =================================================================== -->
+    <section class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-1.5">
+        <span class="block text-xs font-bold uppercase tracking-widest text-[#f87f06]">
+          CERTIFICAÇÕES OFICIAIS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#190d01] tracking-tight">
+          Meus <span class="bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] bg-clip-text text-transparent">Broches Conquistados</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#525252]">
+          Broches validados por prova na Universidade SplitC, prontos para download em alta resolução.
+        </p>
+      </div>
+
+      <div id="earnedBadgesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HISTÓRICO CLEAN: CONCLUÍDOS E PRÓXIMOS NÍVEIS                       -->
+    <!-- =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Coluna 1: Certificados Concluídos -->
+      <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#190d01] flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>Níveis Aprovados</span>
+          </h3>
+          <span id="completedListCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">2</span>
+        </div>
+        <div id="completedCoursesList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Coluna 2: Próximos Níveis Recomendados -->
+      <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#190d01] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            <span>Próximos Broches para Conquistar</span>
+          </h3>
+          <a href="index.html" class="text-xs font-bold text-[#f87f06] hover:text-[#cc6805]">Ver todos</a>
+        </div>
+        <div id="pendingCoursesList" class="space-y-2.5"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal Clean para Editar Nome, Cargo e Bio do Perfil -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#190d01]/60 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white border border-[#e5e5e5] rounded-3xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3">
+        <h3 class="text-lg font-bold text-[#190d01]">Editar Perfil</h3>
+        <button onclick="closeEditProfileModal()" class="p-1.5 rounded-lg text-[#525252] hover:text-[#190d01] hover:bg-[#f7f7f7] transition" aria-label="Fechar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editProfileForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1">Nome Completo</label>
+          <input id="editName" type="text" required class="w-full rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1">Cargo / Função</label>
+          <input id="editRole" type="text" required class="w-full rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1">Área / Departamento</label>
+          <input id="editDept" type="text" required class="w-full rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1">Resumo / Bio</label>
+          <textarea id="editBio" rows="3" class="w-full rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:bg-white"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEditProfileModal()" class="px-4 py-2 rounded-full bg-[#f7f7f7] hover:bg-[#e5e5e5] text-xs font-semibold text-[#525252]">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-xs font-bold text-white shadow-sm">
+            Salvar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Perfil Oficial do Colaborador</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-[#f87f06] font-semibold transition">Coleção de Cursos</a>
+        <button onclick="resetDemoState()" class="hover:text-rose-600 font-medium transition">Restaurar Demonstração</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function renderProfilePage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+      const state = getAppState();
+
+      // Foto ou Iniciais
+      const photoEl = document.getElementById('profileCustomPhoto');
+      const initialsEl = document.getElementById('profileInitials');
+      if (state.customPhotoDataUrl) {
+        photoEl.src = state.customPhotoDataUrl;
+        photoEl.classList.remove('hidden');
+        initialsEl.classList.add('hidden');
+      } else {
+        photoEl.classList.add('hidden');
+        initialsEl.classList.remove('hidden');
+        initialsEl.textContent = state.avatarSeed || 'VC';
+      }
+
+      // Textos do Perfil
+      document.getElementById('profileName').textContent = state.name;
+      document.getElementById('profileRoleDept').textContent = `${state.role} • ${state.department}`;
+      document.getElementById('profileEmail').textContent = `${state.email} • Desde ${state.joinedAt}`;
+      document.getElementById('profileBio').textContent = state.bio;
+
+      // Estatísticas baseadas em todos os níveis
+      const allLevels = getAllCourseLevelsFlat();
+      const earnedCourses = allLevels.filter(l => state.completedCourses.includes(l.id));
+      const pendingCourses = allLevels.filter(l => !state.completedCourses.includes(l.id));
+
+      document.getElementById('navBadgeCount').textContent = earnedCourses.length;
+      document.getElementById('profileStatBadges').textContent = earnedCourses.length;
+      document.getElementById('profileStatPending').textContent = pendingCourses.length;
+      document.getElementById('profileStatRank').textContent = `N${Math.min(6, Math.max(1, earnedCourses.length))}`;
+      document.getElementById('completedListCount').textContent = earnedCourses.length;
+
+      // Vitrine Minimalista de Broches Redondos
+      const badgesGrid = document.getElementById('earnedBadgesGrid');
+      if (earnedCourses.length === 0) {
+        badgesGrid.innerHTML = `
+          <div class="col-span-full bg-[#fff7f0] border border-[#fee5cd] rounded-3xl p-8 text-center space-y-3">
+            <p class="text-sm text-[#190d01] font-bold">Você ainda não possui broches desbloqueados.</p>
+            <a href="index.html" class="inline-block px-5 py-2.5 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-xs font-bold text-white">
+              Explorar Cursos e Fazer Prova
+            </a>
+          </div>
+        `;
+      } else {
+        badgesGrid.innerHTML = earnedCourses.map(lvl => {
+          const svgMarkup = getBadgeSvgMarkup(lvl);
+
+          return `
+            <div class="bg-white border border-[#e5e5e5] hover:border-[#fccc9c] hover:shadow-md rounded-3xl p-5 flex flex-col items-center text-center justify-between transition">
+              <!-- Broche Redondo Minimalista -->
+              <div class="w-40 h-40 my-2">
+                ${svgMarkup}
+              </div>
+
+              <div class="space-y-1 w-full mt-2">
+                <h3 class="text-sm font-bold text-[#190d01] line-clamp-1">${lvl.code} — ${lvl.parentCourseTitle || ''}</h3>
+                <p class="text-xs text-[#525252] line-clamp-1">${lvl.title}</p>
+              </div>
+
+              <!-- Botão Minimalista de Download no Padrão Pílula SplitC -->
+              <button
+                type="button"
+                onclick="downloadCourseBadge('${lvl.id}')"
+                class="mt-4 w-full pl-4 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-2xs transition flex items-center justify-between gap-2"
+              >
+                <span>Baixar Broche</span>
+                <span class="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+                  ${SPLITC_ICONS.download('w-3.5 h-3.5 text-white')}
+                </span>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Lista de Níveis Concluídos
+      const completedListEl = document.getElementById('completedCoursesList');
+      completedListEl.innerHTML = earnedCourses.map(lvl => {
+        const date = state.completedDates[lvl.id] || '15/11/2026';
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#fff7f0]/50 border border-[#fee5cd] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold text-white bg-[#f87f06]">${lvl.code}</span>
+                <span class="text-[11px] text-[#9b5108] font-semibold">Concluído em ${date}</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-[#190d01] mt-1 truncate">${lvl.title}</h4>
+            </div>
+            <button
+              type="button"
+              onclick="downloadCourseBadge('${lvl.id}')"
+              class="shrink-0 px-3 py-1.5 rounded-full bg-white hover:bg-[#fee5cd] text-xs font-bold text-[#9b5108] border border-[#fccc9c] transition flex items-center gap-1"
+            >
+              ${SPLITC_ICONS.download('w-3.5 h-3.5 text-[#f87f06]')}
+              <span>PNG</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Lista de Próximos Níveis Disponíveis
+      const pendingListEl = document.getElementById('pendingCoursesList');
+      pendingListEl.innerHTML = pendingCourses.slice(0, 5).map(lvl => `
+        <div class="p-3.5 rounded-2xl bg-[#f7f7f7]/70 border border-[#e5e5e5] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold text-[#9b5108] bg-[#fee5cd]">${lvl.code}</span>
+              <span class="text-[11px] text-[#525252]">${lvl.duration}</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-[#190d01] mt-1 truncate">${lvl.title}</h4>
+          </div>
+          <a
+            href="course.html?id=${encodeURIComponent(lvl.parentCourseId)}&level=${encodeURIComponent(lvl.id)}"
+            class="shrink-0 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#fff7f0] text-[#190d01] hover:text-[#f87f06] text-xs font-bold border border-[#e5e5e5] hover:border-[#f87f06] transition flex items-center gap-1"
+          >
+            <span>Ir</span>
+            ${SPLITC_ICONS.arrowRight('w-3 h-3 text-[#f87f06]')}
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        saveAppState({ customPhotoDataUrl: e.target.result });
+        renderProfilePage();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openEditProfileModal() {
+      const state = getAppState();
+      document.getElementById('editName').value = state.name;
+      document.getElementById('editRole').value = state.role;
+      document.getElementById('editDept').value = state.department;
+      document.getElementById('editBio').value = state.bio;
+
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditProfileModal() {
+      const modal = document.getElementById('editProfileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('editProfileForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('editName').value.trim();
+      const role = document.getElementById('editRole').value.trim();
+      const department = document.getElementById('editDept').value.trim();
+      const bio = document.getElementById('editBio').value.trim();
+
+      const initials = name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(p => p[0].toUpperCase())
+        .join('');
+
+      saveAppState({
+        name: name || 'Colaborador SplitC',
+        role,
+        department,
+        bio,
+        avatarSeed: initials || 'SC'
+      });
+
+      closeEditProfileModal();
+      renderProfilePage();
+    });
+
+    renderProfilePage();
+  </script>
+</body>
+</html>

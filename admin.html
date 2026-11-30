@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alasql@4/dist/alasql.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Oficial Universidade SplitC + Links -->
+      <div class="flex items-center gap-8">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img
+            src="logo-universidade-splitc.png"
+            alt="Universidade SplitC"
+            class="h-11 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition">
+            Coleção de Cursos
+          </a>
+          <a href="profile.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition">
+            Meu Perfil & Broches
+          </a>
+          <a href="admin.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#fff7f0] text-[#190d01] border border-[#fee5cd] flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#f87f06] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+            </svg>
+            <span>Painel Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Ações Direita (Botão no padrão oficial do site SplitC) -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="startNewCourseForm()"
+          class="group/btn pl-4 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-sm transition flex items-center gap-2"
+        >
+          <span>Novo Curso</span>
+          <span class="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+        </button>
+
+        <a
+          href="index.html"
+          class="text-xs font-semibold text-[#190d01] hover:text-[#f87f06] px-4 py-2 rounded-full bg-white hover:bg-[#fff7f0] border border-[#e5e5e5] hover:border-[#f87f06] transition flex items-center gap-1.5"
+        >
+          <span>Ver na Home</span>
+          <svg class="w-3.5 h-3.5 text-[#f87f06] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal do Painel Admin (Minimalista & Clean) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Cabeçalho Centralizado com o Degradê Oficial SplitC -->
+    <div class="text-center max-w-3xl mx-auto space-y-2">
+      <span class="block text-xs font-bold uppercase tracking-widest text-[#f87f06]">
+        GESTÃO DA UNIVERSIDADE SPLITC
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[#190d01] tracking-tight">
+        Painel de <span class="bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] bg-clip-text text-transparent">Administração de Cursos</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-[#525252] leading-relaxed max-w-2xl mx-auto">
+        Cadastre ou edite trilhas, níveis hierárquicos (I, II, III, IV), palavras-chave de filtro e provas. O card ao lado mostra em tempo real como o curso ficará na página inicial.
+      </p>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- SEÇÃO 1: SELETOR CLEAN DE CURSOS CADASTRADOS                            -->
+    <!-- ======================================================================= -->
+    <section class="bg-white border border-[#e5e5e5] rounded-3xl p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12H6M12 15V18M15 12H18M12 6V9"></path>
+              <circle cx="12" cy="20" r="2"></circle>
+              <circle cx="4" cy="12" r="2"></circle>
+              <circle cx="20" cy="12" r="2"></circle>
+              <circle cx="12" cy="4" r="2"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-[#190d01]">Cursos Ativos no Catálogo</h2>
+            <p class="text-xs text-[#525252]">Clique em um curso para editar seus dados ou restaure o catálogo padrão.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetDemoState()"
+          class="px-3.5 py-2 rounded-full bg-white hover:bg-rose-50 text-[#525252] hover:text-rose-700 font-semibold text-xs border border-[#e5e5e5] hover:border-rose-200 transition shrink-0"
+        >
+          Restaurar Catálogo Padrão
+        </button>
+      </div>
+
+      <div id="adminCoursesQuickList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SEÇÃO 2: FORMULÁRIO CLEAN (ESQUERDA) + PREVIEW 100% REAL DO CARD (DIR)  -->
+    <!-- ======================================================================= -->
+    <div id="adminEditorSection" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- COLUNA ESQUERDA (8 Colunas): Formulário Clean com Ícones Ikonik Quadrados Padronizados -->
+      <form id="adminCourseForm" class="lg:col-span-8 space-y-6" novalidate>
+
+        <!-- BLOCO 1: IDENTIFICAÇÃO E CAPA DO CARD -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 id="formModeHeading" class="text-lg font-bold text-[#190d01]">Informações do Bloco do Curso</h3>
+                <p class="text-xs text-[#525252]">Título, código do broche, descrição e identidade visual da capa.</p>
+              </div>
+            </div>
+            <span id="editingBadgeIndicator" class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd] shrink-0">
+              Novo Curso
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Nome do Curso *
+              </label>
+              <input
+                id="fieldTitle"
+                type="text"
+                required
+                oninput="updateLivePreview()"
+                placeholder="Ex: SQL, BigQuery Analytics, Processos de Handoff..."
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Sigla no Broche *
+              </label>
+              <input
+                id="fieldCode"
+                type="text"
+                required
+                oninput="updateLivePreview()"
+                placeholder="Ex: SQL, BQ, COM"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+              Descrição do Card (Até 3 linhas exibidas no catálogo) *
+            </label>
+            <textarea
+              id="fieldSubtitle"
+              rows="2"
+              required
+              oninput="updateLivePreview()"
+              placeholder="Ex: Consultas analíticas, tabelas particionadas e modelagem de dados de comissões no BigQuery da SplitC."
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Time Responsável
+              </label>
+              <input
+                id="fieldInstructor"
+                type="text"
+                oninput="updateLivePreview()"
+                placeholder="Ex: Engenharia de Dados SplitC"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Ícone Oficial SplitC
+              </label>
+              <select
+                id="fieldThumbIcon"
+                onchange="updateLivePreview()"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              >
+                <optgroup label="Dados, BI &amp; Analytics">
+                  <option value="database">Banco de Dados (SQL / BigQuery)</option>
+                  <option value="calculator">Regras &amp; Cálculos (Calculadora)</option>
+                  <option value="spreadsheet">Planilhas &amp; Tabelas (Excel / CSV)</option>
+                  <option value="barChart">Gráfico de Barras (Indicadores / KPIs)</option>
+                  <option value="pieChart">Gráfico de Pizza (Análise de Dados)</option>
+                  <option value="dashboardEye">Dashboards &amp; Visibilidade (CS / BI)</option>
+                  <option value="layers">Camadas &amp; Modelagem (Data Warehouse)</option>
+                </optgroup>
+                <optgroup label="Desenvolvimento &amp; Engenharia">
+                  <option value="integration">Integração &amp; APIs (Nós Conectados)</option>
+                  <option value="codeTerminal">Código &amp; Scripts (Dev / Automação)</option>
+                  <option value="gitBranch">Versionamento &amp; Fluxo Git (Branches)</option>
+                  <option value="cpuChip">Motor de Cálculo &amp; Arquitetura (Chip)</option>
+                  <option value="cloudServer">Cloud &amp; Infraestrutura (Servidores)</option>
+                  <option value="shieldCheck">Segurança, QA &amp; LGPD (Escudo)</option>
+                </optgroup>
+                <optgroup label="Revenue, Comercial, Financeiro &amp; RH">
+                  <option value="paymentLock">Pagamento &amp; Fechamento (Cadeado $)</option>
+                  <option value="trendingUp">Crescimento &amp; Vendas (Curva Revenue)</option>
+                  <option value="targetGoal">Metas &amp; Aceleradores (Alvo Comercial)</option>
+                  <option value="coinsCommission">Comissões &amp; Remuneração Variável</option>
+                  <option value="invoiceDoc">Notas Fiscais &amp; Contratos (Financeiro)</option>
+                  <option value="briefcaseDeal">Negócios &amp; Handoff Comercial</option>
+                  <option value="usersTeam">Pessoas, Equipes &amp; RH (People)</option>
+                  <option value="chat">Comunicação &amp; Cultura (Chat)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Tema da Capa
+              </label>
+              <select
+                id="fieldThumbGradient"
+                onchange="updateLivePreview()"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              >
+                <option value="from-[#190d01] via-[#3a1d04] to-[#f87f06]">SplitC Dark & Laranja (#f87f06)</option>
+                <option value="from-[#242424] via-[#462302] to-[#cc6805]">SplitC Grafite & Âmbar (#cc6805)</option>
+                <option value="from-[#190d01] via-[#2b1806] to-[#ea580c]">SplitC Espresso & Laranja Vivo</option>
+                <option value="from-[#1f2c3d] via-[#2c221E] to-[#f87f06]">SplitC Executivo & Laranja</option>
+                <option value="from-[#190d01] via-[#462302] to-[#fbab5b]">SplitC Bronze & Dourado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 2: FILTROS & PALAVRAS-CHAVE DA BARRA DE DROPDOWNS -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center gap-3 border-b border-[#e5e5e5] pb-4">
+            <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[#190d01]">Filtros e Palavras-Chave do Catálogo</h3>
+              <p class="text-xs text-[#525252]">Defina as áreas e tags que conectam este curso aos dropdowns de filtro da página inicial.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Áreas de Atuação -->
+            <div class="p-4 rounded-2xl bg-white border border-[#e5e5e5] space-y-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#190d01]">Área de Atuação *</span>
+              <div id="adminAreasCheckboxes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Formato de Avaliação -->
+            <div class="p-4 rounded-2xl bg-white border border-[#e5e5e5] space-y-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#190d01]">Avaliação & Prova</span>
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <label class="flex items-center gap-2 text-xs font-semibold text-[#190d01] cursor-pointer">
+                  <input type="radio" name="adminHasExam" value="true" checked onchange="updateLivePreview()" class="w-4 h-4 accent-[#f87f06]" />
+                  <span>Com Prova & Broche</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs font-semibold text-[#525252] cursor-pointer">
+                  <input type="radio" name="adminHasExam" value="false" onchange="updateLivePreview()" class="w-4 h-4 accent-[#f87f06]" />
+                  <span>Sem Prova</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Palavras-Chave -->
+          <div class="p-4 rounded-2xl bg-white border border-[#e5e5e5] space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#190d01]">
+                Palavras-Chave (Dropdown de Filtros)
+              </span>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="newKeywordInput"
+                  type="text"
+                  placeholder="Nova palavra-chave..."
+                  class="rounded-full bg-white border border-[#e5e5e5] px-3 py-1 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+                />
+                <button
+                  type="button"
+                  onclick="addNewCustomKeyword()"
+                  class="px-3.5 py-1 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fee5cd] transition shrink-0"
+                >
+                  + Criar Tag
+                </button>
+              </div>
+            </div>
+
+            <div id="adminKeywordsCheckboxes" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- BLOCO 3: CONTEÚDO DA PÁGINA DEDICADA DO CURSO -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 sm:p-7 space-y-4">
+          <div class="flex items-center gap-3 border-b border-[#e5e5e5] pb-4">
+            <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12C3.8 7.5 7.5 5 12 5C16.5 5 20.2 7.5 22 12C20.2 16.5 16.5 19 12 19C7.5 19 3.8 16.5 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[#190d01]">Página Dedicada do Curso (Plano de Ensino)</h3>
+              <p class="text-xs text-[#525252]">O que o colaborador vai aprender, objetivo na operação da SplitC e pré-requisitos.</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+              O que você vai aprender (1 tópico por linha — ex: SELECT, FROM, JOIN, WHERE, GROUP BY) *
+            </label>
+            <textarea
+              id="fieldWhatYouWillLearn"
+              rows="4"
+              placeholder="Extrair dados com precisão usando SELECT, FROM, WHERE e GROUP BY&#10;Relacionar tabelas com INNER JOIN e LEFT JOIN&#10;Construir análises para apuração de comissão"
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs sm:text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Para que serve na operação da SplitC *
+              </label>
+              <textarea
+                id="fieldPurpose"
+                rows="3"
+                placeholder="Ex: Capacitar colaboradores a consultar e validar dados de comissões com autonomia..."
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs sm:text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+                Requisitos (1 por linha)
+              </label>
+              <textarea
+                id="fieldRequirements"
+                rows="3"
+                placeholder="Acesso ao e-mail institucional @splitc.com.br&#10;Concluir o nível anterior para liberar as aulas do próximo nível"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs sm:text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 4: NÍVEIS HIERÁRQUICOS DO CURSO (I, II, III, IV...) -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-[#190d01]">Níveis Hierárquicos (I, II, III, IV...)</h3>
+                <p class="text-xs text-[#525252]">Configure as aulas gravadas e a prova de cada nível. A hierarquia I → II → III → IV é automática.</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="addNewLevelToBuilder()"
+              class="px-4 py-2 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fee5cd] transition shrink-0 flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5 text-[#f87f06] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Adicionar Nível</span>
+            </button>
+          </div>
+
+          <!-- Abas para alternar entre os Níveis -->
+          <div id="adminLevelTabsBar" class="flex flex-wrap items-center gap-2"></div>
+
+          <!-- Container Clean do Nível Ativo -->
+          <div id="adminActiveLevelEditor" class="p-5 rounded-2xl bg-white border border-[#e5e5e5] space-y-5"></div>
+        </div>
+
+        <!-- Feedback de Salvamento -->
+        <div id="adminSaveFeedback" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm font-bold text-emerald-800 flex items-center justify-between">
+          <span id="adminSaveFeedbackText">Curso salvo com sucesso! O card já está disponível na página inicial.</span>
+          <a href="index.html" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">Ver na Home</a>
+        </div>
+
+        <!-- Botões de Ação do Formulário (Botão Principal Pílula Degradê Oficial SplitC) -->
+        <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            id="btnDeleteCourse"
+            onclick="handleDeleteCurrentCourse()"
+            class="hidden px-5 py-2.5 rounded-full bg-white hover:bg-rose-50 text-rose-600 font-bold text-xs border border-rose-200 transition mr-auto"
+          >
+            Excluir este Curso
+          </button>
+
+          <button
+            type="submit"
+            class="group/btn pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-sm shadow-md transition flex items-center gap-3"
+          >
+            <span>Salvar Curso & Publicar Card</span>
+            <span class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- COLUNA DIREITA (4 Colunas): PREVIEW EM TEMPO REAL DO CARD (LARGURA TOTAL CORRETA) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="border-b border-[#e5e5e5] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#f87f06]">Template Oficial</span>
+              <h3 class="text-base font-bold text-[#190d01]">Preview do Card na Home</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+              Ao Vivo
+            </span>
+          </div>
+
+          <!-- Onde o `renderCourseCardTemplate(draft, state, true)` é injetado com w-full -->
+          <div id="liveCardPreviewContainer" class="w-full"></div>
+
+          <!-- Preview Rápido do Broche Redondo Minimalista do Nível Selecionado -->
+          <div class="pt-5 border-t border-[#e5e5e5] text-center space-y-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-[#525252]">
+              Broche do Nível (<span id="liveBadgeLevelCode" class="text-[#f87f06]">Nível I</span>)
+            </span>
+            <div id="liveBadgePreviewContainer" class="w-36 h-36 mx-auto"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Painel Administrativo de Cursos, Níveis e Provas</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-[#f87f06] font-semibold transition">Coleção de Cursos</a>
+        <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil & Broches</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+    let editingCourseId = null;
+    let selectedAreasInForm = ['CS'];
+    let selectedKeywordsInForm = ['SplitC'];
+    let builderLevels = [];
+    let activeBuilderLevelIndex = 0;
+
+    function createEmptyBuilderLevel(idx) {
+      const roman = ROMAN_NUMERALS[idx] || `${idx + 1}`;
+      const codePrefix = (document.getElementById('fieldCode')?.value || 'BQ').trim().toUpperCase();
+      return {
+        id: `custom-lvl-${Date.now()}-${idx}`,
+        roman,
+        code: `${codePrefix} ${roman}`,
+        levelCode: `N${Math.min(6, idx + 1)}`,
+        title: '',
+        duration: '',
+        badgeTitle: `Certificado ${codePrefix} ${roman}`,
+        badgeColor: '#f87f06',
+        description: '',
+        topics: [],
+        lessons: [
+          {
+            title: '',
+            duration: '',
+            videoUrl: '',
+            videoTitle: '',
+            notes: ''
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Documentação Oficial SplitC',
+            type: 'Material Complementar',
+            url: 'https://suporte.splitc.com.br/',
+            description: 'Referência oficial para aprofundar o estudo deste nível.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '',
+            options: ['', '', '', ''],
+            correctIndex: 0
+          },
+          {
+            type: 'sql_code',
+            question: '',
+            visibleTables: ['apuracoes'],
+            referenceSolution: '',
+            requiredKeywords: []
+          }
+        ]
+      };
+    }
+
+    function initAdminPage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+      renderAdminCoursesQuickList();
+      startNewCourseForm();
+    }
+
+    function renderAdminCoursesQuickList() {
+      const listEl = document.getElementById('adminCoursesQuickList');
+      listEl.innerHTML = COURSES.map(course => {
+        const isEditing = editingCourseId === course.id;
+        const levelsCount = (course.levels || []).length;
+        return `
+          <div class="p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${
+            isEditing
+              ? 'bg-[#fff7f0] border-[#f87f06]'
+              : 'bg-white border-[#e5e5e5] hover:border-[#fccc9c]'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-[#190d01] text-white">${course.code}</span>
+                <span class="text-[11px] font-semibold text-[#9b5108]">${levelsCount} ${levelsCount === 1 ? 'Nível' : 'Níveis'}</span>
+              </div>
+              <h4 class="text-sm font-bold text-[#190d01] mt-1 truncate">${course.title}</h4>
+              <p class="text-[11px] text-[#525252] truncate">${(course.areas || [course.area]).join(', ')}</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="loadCourseIntoEditor('${course.id}')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#fff7f0] text-[#190d01] font-bold text-xs border border-[#e5e5e5] hover:border-[#f87f06] transition"
+              >
+                Editar
+              </button>
+              <a
+                href="course.html?id=${encodeURIComponent(course.id)}"
+                class="px-3 py-1.5 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fee5cd] transition"
+              >
+                Abrir
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAreasAndKeywordsCheckboxes() {
+      // Áreas
+      const areasEl = document.getElementById('adminAreasCheckboxes');
+      areasEl.innerHTML = FILTER_GROUPS.areas.options.map(area => {
+        const isChecked = selectedAreasInForm.includes(area);
+        return `
+          <button
+            type="button"
+            onclick="toggleAdminArea('${area}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+              isChecked
+                ? 'bg-[#f87f06] text-white border-[#f87f06]'
+                : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#fccc9c]'
+            }"
+          >
+            ${
+              isChecked
+                ? `<svg class="w-3 h-3 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : ''
+            }
+            <span>${area}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Palavras-chave
+      const kwEl = document.getElementById('adminKeywordsCheckboxes');
+      kwEl.innerHTML = FILTER_GROUPS.keywords.options.map(kw => {
+        const isChecked = selectedKeywordsInForm.includes(kw);
+        return `
+          <button
+            type="button"
+            onclick="toggleAdminKeyword('${kw}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${
+              isChecked
+                ? 'bg-[#fff7f0] text-[#190d01] border-[#f87f06] font-bold'
+                : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#fccc9c]'
+            }"
+          >
+            ${
+              isChecked
+                ? `<svg class="w-3 h-3 text-[#f87f06] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : ''
+            }
+            <span>${kw}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleAdminArea(area) {
+      if (selectedAreasInForm.includes(area)) {
+        if (selectedAreasInForm.length > 1) {
+          selectedAreasInForm = selectedAreasInForm.filter(a => a !== area);
+        }
+      } else {
+        selectedAreasInForm.push(area);
+      }
+      renderAreasAndKeywordsCheckboxes();
+      updateLivePreview();
+    }
+
+    function toggleAdminKeyword(kw) {
+      if (selectedKeywordsInForm.includes(kw)) {
+        selectedKeywordsInForm = selectedKeywordsInForm.filter(k => k !== kw);
+      } else {
+        selectedKeywordsInForm.push(kw);
+      }
+      renderAreasAndKeywordsCheckboxes();
+      updateLivePreview();
+    }
+
+    function addNewCustomKeyword() {
+      const input = document.getElementById('newKeywordInput');
+      const val = (input.value || '').trim();
+      if (!val) return;
+
+      if (!FILTER_GROUPS.keywords.options.includes(val)) {
+        saveKeywordsToStorage([...FILTER_GROUPS.keywords.options, val]);
+      }
+      if (!selectedKeywordsInForm.includes(val)) {
+        selectedKeywordsInForm.push(val);
+      }
+      input.value = '';
+      renderAreasAndKeywordsCheckboxes();
+      updateLivePreview();
+    }
+
+    function startNewCourseForm() {
+      editingCourseId = null;
+      document.getElementById('formModeHeading').textContent = 'Informações do Bloco do Curso';
+      document.getElementById('editingBadgeIndicator').textContent = 'Novo Curso';
+      document.getElementById('btnDeleteCourse').classList.add('hidden');
+      document.getElementById('adminSaveFeedback').classList.add('hidden');
+
+      // Campos iniciam vazios (os textos de exemplo ficam apenas no placeholder)
+      document.getElementById('fieldTitle').value = '';
+      document.getElementById('fieldCode').value = '';
+      document.getElementById('fieldSubtitle').value = '';
+      document.getElementById('fieldInstructor').value = '';
+      document.getElementById('fieldThumbIcon').value = 'database';
+      document.getElementById('fieldThumbGradient').value = 'from-[#190d01] via-[#3a1d04] to-[#f87f06]';
+
+      selectedAreasInForm = ['CS'];
+      selectedKeywordsInForm = ['SplitC'];
+
+      document.getElementById('fieldWhatYouWillLearn').value = '';
+      document.getElementById('fieldPurpose').value = '';
+      document.getElementById('fieldRequirements').value = '';
+
+      builderLevels = [createEmptyBuilderLevel(0), createEmptyBuilderLevel(1)];
+      activeBuilderLevelIndex = 0;
+
+      renderAdminCoursesQuickList();
+      renderAreasAndKeywordsCheckboxes();
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function loadCourseIntoEditor(courseId) {
+      const course = getCourseById(courseId);
+      if (!course) return;
+
+      editingCourseId = course.id;
+      document.getElementById('formModeHeading').textContent = `Editando Curso: ${course.title}`;
+      document.getElementById('editingBadgeIndicator').textContent = `Editando: ${course.code}`;
+      document.getElementById('btnDeleteCourse').classList.remove('hidden');
+      document.getElementById('adminSaveFeedback').classList.add('hidden');
+
+      document.getElementById('fieldTitle').value = course.title || '';
+      document.getElementById('fieldCode').value = course.code || '';
+      document.getElementById('fieldSubtitle').value = course.subtitle || course.summary || '';
+      document.getElementById('fieldInstructor').value = course.instructor || '';
+      document.getElementById('fieldThumbIcon').value = course.thumbIcon || 'database';
+      document.getElementById('fieldThumbGradient').value = course.thumbGradient || 'from-[#190d01] via-[#3a1d04] to-[#f87f06]';
+
+      selectedAreasInForm = Array.isArray(course.areas) && course.areas.length > 0 ? [...course.areas] : [course.area || 'CS'];
+      selectedKeywordsInForm = Array.isArray(course.keywords) ? [...course.keywords] : ['SplitC'];
+
+      const hasExamRadio = document.querySelector(`input[name="adminHasExam"][value="${course.hasExam !== false ? 'true' : 'false'}"]`);
+      if (hasExamRadio) hasExamRadio.checked = true;
+
+      document.getElementById('fieldWhatYouWillLearn').value = (course.whatYouWillLearn || []).join('\n');
+      document.getElementById('fieldPurpose').value = course.purpose || course.summary || '';
+      document.getElementById('fieldRequirements').value = (course.requirements || []).join('\n');
+
+      builderLevels = JSON.parse(JSON.stringify(course.levels || [createEmptyBuilderLevel(0)]));
+      activeBuilderLevelIndex = 0;
+
+      renderAdminCoursesQuickList();
+      renderAreasAndKeywordsCheckboxes();
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function addNewLevelToBuilder() {
+      syncCurrentBuilderLevelFromInputs();
+      const nextIdx = builderLevels.length;
+      builderLevels.push(createEmptyBuilderLevel(nextIdx));
+      activeBuilderLevelIndex = nextIdx;
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function removeBuilderLevel(idx) {
+      if (builderLevels.length <= 1) return;
+      builderLevels.splice(idx, 1);
+      builderLevels.forEach((lvl, i) => {
+        lvl.roman = ROMAN_NUMERALS[i] || `${i + 1}`;
+      });
+      activeBuilderLevelIndex = Math.max(0, activeBuilderLevelIndex - 1);
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function selectBuilderLevelTab(idx) {
+      syncCurrentBuilderLevelFromInputs();
+      activeBuilderLevelIndex = idx;
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function renderBuilderLevelsUI() {
+      const tabsBar = document.getElementById('adminLevelTabsBar');
+      const editorEl = document.getElementById('adminActiveLevelEditor');
+
+      tabsBar.innerHTML = builderLevels.map((lvl, idx) => {
+        const isActive = idx === activeBuilderLevelIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectBuilderLevelTab(${idx})"
+            class="px-4 py-2 rounded-full text-xs font-bold border transition flex items-center gap-2 ${
+              isActive
+                ? 'bg-[#f87f06] text-white border-[#f87f06] shadow-2xs'
+                : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#fccc9c]'
+            }"
+          >
+            <span>Nível ${lvl.roman} (${lvl.levelCode})</span>
+          </button>
+        `;
+      }).join('');
+
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl) return;
+
+      const lessonsHtml = (lvl.lessons || []).map((les, lIdx) => {
+        const ytEmbed = getYoutubeEmbedUrl(les.videoUrl);
+        const hasLocalFile = Boolean(les.videoFileName);
+
+        return `
+        <div class="p-4 rounded-2xl bg-[#fff7f0]/40 border border-[#fee5cd] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#9b5108]">Aula Gravada #${lIdx + 1}</span>
+              ${
+                ytEmbed
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">YouTube Vinculado</span>`
+                  : hasLocalFile
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff7f0] text-[#f87f06] border border-[#fccc9c]">Arquivo: ${les.videoFileName}</span>`
+                  : ''
+              }
+            </div>
+            ${
+              lvl.lessons.length > 1
+                ? `<button type="button" onclick="removeLessonFromActiveLevel(${lIdx})" class="text-[11px] font-bold text-rose-600 hover:underline">Remover</button>`
+                : ''
+            }
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <div class="sm:col-span-3">
+              <input
+                type="text"
+                data-lesson-title="${lIdx}"
+                value="${les.title || ''}"
+                oninput="syncCurrentBuilderLevelFromInputs()"
+                placeholder="Título da aula (ex: 1. Consultando Tabelas no BigQuery)"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+              />
+            </div>
+            <div>
+              <input
+                type="text"
+                data-lesson-duration="${lIdx}"
+                value="${les.duration || ''}"
+                oninput="syncCurrentBuilderLevelFromInputs()"
+                placeholder="Ex: 15:00"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+              />
+            </div>
+          </div>
+
+          <!-- Campo de Link do YouTube (Principal) + Opção de Subir Arquivo de Vídeo (.mp4/.webm) -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="relative flex-1">
+              <input
+                type="url"
+                data-lesson-video-url="${lIdx}"
+                value="${les.videoUrl && !les.videoUrl.startsWith('data:') && !les.videoUrl.startsWith('blob:') ? les.videoUrl : ''}"
+                oninput="syncCurrentBuilderLevelFromInputs()"
+                placeholder="Cole o link do vídeo do YouTube (ex: https://www.youtube.com/watch?v=...) ou URL .mp4"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] pl-8 pr-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+              />
+              <svg class="w-4 h-4 text-[#f87f06] absolute left-2.5 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <polygon points="10 9 15 12 10 15 10 9"></polygon>
+              </svg>
+            </div>
+
+            <label class="cursor-pointer shrink-0 px-3.5 py-2 rounded-xl bg-white hover:bg-[#fff7f0] text-[#9b5108] font-bold text-xs border border-[#fccc9c] transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#f87f06] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>${hasLocalFile ? 'Trocar Arquivo' : 'Ou Subir Arquivo'}</span>
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/ogg"
+                class="hidden"
+                onchange="handleLessonVideoFileUpload(${lIdx}, event)"
+              />
+            </label>
+          </div>
+
+          <input
+            type="text"
+            data-lesson-notes="${lIdx}"
+            value="${les.notes || ''}"
+            oninput="syncCurrentBuilderLevelFromInputs()"
+            placeholder="Resumo e notas principais desta aula..."
+            class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#525252] focus:outline-none focus:border-[#f87f06]"
+          />
+        </div>
+      `;
+      }).join('');
+
+      const quizHtml = (lvl.quiz || []).map((q, qIdx) => {
+        const qType = q.type || 'multiple_choice';
+
+        let typeSpecificFieldsHtml = '';
+        if (qType === 'multiple_choice') {
+          typeSpecificFieldsHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${(q.options || ['', '', '', '']).map((opt, oIdx) => `
+                <div class="flex items-center gap-2 bg-white border border-[#e5e5e5] rounded-xl px-2.5 py-1.5">
+                  <input
+                    type="radio"
+                    name="admin_correct_q_${qIdx}"
+                    value="${oIdx}"
+                    ${(q.correctIndex || 0) === oIdx ? 'checked' : ''}
+                    onchange="syncCurrentBuilderLevelFromInputs()"
+                    title="Marcar como resposta correta"
+                    class="w-3.5 h-3.5 shrink-0 accent-[#f87f06]"
+                  />
+                  <input
+                    type="text"
+                    data-quiz-opt="${qIdx}-${oIdx}"
+                    value="${opt}"
+                    oninput="syncCurrentBuilderLevelFromInputs()"
+                    placeholder="Ex: Alternativa ${oIdx + 1}${oIdx === 0 ? ' (Correta)' : ''}"
+                    class="flex-1 bg-transparent text-xs text-[#242424] focus:outline-none"
+                  />
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (qType === 'sql_code') {
+          const selectedTables =
+            Array.isArray(q.visibleTables) && q.visibleTables.length > 0
+              ? q.visibleTables
+              : ['apuracoes'];
+
+          const tableSelectorButtonsHtml = (typeof SPLITC_SQL_SCHEMA_TABLES !== 'undefined' ? SPLITC_SQL_SCHEMA_TABLES : []).map(tbl => {
+            const isSelected = selectedTables.includes(tbl.name);
+            return `
+              <button
+                type="button"
+                onclick="toggleQuestionSqlTable(${qIdx}, '${tbl.name}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition flex items-center gap-1.5 ${
+                  isSelected
+                    ? 'bg-[#f87f06] text-white border-[#f87f06] shadow-2xs'
+                    : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#fccc9c]'
+                }"
+              >
+                ${
+                  isSelected
+                    ? `<svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                    : ''
+                }
+                <span>${tbl.name}</span>
+                <span class="text-[10px] font-sans font-normal ${isSelected ? 'text-[#fff7f0]' : 'text-[#9b5108]'}">(${tbl.rows.length} linhas)</span>
+              </button>
+            `;
+          }).join('');
+
+          const adminRelationalPreviewHtml =
+            typeof renderRelationalDatabaseExplorerHtml === 'function'
+              ? renderRelationalDatabaseExplorerHtml(selectedTables, `admin_q_${qIdx}`)
+              : '';
+
+          typeSpecificFieldsHtml = `
+            <div class="space-y-3 pt-1">
+              <!-- Seletor de Tabelas Relacionais que aparecerão para o Aluno neste Desafio -->
+              <div class="p-3.5 rounded-2xl bg-white border border-[#e5e5e5] space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-[#190d01]">
+                      1. Quais tabelas do Banco Relacional devem aparecer para o aluno neste desafio?
+                    </span>
+                    <span class="text-[11px] text-[#525252]">
+                      Selecione 1 tabela (para consultas simples) ou 2+ tabelas (para desafios com JOIN). O aluno verá as colunas, chaves PK/FK e os dados abaixo.
+                    </span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${tableSelectorButtonsHtml}
+                </div>
+              </div>
+
+              <!-- Preview Exato do Banco Relacional que o Aluno verá na Prova -->
+              <div class="space-y-1.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-[#9b5108]">
+                  Preview Visual do Banco Relacional (Exatamente como aparecerá para o aluno consultar):
+                </span>
+                ${adminRelationalPreviewHtml}
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#9b5108] mb-1">
+                  2. Query SQL Gabarito / Referência (Executada no banco real para comparar o resultado com o do aluno)
+                </label>
+                <textarea
+                  rows="3"
+                  data-quiz-sql-ref="${qIdx}"
+                  oninput="syncCurrentBuilderLevelFromInputs()"
+                  placeholder="Ex: SELECT id_vendedor, SUM(valor_comissao) FROM apuracoes WHERE status = 'APROVADO' GROUP BY id_vendedor;"
+                  class="w-full rounded-xl bg-[#190d01] text-[#ffa84b] font-mono border border-[#e5e5e5] px-3 py-2 text-xs focus:outline-none focus:border-[#f87f06]"
+                >${q.referenceSolution || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[#525252] mb-1">
+                  3. Comandos / Tabelas Obrigatórios na Query do Aluno (separados por vírgula)
+                </label>
+                <input
+                  type="text"
+                  data-quiz-req-kw="${qIdx}"
+                  value="${(q.requiredKeywords || []).join(', ')}"
+                  oninput="syncCurrentBuilderLevelFromInputs()"
+                  placeholder="Ex: SELECT, SUM, FROM, apuracoes, WHERE, GROUP BY"
+                  class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+                />
+              </div>
+            </div>
+          `;
+        } else {
+          typeSpecificFieldsHtml = `
+            <div class="space-y-2 pt-1">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#9b5108] mb-1">
+                Palavras-Chave / Fórmulas Esperadas na Resposta Escrita (separadas por vírgula — avaliadas automaticamente)
+              </label>
+              <input
+                type="text"
+                data-quiz-req-kw="${qIdx}"
+                value="${(q.requiredKeywords || []).join(', ')}"
+                oninput="syncCurrentBuilderLevelFromInputs()"
+                placeholder="Ex: PROCX, SOMASES, Contexto, Objetivo, Prazo"
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+              />
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-[#f7f7f7]/60 border border-[#e5e5e5] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#190d01]">Questão #${qIdx + 1}</span>
+                <select
+                  onchange="changeQuestionTypeInActiveLevel(${qIdx}, this.value)"
+                  class="rounded-full bg-white border border-[#e5e5e5] px-2.5 py-1 text-[11px] font-bold text-[#9b5108] focus:outline-none focus:border-[#f87f06]"
+                >
+                  <option value="multiple_choice" ${qType === 'multiple_choice' ? 'selected' : ''}>Múltipla Escolha</option>
+                  <option value="sql_code" ${qType === 'sql_code' ? 'selected' : ''}>Desafio de Código SQL (Análise Automática)</option>
+                  <option value="open_text" ${qType === 'open_text' ? 'selected' : ''}>Texto Aberto / Fórmula (Análise Automática)</option>
+                </select>
+              </div>
+
+              ${
+                lvl.quiz.length > 1
+                  ? `<button type="button" onclick="removeQuestionFromActiveLevel(${qIdx})" class="text-[11px] font-bold text-rose-600 hover:underline">Remover Questão</button>`
+                  : ''
+              }
+            </div>
+
+            <input
+              type="text"
+              data-quiz-question="${qIdx}"
+              value="${q.question || ''}"
+              oninput="syncCurrentBuilderLevelFromInputs()"
+              placeholder="${
+                qType === 'sql_code'
+                  ? `Ex: ${qIdx + 1}. Escreva uma query SQL que selecione o total de comissões por vendedor na tabela apuracoes:`
+                  : qType === 'open_text'
+                  ? `Ex: ${qIdx + 1}. Explique ou escreva a fórmula utilizada para conciliar duas planilhas:`
+                  : `Ex: ${qIdx + 1}. Qual comando SQL é utilizado para filtrar grupos agregados?`
+              }"
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs font-bold text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+            />
+
+            ${typeSpecificFieldsHtml}
+          </div>
+        `;
+      }).join('');
+
+      editorEl.innerHTML = `
+        <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#f87f06]">
+            Configuração do Nível ${lvl.roman}
+          </span>
+          ${
+            builderLevels.length > 1
+              ? `<button type="button" onclick="removeBuilderLevel(${activeBuilderLevelIndex})" class="text-xs font-bold text-rose-600 hover:underline">Excluir Nível ${lvl.roman}</button>`
+              : ''
+          }
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase text-[#3b3b3b] mb-1">Título do Nível ${lvl.roman}</label>
+            <input
+              id="lvlFieldTitle"
+              type="text"
+              value="${lvl.title || ''}"
+              placeholder="Ex: Nível ${lvl.roman}: Fundamentos e Consultas Base"
+              oninput="syncCurrentBuilderLevelFromInputs()"
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs font-bold text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-[#3b3b3b] mb-1">Filtro (N1 a N6)</label>
+            <select
+              id="lvlFieldCode"
+              onchange="syncCurrentBuilderLevelFromInputs()"
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs font-bold text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+            >
+              ${['N1', 'N2', 'N3', 'N4', 'N5', 'N6'].map(n => `<option value="${n}" ${lvl.levelCode === n ? 'selected' : ''}>${n}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-[#3b3b3b] mb-1">Duração</label>
+            <input
+              id="lvlFieldDuration"
+              type="text"
+              value="${lvl.duration || ''}"
+              placeholder="Ex: 2h 00m"
+              oninput="syncCurrentBuilderLevelFromInputs()"
+              class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-[#3b3b3b] mb-1">Tópicos deste Nível (separados por vírgula)</label>
+          <input
+            id="lvlFieldTopics"
+            type="text"
+            value="${(lvl.topics || []).join(', ')}"
+            oninput="syncCurrentBuilderLevelFromInputs()"
+            placeholder="Ex: SELECT, WHERE, GROUP BY"
+            class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2 text-xs text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+          />
+        </div>
+
+        <!-- Aulas Gravadas deste Nível -->
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#190d01]">Aulas Gravadas do Nível ${lvl.roman}</span>
+            <button
+              type="button"
+              onclick="addLessonToActiveLevel()"
+              class="px-3.5 py-1 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fee5cd] transition"
+            >
+              + Adicionar Aula
+            </button>
+          </div>
+          <div class="space-y-2.5">${lessonsHtml}</div>
+        </div>
+
+        <!-- Questões da Prova deste Nível (Com botões para Adicionar Múltipla Escolha, Desafio SQL ou Texto Aberto) -->
+        <div class="space-y-3 pt-2 border-t border-[#e5e5e5]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="block text-xs font-bold text-[#190d01]">Mini Prova do Nível ${lvl.roman}</span>
+              <span class="text-[11px] text-[#525252]">Adicione questões de múltipla escolha, desafios de query SQL ou respostas escritas com correção automática.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onclick="addQuestionToActiveLevel('multiple_choice')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#fff7f0] text-[#190d01] font-bold text-xs border border-[#e5e5e5] hover:border-[#f87f06] transition"
+              >
+                + Múltipla Escolha
+              </button>
+              <button
+                type="button"
+                onclick="addQuestionToActiveLevel('sql_code')"
+                class="px-3 py-1.5 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fee5cd] transition"
+              >
+                + Desafio SQL
+              </button>
+              <button
+                type="button"
+                onclick="addQuestionToActiveLevel('open_text')"
+                class="px-3 py-1.5 rounded-full bg-white hover:bg-[#fff7f0] text-[#525252] hover:text-[#190d01] font-bold text-xs border border-[#e5e5e5] transition"
+              >
+                + Texto Aberto
+              </button>
+            </div>
+          </div>
+          <div class="space-y-2.5">${quizHtml}</div>
+        </div>
+      `;
+    }
+
+    function addQuestionToActiveLevel(questionType = 'multiple_choice') {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl) return;
+      if (!Array.isArray(lvl.quiz)) lvl.quiz = [];
+
+      if (questionType === 'sql_code') {
+        lvl.quiz.push({
+          type: 'sql_code',
+          question: '',
+          visibleTables: ['apuracoes'],
+          referenceSolution: '',
+          requiredKeywords: []
+        });
+      } else if (questionType === 'open_text') {
+        lvl.quiz.push({
+          type: 'open_text',
+          question: '',
+          requiredKeywords: []
+        });
+      } else {
+        lvl.quiz.push({
+          type: 'multiple_choice',
+          question: '',
+          options: ['', '', '', ''],
+          correctIndex: 0
+        });
+      }
+
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function removeQuestionFromActiveLevel(qIdx) {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl || !Array.isArray(lvl.quiz) || lvl.quiz.length <= 1) return;
+      lvl.quiz.splice(qIdx, 1);
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function changeQuestionTypeInActiveLevel(qIdx, newType) {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl || !lvl.quiz || !lvl.quiz[qIdx]) return;
+
+      const currentQ = lvl.quiz[qIdx];
+      currentQ.type = newType;
+      if (newType === 'multiple_choice' && !Array.isArray(currentQ.options)) {
+        currentQ.options = ['', '', '', ''];
+        currentQ.correctIndex = 0;
+      }
+      if (newType === 'sql_code' && (!Array.isArray(currentQ.visibleTables) || currentQ.visibleTables.length === 0)) {
+        currentQ.visibleTables = ['apuracoes'];
+      }
+      if (!Array.isArray(currentQ.requiredKeywords)) {
+        currentQ.requiredKeywords = [];
+      }
+
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function toggleQuestionSqlTable(qIdx, tableName) {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl || !lvl.quiz || !lvl.quiz[qIdx]) return;
+
+      const q = lvl.quiz[qIdx];
+      if (!Array.isArray(q.visibleTables) || q.visibleTables.length === 0) {
+        q.visibleTables = ['apuracoes'];
+      }
+
+      if (q.visibleTables.includes(tableName)) {
+        if (q.visibleTables.length > 1) {
+          q.visibleTables = q.visibleTables.filter(t => t !== tableName);
+        }
+      } else {
+        q.visibleTables.push(tableName);
+      }
+
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function addLessonToActiveLevel() {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl) return;
+      lvl.lessons.push({
+        title: '',
+        duration: '',
+        videoUrl: '',
+        videoTitle: '',
+        notes: ''
+      });
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function removeLessonFromActiveLevel(lessonIdx) {
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl || lvl.lessons.length <= 1) return;
+      lvl.lessons.splice(lessonIdx, 1);
+      renderBuilderLevelsUI();
+      updateLivePreview();
+    }
+
+    function handleLessonVideoFileUpload(lessonIdx, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      syncCurrentBuilderLevelFromInputs();
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl || !lvl.lessons[lessonIdx]) return;
+
+      const lesson = lvl.lessons[lessonIdx];
+      lesson.videoFileName = file.name;
+
+      // Para arquivos pequenos (<= 4MB), armazena em dataURL para persistir no localStorage;
+      // para arquivos maiores, usa ObjectURL da sessão para rodar direto no navegador
+      if (file.size <= 4 * 1024 * 1024) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          lesson.videoUrl = e.target.result;
+          renderBuilderLevelsUI();
+          updateLivePreview();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        lesson.videoUrl = URL.createObjectURL(file);
+        renderBuilderLevelsUI();
+        updateLivePreview();
+      }
+    }
+
+    function syncCurrentBuilderLevelFromInputs() {
+      const lvl = builderLevels[activeBuilderLevelIndex];
+      if (!lvl) return;
+
+      const codePrefix = (document.getElementById('fieldCode')?.value || 'CURSO').trim().toUpperCase();
+      lvl.code = `${codePrefix} ${lvl.roman}`;
+
+      const titleEl = document.getElementById('lvlFieldTitle');
+      const codeEl = document.getElementById('lvlFieldCode');
+      const durEl = document.getElementById('lvlFieldDuration');
+      const topicsEl = document.getElementById('lvlFieldTopics');
+
+      if (titleEl) lvl.title = titleEl.value;
+      if (codeEl) lvl.levelCode = codeEl.value;
+      if (durEl) lvl.duration = durEl.value;
+      lvl.badgeTitle = `Certificado ${lvl.code}`;
+      if (topicsEl) {
+        lvl.topics = topicsEl.value
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      // Aulas (incluindo Link do YouTube ou URL de Vídeo)
+      (lvl.lessons || []).forEach((les, lIdx) => {
+        const t = document.querySelector(`[data-lesson-title="${lIdx}"]`);
+        const d = document.querySelector(`[data-lesson-duration="${lIdx}"]`);
+        const v = document.querySelector(`[data-lesson-video-url="${lIdx}"]`);
+        const n = document.querySelector(`[data-lesson-notes="${lIdx}"]`);
+        if (t) les.title = t.value;
+        if (d) les.duration = d.value;
+        if (v) {
+          const typedUrl = v.value.trim();
+          if (typedUrl) {
+            les.videoUrl = typedUrl;
+            delete les.videoFileName;
+          } else if (!les.videoFileName) {
+            les.videoUrl = '';
+          }
+        }
+        if (n) {
+          les.notes = n.value;
+          les.videoTitle = n.value.slice(0, 70) || 'Aula gravada SplitC';
+        }
+      });
+
+      // Prova (Múltipla Escolha, Código SQL e Texto Aberto)
+      (lvl.quiz || []).forEach((q, qIdx) => {
+        const qInput = document.querySelector(`[data-quiz-question="${qIdx}"]`);
+        if (qInput) q.question = qInput.value;
+
+        const qType = q.type || 'multiple_choice';
+        if (qType === 'multiple_choice') {
+          const checkedRadio = document.querySelector(`input[name="admin_correct_q_${qIdx}"]:checked`);
+          if (checkedRadio) q.correctIndex = Number(checkedRadio.value);
+
+          if (!Array.isArray(q.options)) q.options = ['', '', '', ''];
+          q.options.forEach((_, oIdx) => {
+            const optInput = document.querySelector(`[data-quiz-opt="${qIdx}-${oIdx}"]`);
+            if (optInput) q.options[oIdx] = optInput.value;
+          });
+        } else {
+          const sqlRef = document.querySelector(`[data-quiz-sql-ref="${qIdx}"]`);
+          if (sqlRef) q.referenceSolution = sqlRef.value;
+
+          const reqKwInput = document.querySelector(`[data-quiz-req-kw="${qIdx}"]`);
+          if (reqKwInput) {
+            q.requiredKeywords = reqKwInput.value
+              .split(',')
+              .map(s => s.trim())
+              .filter(Boolean);
+          }
+        }
+      });
+
+      updateLivePreview();
+    }
+
+    function buildDraftCourseObject() {
+      const rawTitle = (document.getElementById('fieldTitle').value || '').trim();
+      const rawCode = (document.getElementById('fieldCode').value || '').trim().toUpperCase();
+      const rawSubtitle = (document.getElementById('fieldSubtitle').value || '').trim();
+      const rawInstructor = (document.getElementById('fieldInstructor').value || '').trim();
+
+      const title = rawTitle || 'Nome do Curso (Ex: BigQuery)';
+      const code = rawCode || 'SIGLA';
+      const subtitle = rawSubtitle || 'A descrição curta do curso aparecerá aqui em até 3 linhas conforme você digitar no formulário ao lado.';
+      const instructor = rawInstructor || 'Time SplitC';
+      const thumbIcon = document.getElementById('fieldThumbIcon').value || 'database';
+      const thumbGradient = document.getElementById('fieldThumbGradient').value;
+      const hasExam = document.querySelector('input[name="adminHasExam"]:checked')?.value !== 'false';
+
+      const slugId =
+        editingCourseId ||
+        rawTitle
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') ||
+        `curso-${Date.now()}`;
+
+      // Faz uma cópia dos níveis para não preencher os inputs vazios do formulário com texto oficial
+      const clonedLevels = JSON.parse(JSON.stringify(builderLevels)).map((lvl, i) => {
+        const roman = ROMAN_NUMERALS[i] || `${i + 1}`;
+        return {
+          ...lvl,
+          roman,
+          code: `${code} ${roman}`,
+          id: lvl.id && !lvl.id.startsWith('custom-lvl-') ? lvl.id : `${slugId}-nivel-${i + 1}`,
+          title: lvl.title || `Nível ${roman}: ${title}`,
+          duration: lvl.duration || '2h 00m'
+        };
+      });
+
+      const firstRoman = clonedLevels[0] ? clonedLevels[0].roman : 'I';
+      const lastRoman = clonedLevels[clonedLevels.length - 1] ? clonedLevels[clonedLevels.length - 1].roman : 'I';
+      const thumbLabel =
+        clonedLevels.length > 1
+          ? `TRILHA ${code} • ${firstRoman} AO ${lastRoman}`
+          : `CURSO ${code} • NÍVEL ${firstRoman}`;
+
+      const whatYouWillLearn = (document.getElementById('fieldWhatYouWillLearn').value || '')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const requirements = (document.getElementById('fieldRequirements').value || '')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const purpose = (document.getElementById('fieldPurpose').value || subtitle).trim();
+
+      return {
+        id: slugId,
+        code,
+        title,
+        subtitle,
+        summary: subtitle,
+        categoryId: 'dados',
+        area: selectedAreasInForm[0] || 'CS',
+        areas: [...selectedAreasInForm],
+        levelCodes: [...new Set(clonedLevels.map(l => l.levelCode))],
+        hasExam,
+        keywords: [...selectedKeywordsInForm],
+        topicTag: `${title} • ${firstRoman} ao ${lastRoman}`,
+        instructor,
+        thumbGradient,
+        thumbLabel,
+        thumbIcon,
+        whatYouWillLearn: whatYouWillLearn.length > 0 ? whatYouWillLearn : ['Domínio prático do conteúdo aplicado à SplitC'],
+        requirements: requirements.length > 0 ? requirements : ['Acesso institucional @splitc.com.br'],
+        purpose,
+        levels: clonedLevels
+      };
+    }
+
+    function updateLivePreview() {
+      const draft = buildDraftCourseObject();
+      const state = getAppState();
+
+      // Passa `isStandalonePreview = true` para o card ocupar 100% da largura do container de preview sem esmagar!
+      const previewContainer = document.getElementById('liveCardPreviewContainer');
+      if (previewContainer) {
+        previewContainer.innerHTML = renderCourseCardTemplate(draft, state, true);
+      }
+
+      // Renderiza o Broche Redondo Minimalista do nível ativo
+      const activeLvl = draft.levels[activeBuilderLevelIndex] || draft.levels[0];
+      if (activeLvl) {
+        document.getElementById('liveBadgeLevelCode').textContent = activeLvl.code;
+        document.getElementById('liveBadgePreviewContainer').innerHTML = getBadgeSvgMarkup(activeLvl);
+      }
+    }
+
+    document.getElementById('adminCourseForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      syncCurrentBuilderLevelFromInputs();
+      const courseObj = buildDraftCourseObject();
+
+      upsertCourseFromAdmin(courseObj);
+      editingCourseId = courseObj.id;
+
+      renderAdminCoursesQuickList();
+      document.getElementById('editingBadgeIndicator').textContent = `Salvo (${courseObj.code})`;
+      document.getElementById('btnDeleteCourse').classList.remove('hidden');
+
+      const fb = document.getElementById('adminSaveFeedback');
+      document.getElementById('adminSaveFeedbackText').textContent =
+        `Curso "${courseObj.title}" (${courseObj.levels.length} níveis) salvo com sucesso! O card já foi publicado na página inicial.`;
+      fb.classList.remove('hidden');
+      fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    function handleDeleteCurrentCourse() {
+      if (!editingCourseId) return;
+      if (COURSES.length <= 1) {
+        alert('Mantenha pelo menos 1 curso ativo no catálogo.');
+        return;
+      }
+      deleteCourseFromAdmin(editingCourseId);
+      startNewCourseForm();
+    }
+
+    initAdminPage();
+  </script>
+</body>
+</html>

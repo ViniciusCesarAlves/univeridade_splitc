@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso & Níveis — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alasql@4/dist/alasql.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Oficial Universidade SplitC + Voltar ao Catálogo -->
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img
+            src="logo-universidade-splitc.png"
+            alt="Universidade SplitC"
+            class="h-11 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <a
+          href="index.html"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-xs font-bold text-[#9b5108] border border-[#fee5cd] transition"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar para Coleção de Cursos</span>
+        </a>
+      </div>
+
+      <!-- Navegação Direita -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="admin.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+          </svg>
+          <span>Admin</span>
+        </a>
+
+        <a href="profile.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+          <span>Meus Broches</span>
+          <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fee5cd] text-[#9b5108]">2</span>
+        </a>
+
+        <a href="profile.html" class="flex items-center gap-2 border border-[#e5e5e5] hover:border-[#f87f06] bg-white px-2.5 py-1.5 rounded-full transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white">
+            VC
+          </div>
+          <span id="navUserName" class="hidden md:inline text-xs font-semibold text-[#190d01] pr-1">Vinícius Colaborador</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Superior do Curso Selecionado -->
+  <section id="courseHeroBanner" class="bg-gradient-to-r from-[#190d01] via-[#2b1603] to-[#462302] text-white border-b border-[#fee5cd]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <!-- Breadcrumb -->
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[#fee5cd]">
+            <a href="index.html" class="hover:text-white underline underline-offset-4">Coleção de Cursos</a>
+            <span>/</span>
+            <span id="breadcrumbCourseTitle" class="font-bold text-[#ffa84b]">SQL</span>
+            <span id="breadcrumbLevelPart" class="hidden">
+              <span>/</span>
+              <span id="breadcrumbLevelTitle" class="font-bold text-white ml-1">Nível I</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="heroCourseAreaTag" class="px-3 py-1 rounded-full text-xs font-bold bg-[#f87f06] text-white uppercase tracking-wider">
+              CS & ENGENHARIA
+            </span>
+            <span id="heroLevelsCountTag" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-[#fee5cd] border border-white/15">
+              4 Níveis (I ao IV)
+            </span>
+          </div>
+
+          <h1 id="heroCourseTitle" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Curso de SQL
+          </h1>
+          <p id="heroCourseSubtitle" class="text-xs sm:text-sm text-[#fee5cd]/90 leading-relaxed">
+            Subtítulo do curso
+          </p>
+        </div>
+
+        <!-- Resumo de Progresso do Colaborador neste Curso -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 w-full lg:w-80 shrink-0 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#ffa84b]">Seu Progresso na Trilha</span>
+            <span id="heroProgressFraction" class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#f87f06] text-white">1/4</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-black/40 overflow-hidden">
+            <div id="heroProgressBar" class="h-full bg-[#f87f06] transition-all duration-300" style="width: 25%"></div>
+          </div>
+          <p id="heroNextStepHint" class="text-[11px] text-[#fee5cd] leading-snug">
+            Conclua o nível atual ou faça a prova direta para desbloquear os próximos broches.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal: Layout em 2 Colunas (Conteúdo Principal à Esquerda + Níveis I, II, III, IV à Direita) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- =================================================================== -->
+      <!-- COLUNA ESQUERDA (8 colunas): VISÃO GERAL DO CURSO OU PÁGINA DO NÍVEL -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- MODO 1: VISÃO GERAL DO CURSO (O que você vai aprender, Para que serve, Requisitos) -->
+        <div id="courseOverviewSection" class="space-y-8">
+          
+          <!-- Box: O que você vai aprender (Estilo Udemy Clean) -->
+          <div class="bg-white border border-[#e5e5e5] rounded-2xl p-6 sm:p-7 shadow-2xs space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold text-[#190d01]">O que você vai aprender</h2>
+            </div>
+
+            <div id="whatYouWillLearnGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1"></div>
+          </div>
+
+          <!-- Box: Para que serve este curso na SplitC -->
+          <div class="bg-[#fff7f0]/60 border border-[#fee5cd] rounded-2xl p-6 sm:p-7 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-white border border-[#fee5cd] flex items-center justify-center text-[#f87f06]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12C3.8 7.5 7.5 5 12 5C16.5 5 20.2 7.5 22 12C20.2 16.5 16.5 19 12 19C7.5 19 3.8 16.5 2 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-[#190d01]">Para que serve na operação da SplitC</h2>
+            </div>
+            <p id="coursePurposeText" class="text-xs sm:text-sm text-[#3b3b3b] leading-relaxed"></p>
+          </div>
+
+          <!-- Box: Requisitos & Regra de Hierarquia de Níveis -->
+          <div class="bg-white border border-[#e5e5e5] rounded-2xl p-6 sm:p-7 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold text-[#190d01]">Requisitos e Regra de Progressão (Níveis I, II, III, IV)</h2>
+            </div>
+
+            <ul id="courseRequirementsList" class="space-y-2.5 text-xs sm:text-sm text-[#525252]"></ul>
+
+            <!-- Aviso Claro da Exceção da Prova -->
+            <div class="p-4 rounded-xl bg-[#fff7f0] border border-[#fccc9c] flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#f87f06] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+              <div class="text-xs text-[#3b3b3b] leading-relaxed">
+                <strong class="text-[#190d01]">Já conhece o conteúdo de um nível avançado?</strong>
+                Mesmo que as aulas do Nível II, III ou IV estejam bloqueadas pela hierarquia, você pode clicar em <strong>"Fazer Prova Direto"</strong> em qualquer nível ao lado para comprovar seu conhecimento e liberar o broche imediatamente!
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista Expandida de Ementa por Nível -->
+          <div class="space-y-4">
+            <h2 class="text-xl font-bold text-[#190d01]">Ementa completa por Nível</h2>
+            <div id="overviewLevelsBreakdown" class="space-y-3"></div>
+          </div>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- MODO 2: PÁGINA INTERNA DO NÍVEL SELECIONADO (Ex: SQL I, SQL II...)   -->
+        <!-- Possui [Aba de Curso (Aulas & Indicações)] e [Aba de Prova]         -->
+        <!-- =================================================================== -->
+        <div id="levelDetailSection" class="hidden space-y-6">
+          
+          <!-- Barra superior da visualização do Nível -->
+          <div class="bg-white border border-[#e5e5e5] rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="showCourseOverview()"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#9b5108] hover:text-[#f87f06] bg-[#fff7f0] hover:bg-[#fee5cd] px-3 py-1.5 rounded-full border border-[#fee5cd] transition"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Voltar para Visão Geral do Curso</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <span id="levelDetailCodeBadge" class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-[#f87f06] text-white">SQL I</span>
+                <span id="levelDetailDurationBadge" class="px-2.5 py-0.5 rounded text-xs font-semibold bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]">2h 30m</span>
+                <span id="levelDetailStatusPill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span>Broche Conquistado</span>
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <h2 id="levelDetailTitle" class="text-xl sm:text-2xl font-bold text-[#190d01]">Título do Nível</h2>
+              <p id="levelDetailDescription" class="text-xs sm:text-sm text-[#525252] mt-1"></p>
+            </div>
+
+            <!-- Abas do Nível: [1. Ver Curso (Aulas & Indicações)] | [2. Fazer Prova (Sempre Liberada)] -->
+            <div class="pt-2 border-t border-[#e5e5e5] flex flex-wrap items-center gap-4">
+              <button
+                id="levelTabBtnLessons"
+                type="button"
+                onclick="switchLevelTab('lessons')"
+                class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#f87f06] text-white shadow-sm"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <polygon points="10 9 15 12 10 15 10 9"></polygon>
+                </svg>
+                <span>Aba de Curso (Aulas Gravadas & Indicações)</span>
+              </button>
+
+              <button
+                id="levelTabBtnExam"
+                type="button"
+                onclick="switchLevelTab('exam')"
+                class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#fff7f0] text-[#9b5108] hover:bg-[#fee5cd] border border-[#fee5cd]"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+                </svg>
+                <span>Aba de Prova (Liberada • Conquistar Broche)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTEÚDO DA ABA DE CURSO: OU BLOQUEADO PELA HIERARQUIA OU PLAYER DE AULAS -->
+          <div id="levelLessonsWrapper">
+            
+            <!-- Aviso de Bloqueio Hierárquico das Aulas (quando o nível anterior ainda não foi concluído) -->
+            <div id="levelLockedNotice" class="hidden bg-[#fff7f0] border-2 border-[#fccc9c] rounded-2xl p-6 sm:p-8 text-center space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-white border border-[#fee5cd] flex items-center justify-center mx-auto text-[#f87f06] shadow-sm">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <div class="max-w-lg mx-auto space-y-2">
+                <span class="px-3 py-1 rounded-full bg-[#fee5cd] text-[#9b5108] text-xs font-bold uppercase tracking-wider">
+                  Hierarquia de Níveis
+                </span>
+                <h3 id="lockedLevelHeading" class="text-xl font-bold text-[#190d01]">
+                  Para assistir às aulas deste nível, conclua primeiro o nível anterior
+                </h3>
+                <p id="lockedLevelSubtext" class="text-xs sm:text-sm text-[#525252] leading-relaxed">
+                  Na Universidade SplitC os cursos seguem uma sequência pedagógica. Porém, se você já domina este conteúdo, pode fazer a prova deste nível agora mesmo sem assistir às aulas!
+                </p>
+              </div>
+              <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  id="btnGoToPrevLevel"
+                  type="button"
+                  class="px-5 py-2.5 rounded-full bg-[#190d01] hover:bg-[#3b3b3b] text-white font-bold text-xs transition"
+                >
+                  Ir para o Nível Anterior
+                </button>
+                <button
+                  type="button"
+                  onclick="switchLevelTab('exam')"
+                  class="px-5 py-2.5 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs shadow-md transition flex items-center gap-2"
+                >
+                  <span>Já sei o conteúdo: Fazer a Prova Direto</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Conteúdo Desbloqueado: Player de Aulas Gravadas + Lista + Indicações -->
+            <div id="levelUnlockedLessonsContent" class="space-y-6">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Player de Vídeo (YouTube Embed, Arquivo de Vídeo .mp4 ou Player Padrão) -->
+                <div class="lg:col-span-2 border border-[#e5e5e5] rounded-2xl overflow-hidden flex flex-col justify-between bg-[#f7f7f7]">
+                  <div id="lessonVideoPlayerArea" class="aspect-video bg-[#190d01] relative flex flex-col items-center justify-center overflow-hidden"></div>
+                  <div class="p-4 bg-white border-t border-[#e5e5e5]">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#f87f06]">Resumo & Notas da Aula</span>
+                    <p id="activeLessonNotes" class="text-xs text-[#525252] mt-1 leading-relaxed"></p>
+                  </div>
+                </div>
+
+                <!-- Lista de Aulas do Nível -->
+                <div class="border border-[#e5e5e5] rounded-2xl p-4 flex flex-col justify-between bg-[#fff7f0]/40">
+                  <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#525252] mb-3">
+                      Aulas Gravadas deste Nível
+                    </h3>
+                    <div id="lessonListContainer" class="space-y-2"></div>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#e5e5e5]">
+                    <button
+                      type="button"
+                      onclick="switchLevelTab('exam')"
+                      class="w-full py-2.5 px-4 rounded-xl bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                    >
+                      <span>Ir para a Prova deste Nível</span>
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Indicações de Cursos & Materiais deste Nível -->
+              <div class="bg-white border border-[#e5e5e5] rounded-2xl p-5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-5 h-5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12H6M12 15V18M15 12H18M12 6V9"></path>
+                    <circle cx="12" cy="20" r="2"></circle>
+                    <circle cx="4" cy="12" r="2"></circle>
+                    <circle cx="20" cy="12" r="2"></circle>
+                    <circle cx="12" cy="4" r="2"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <h3 class="text-sm font-bold text-[#190d01]">Indicações de Cursos & Materiais Complementares</h3>
+                </div>
+                <p class="text-xs text-[#525252] mt-1">Materiais recomendados para aprofundar o conteúdo deste nível.</p>
+                <div id="recommendationsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CONTEÚDO DA ABA DE PROVA (SEMPRE LIBERADA PARA QUALQUER NÍVEL) -->
+          <div id="levelExamWrapper" class="hidden space-y-6">
+            <div class="bg-[#fff7f0] border border-[#fee5cd] rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#f87f06]">Prova de Comprovação Direta • Sem Pré-Requisito de Aulas</span>
+                <h3 id="examBannerTitle" class="text-base font-bold text-[#190d01] mt-0.5">Comprove seu conhecimento para receber o Broche</h3>
+                <p class="text-xs text-[#525252] mt-0.5">
+                  Acerte pelo menos <strong>2 de 3 questões</strong> para liberar o broche baixável deste nível e desbloquear as aulas do próximo nível!
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="fillCorrectExamAnswers()"
+                class="shrink-0 text-xs font-semibold px-3.5 py-2 rounded-xl bg-white hover:bg-[#fee5cd] text-[#9b5108] border border-[#fccc9c] transition flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span>Marcar Gabarito (Teste)</span>
+              </button>
+            </div>
+
+            <!-- Box de Sucesso com Broche Baixável -->
+            <div id="examSuccessBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+              <div class="flex flex-col md:flex-row items-center gap-6">
+                <div id="levelBadgePreview" class="w-40 h-48 shrink-0"></div>
+                <div class="space-y-2.5 text-center md:text-left flex-1">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="6"></circle>
+                      <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                    </svg>
+                    <span>Aprovado! Broche Conquistado</span>
+                  </span>
+                  <h4 id="examResultHeading" class="text-lg font-extrabold text-[#190d01]"></h4>
+                  <p id="examResultSubtext" class="text-xs sm:text-sm text-[#525252]"></p>
+                  <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <button
+                      type="button"
+                      onclick="downloadActiveLevelBadge()"
+                      class="px-4 py-2.5 rounded-xl bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                      <span>Baixar Broche (PNG)</span>
+                    </button>
+
+                    <button
+                      id="btnNextLevelAfterPass"
+                      type="button"
+                      class="hidden px-4 py-2.5 rounded-xl bg-[#190d01] hover:bg-[#3b3b3b] text-white font-bold text-xs transition flex items-center gap-1.5"
+                    >
+                      <span>Avançar para o Próximo Nível</span>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </button>
+
+                    <a href="profile.html" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#242424] font-semibold text-xs border border-[#ccc] transition">
+                      Ver no Meu Perfil
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="examFailBox" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-4 text-xs text-rose-700"></div>
+
+            <form id="quizForm" class="space-y-4">
+              <div id="quizQuestionsContainer" class="space-y-4"></div>
+              <div class="pt-2 flex justify-end">
+                <button
+                  type="submit"
+                  class="px-6 py-3 rounded-xl bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs sm:text-sm shadow-sm transition"
+                >
+                  Enviar Prova e Validar Conhecimento
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- COLUNA DIREITA (4 colunas): PAINEL LATERAL DE NÍVEIS (I, II, III, IV)-->
+      <!-- =================================================================== -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+        <div class="bg-white border border-[#e5e5e5] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="border-b border-[#e5e5e5] pb-3 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#f87f06]">Trilha Hierárquica</span>
+              <h3 class="text-base font-bold text-[#190d01]">Níveis do Curso</h3>
+            </div>
+            <button
+              type="button"
+              onclick="showCourseOverview()"
+              class="text-xs font-semibold text-[#525252] hover:text-[#f87f06] underline underline-offset-2"
+            >
+              Sobre o curso
+            </button>
+          </div>
+
+          <p class="text-xs text-[#525252] leading-relaxed">
+            Clique em um nível abaixo para acessar as <strong>aulas gravadas</strong> (desbloqueadas em sequência I → II → III → IV) ou fazer a <strong>prova direta</strong>.
+          </p>
+
+          <!-- Lista de Cards dos Níveis (I, II, III, IV) -->
+          <div id="sidebarLevelsList" class="space-y-3"></div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Cálculo Automático de Remuneração Variável</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-[#f87f06] font-semibold transition">Coleção de Cursos</a>
+        <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil & Broches</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let currentCourse = null;
+    let activeLevelIndex = null; // null = visão geral do curso; 0..N = nível selecionado
+    let activeLessonIndex = 0;
+    let isPlayingSimulated = false;
+
+    function initCoursePage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get('id') || 'sql';
+      const initialLevelId = params.get('level');
+      const initialTab = params.get('tab') || 'lessons';
+
+      currentCourse = getCourseById(courseId) || COURSES[0];
+
+      renderTopNavbarAndHero();
+      renderCourseOverviewData();
+      renderSidebarLevels();
+
+      if (initialLevelId) {
+        const foundIdx = currentCourse.levels.findIndex(l => l.id === initialLevelId);
+        if (foundIdx !== -1) {
+          selectCourseLevel(foundIdx, initialTab);
+          return;
+        }
+      }
+
+      showCourseOverview();
+    }
+
+    function renderTopNavbarAndHero() {
+      const state = getAppState();
+      document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
+      document.getElementById('navAvatar').textContent = state.avatarSeed || 'VC';
+      document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
+
+      document.title = `${currentCourse.title} — Universidade SplitC`;
+      document.getElementById('breadcrumbCourseTitle').textContent = currentCourse.title;
+      document.getElementById('heroCourseAreaTag').textContent = (currentCourse.areas || [currentCourse.area]).join(' & ');
+
+      const levels = currentCourse.levels || [];
+      const firstRoman = levels[0] ? levels[0].roman : 'I';
+      const lastRoman = levels[levels.length - 1] ? levels[levels.length - 1].roman : 'IV';
+      document.getElementById('heroLevelsCountTag').textContent = `${levels.length} Níveis (${firstRoman} ao ${lastRoman})`;
+
+      document.getElementById('heroCourseTitle').textContent = `Curso de ${currentCourse.title}`;
+      document.getElementById('heroCourseSubtitle').textContent = currentCourse.subtitle || currentCourse.summary;
+
+      // Calcula progresso do colaborador nos níveis deste curso
+      const completedInCourse = levels.filter(l => state.completedCourses.includes(l.id)).length;
+      const pct = levels.length > 0 ? Math.round((completedInCourse / levels.length) * 100) : 0;
+
+      document.getElementById('heroProgressFraction').textContent = `${completedInCourse}/${levels.length} Níveis`;
+      document.getElementById('heroProgressBar').style.width = `${pct}%`;
+
+      const hintEl = document.getElementById('heroNextStepHint');
+      if (completedInCourse === levels.length) {
+        hintEl.textContent = 'Parabéns! Você conquistou todos os broches desta trilha.';
+      } else {
+        const nextPending = levels.find(l => !state.completedCourses.includes(l.id));
+        hintEl.textContent = `Próximo marco recomendado: ${nextPending ? nextPending.code : ''} (${nextPending ? nextPending.title : ''}).`;
+      }
+    }
+
+    function renderCourseOverviewData() {
+      const state = getAppState();
+
+      // O que você vai aprender
+      const learnGrid = document.getElementById('whatYouWillLearnGrid');
+      learnGrid.innerHTML = (currentCourse.whatYouWillLearn || []).map(item => `
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#242424]">
+          <svg class="w-4 h-4 text-[#f87f06] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>${item}</span>
+        </div>
+      `).join('');
+
+      // Para que serve
+      document.getElementById('coursePurposeText').textContent = currentCourse.purpose || currentCourse.summary;
+
+      // Requisitos
+      const reqList = document.getElementById('courseRequirementsList');
+      reqList.innerHTML = (currentCourse.requirements || []).map(req => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#f87f06] mt-2 shrink-0"></span>
+          <span>${req}</span>
+        </li>
+      `).join('');
+
+      // Ementa detalhada por Nível
+      const breakdownEl = document.getElementById('overviewLevelsBreakdown');
+      breakdownEl.innerHTML = (currentCourse.levels || []).map((lvl, idx) => {
+        const isCompleted = state.completedCourses.includes(lvl.id);
+        const isUnlocked = isLevelCourseUnlocked(currentCourse.id, idx, state);
+        const prevLevel = idx > 0 ? currentCourse.levels[idx - 1] : null;
+
+        const topicsPills = (lvl.topics || []).map(t => `
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+            ${t}
+          </span>
+        `).join('');
+
+        return `
+          <div class="bg-white border border-[#e5e5e5] hover:border-[#fccc9c] rounded-2xl p-5 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-[#190d01] text-white">
+                  Nível ${lvl.roman} (${lvl.levelCode})
+                </span>
+                <span class="text-xs font-medium text-[#525252]">${lvl.duration} • ${(lvl.lessons || []).length} aulas</span>
+                ${
+                  isCompleted
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                         ${SPLITC_ICONS.checkCircle('w-3 h-3 text-emerald-600')}
+                         <span>Concluído</span>
+                       </span>`
+                    : isUnlocked
+                    ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fff7f0] text-[#f87f06] border border-[#fee5cd]">
+                         Aulas Liberadas
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]">
+                         ${SPLITC_ICONS.lock('w-3 h-3 text-[#525252]')}
+                         <span>Requer ${prevLevel ? prevLevel.code : 'anterior'} para aulas</span>
+                       </span>`
+                }
+              </div>
+
+              <h3 class="text-base font-bold text-[#190d01]">${lvl.title}</h3>
+              <p class="text-xs text-[#525252]">${lvl.description}</p>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">${topicsPills}</div>
+            </div>
+
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="selectCourseLevel(${idx}, 'lessons')"
+                class="px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  isUnlocked
+                    ? 'bg-[#f87f06] hover:bg-[#cc6805] text-white shadow-sm'
+                    : 'bg-[#f7f7f7] hover:bg-[#e5e5e5] text-[#525252] border border-[#e5e5e5]'
+                }"
+              >
+                ${isUnlocked ? 'Ver Curso' : 'Aulas Bloqueadas'}
+              </button>
+              <button
+                type="button"
+                onclick="selectCourseLevel(${idx}, 'exam')"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] border border-[#fee5cd] transition"
+              >
+                ${isCompleted ? 'Ver Broche' : 'Fazer Prova'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSidebarLevels() {
+      const state = getAppState();
+      const listEl = document.getElementById('sidebarLevelsList');
+
+      listEl.innerHTML = (currentCourse.levels || []).map((lvl, idx) => {
+        const isCompleted = state.completedCourses.includes(lvl.id);
+        const isUnlocked = isLevelCourseUnlocked(currentCourse.id, idx, state);
+        const isSelected = activeLevelIndex === idx;
+        const prevLevel = idx > 0 ? currentCourse.levels[idx - 1] : null;
+
+        return `
+          <div class="rounded-2xl border p-4 transition ${
+            isSelected
+              ? 'bg-[#fff7f0] border-[#f87f06] shadow-sm'
+              : 'bg-white border-[#e5e5e5] hover:border-[#fccc9c]'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center font-brand font-extrabold text-sm shrink-0 ${
+                  isCompleted
+                    ? 'bg-emerald-600 text-white'
+                    : isUnlocked
+                    ? 'bg-[#f87f06] text-white'
+                    : 'bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]'
+                }">
+                  ${lvl.roman}
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-[#190d01]">${lvl.code}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]">${lvl.levelCode}</span>
+                  </div>
+                  <p class="text-[11px] text-[#525252]">${lvl.duration} • ${(lvl.lessons || []).length} aulas</p>
+                </div>
+              </div>
+
+              ${
+                isCompleted
+                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                       ${SPLITC_ICONS.checkCircle('w-3 h-3 text-emerald-600')}
+                       <span>Broche</span>
+                     </span>`
+                  : isUnlocked
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fee5cd] text-[#9b5108]">
+                       Liberado
+                     </span>`
+                  : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]" title="Conclua ${prevLevel ? prevLevel.code : ''} para ver as aulas">
+                       ${SPLITC_ICONS.lock('w-3 h-3 text-[#525252]')}
+                       <span>Aulas Bloq.</span>
+                     </span>`
+              }
+            </div>
+
+            <p class="text-xs font-bold text-[#190d01] mt-2.5 leading-snug">
+              ${lvl.title}
+            </p>
+
+            ${
+              !isUnlocked
+                ? `<p class="text-[11px] text-[#9b5108] mt-1">
+                     Requer <strong>${prevLevel ? prevLevel.code : 'nível anterior'}</strong> para assistir às aulas. Prova liberada!
+                   </p>`
+                : ''
+            }
+
+            <div class="mt-3 pt-2.5 border-t border-[#e5e5e5] flex items-center gap-2">
+              <button
+                type="button"
+                onclick="selectCourseLevel(${idx}, 'lessons')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  isUnlocked
+                    ? 'bg-[#f87f06] hover:bg-[#cc6805] text-white'
+                    : 'bg-[#f7f7f7] hover:bg-[#e5e5e5] text-[#525252]'
+                }"
+              >
+                ${!isUnlocked ? SPLITC_ICONS.lock('w-3.5 h-3.5') : ''}
+                <span>Ver Curso</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="selectCourseLevel(${idx}, 'exam')"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white hover:bg-[#fee5cd] text-[#9b5108] border border-[#fccc9c] transition"
+              >
+                ${isCompleted ? 'Ver Broche' : 'Fazer Prova'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showCourseOverview() {
+      activeLevelIndex = null;
+      document.getElementById('courseOverviewSection').classList.remove('hidden');
+      document.getElementById('levelDetailSection').classList.add('hidden');
+      document.getElementById('breadcrumbLevelPart').classList.add('hidden');
+      renderSidebarLevels();
+    }
+
+    function selectCourseLevel(levelIdx, tab = 'lessons') {
+      const level = currentCourse.levels[levelIdx];
+      if (!level) return;
+
+      activeLevelIndex = levelIdx;
+      activeLessonIndex = 0;
+      isPlayingSimulated = false;
+
+      const state = getAppState();
+      const isCompleted = state.completedCourses.includes(level.id);
+      const isUnlocked = isLevelCourseUnlocked(currentCourse.id, levelIdx, state);
+      const prevLevel = levelIdx > 0 ? currentCourse.levels[levelIdx - 1] : null;
+
+      // Alterna seções
+      document.getElementById('courseOverviewSection').classList.add('hidden');
+      document.getElementById('levelDetailSection').classList.remove('hidden');
+
+      // Breadcrumb
+      document.getElementById('breadcrumbLevelPart').classList.remove('hidden');
+      document.getElementById('breadcrumbLevelTitle').textContent = `${level.code} (Nível ${level.roman})`;
+
+      // Cabeçalho do Nível
+      document.getElementById('levelDetailCodeBadge').textContent = `${level.code} • ${level.levelCode}`;
+      document.getElementById('levelDetailDurationBadge').textContent = level.duration;
+      document.getElementById('levelDetailTitle').textContent = level.title;
+      document.getElementById('levelDetailDescription').textContent = level.description;
+
+      const statusPill = document.getElementById('levelDetailStatusPill');
+      if (isCompleted) {
+        statusPill.classList.remove('hidden');
+      } else {
+        statusPill.classList.add('hidden');
+      }
+
+      // Verifica se as AULAS estão bloqueadas pela hierarquia
+      const lockedNotice = document.getElementById('levelLockedNotice');
+      const unlockedContent = document.getElementById('levelUnlockedLessonsContent');
+
+      if (!isUnlocked) {
+        lockedNotice.classList.remove('hidden');
+        unlockedContent.classList.add('hidden');
+
+        document.getElementById('lockedLevelHeading').textContent =
+          `As aulas do ${level.code} exigem a conclusão do ${prevLevel ? prevLevel.code : 'nível anterior'}`;
+        document.getElementById('lockedLevelSubtext').textContent =
+          `Pessoas no nível inicial precisam concluir o ${prevLevel ? prevLevel.code : 'nível anterior'} antes de assistir às aulas do ${level.code}. Caso você já saiba este conteúdo, clique em "Fazer a Prova Direto" para conquistar o broche e desbloquear o nível!`;
+
+        const btnPrev = document.getElementById('btnGoToPrevLevel');
+        btnPrev.textContent = `Ir para ${prevLevel ? prevLevel.code : 'Nível Anterior'}`;
+        btnPrev.onclick = function () {
+          selectCourseLevel(levelIdx - 1, 'lessons');
+        };
+      } else {
+        lockedNotice.classList.add('hidden');
+        unlockedContent.classList.remove('hidden');
+        renderLevelLessons(level);
+        renderLevelRecommendations(level);
+      }
+
+      renderLevelExam(level, levelIdx);
+      switchLevelTab(tab);
+      renderSidebarLevels();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLevelTab(tabName) {
+      const btnLessons = document.getElementById('levelTabBtnLessons');
+      const btnExam = document.getElementById('levelTabBtnExam');
+      const wrapperLessons = document.getElementById('levelLessonsWrapper');
+      const wrapperExam = document.getElementById('levelExamWrapper');
+
+      if (tabName === 'lessons') {
+        btnLessons.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#f87f06] text-white shadow-sm';
+        btnExam.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#fff7f0] text-[#9b5108] hover:bg-[#fee5cd] border border-[#fee5cd]';
+        wrapperLessons.classList.remove('hidden');
+        wrapperExam.classList.add('hidden');
+      } else {
+        btnExam.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#f87f06] text-white shadow-sm';
+        btnLessons.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-[#fff7f0] text-[#9b5108] hover:bg-[#fee5cd] border border-[#fee5cd]';
+        wrapperExam.classList.remove('hidden');
+        wrapperLessons.classList.add('hidden');
+      }
+    }
+
+    function selectLesson(idx) {
+      activeLessonIndex = idx;
+      isPlayingSimulated = false;
+      const level = currentCourse.levels[activeLevelIndex];
+      if (level) renderLevelLessons(level);
+    }
+
+    function toggleSimulatedPlay() {
+      isPlayingSimulated = !isPlayingSimulated;
+      const badge = document.getElementById('playerStatusBadge');
+      if (isPlayingSimulated) {
+        badge.textContent = 'Reproduzindo aula gravada...';
+        badge.className = 'mt-3 px-3 py-1 rounded-full bg-emerald-500/20 text-[11px] font-semibold text-emerald-300';
+      } else {
+        badge.textContent = 'Aula pausada • Clique para reproduzir';
+        badge.className = 'mt-3 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-[#ffa84b]';
+      }
+    }
+
+    function renderLevelLessons(level) {
+      const lessons = level.lessons || [];
+      const lesson = lessons[activeLessonIndex] || lessons[0];
+      if (!lesson) return;
+
+      document.getElementById('activeLessonNotes').textContent = lesson.notes;
+
+      const playerArea = document.getElementById('lessonVideoPlayerArea');
+      const ytEmbedUrl = getYoutubeEmbedUrl(lesson.videoUrl);
+
+      if (ytEmbedUrl) {
+        // Renderiza Player Oficial do YouTube
+        playerArea.innerHTML = `
+          <iframe
+            src="${ytEmbedUrl}"
+            title="${lesson.title}"
+            class="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else if (lesson.videoUrl) {
+        // Renderiza Arquivo de Vídeo HTML5 (.mp4 / .webm / upload)
+        playerArea.innerHTML = `
+          <video
+            src="${lesson.videoUrl}"
+            controls
+            class="w-full h-full object-contain bg-black"
+          ></video>
+        `;
+      } else {
+        // Player Demonstrativo Padrão quando não há link do YouTube cadastrado ainda
+        playerArea.innerHTML = `
+          <div class="p-6 text-center flex flex-col items-center justify-center group">
+            <div
+              onclick="toggleSimulatedPlay()"
+              class="w-14 h-14 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-105 cursor-pointer"
+            >
+              <svg class="w-6 h-6 ml-0.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <polygon points="8 5 19 12 8 19 8 5"></polygon>
+              </svg>
+            </div>
+            <span id="playerStatusBadge" class="mt-3 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-[#ffa84b]">
+              Aula Gravada SplitC • Clique para reproduzir
+            </span>
+            <h4 class="mt-2 text-sm sm:text-base font-bold text-white max-w-lg">${lesson.title}</h4>
+            <p class="text-xs text-[#fee5cd]/80 mt-1 max-w-md">${lesson.videoTitle || ''} (${lesson.duration})</p>
+          </div>
+        `;
+      }
+
+      const listContainer = document.getElementById('lessonListContainer');
+      listContainer.innerHTML = lessons.map((item, idx) => {
+        const isActive = idx === activeLessonIndex;
+        const hasYoutube = Boolean(getYoutubeEmbedUrl(item.videoUrl));
+        return `
+          <button
+            type="button"
+            onclick="selectLesson(${idx})"
+            class="w-full text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+              isActive
+                ? 'bg-[#fee5cd]/60 border-[#f87f06] text-[#190d01]'
+                : 'bg-white border-[#e5e5e5] text-[#3b3b3b] hover:bg-[#fff7f0]'
+            }"
+          >
+            <div class="text-xs font-semibold leading-snug">
+              <span>${item.title}</span>
+              ${
+                hasYoutube
+                  ? `<span class="inline-block ml-1 px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#fff7f0] text-[#f87f06] border border-[#fccc9c]">YouTube</span>`
+                  : ''
+              }
+            </div>
+            <span class="text-[11px] text-[#525252] shrink-0 font-mono">${item.duration}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLevelRecommendations(level) {
+      const container = document.getElementById('recommendationsContainer');
+      container.innerHTML = (level.recommendations || []).map(rec => `
+        <a
+          href="${rec.url}"
+          target="${rec.url.startsWith('http') ? '_blank' : '_self'}"
+          rel="noopener noreferrer"
+          class="block p-3.5 rounded-xl bg-[#fff7f0]/40 hover:bg-[#fff7f0] border border-[#e5e5e5] hover:border-[#f87f06] transition group"
+        >
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#fee5cd] text-[#9b5108] mb-1.5">
+            ${rec.type}
+          </span>
+          <h4 class="text-xs sm:text-sm font-bold text-[#190d01] group-hover:text-[#f87f06] transition flex items-center justify-between gap-1">
+            <span>${rec.title}</span>
+            ${SPLITC_ICONS.externalLink('w-3.5 h-3.5 shrink-0 text-[#f87f06]')}
+          </h4>
+          <p class="text-xs text-[#525252] mt-1 leading-relaxed">${rec.description}</p>
+        </a>
+      `).join('');
+    }
+
+    function renderLevelExam(level, levelIdx) {
+      const state = getAppState();
+      const isCompleted = state.completedCourses.includes(level.id);
+
+      document.getElementById('examBannerTitle').textContent = `Prova do ${level.code}: ${level.badgeTitle}`;
+
+      const successBox = document.getElementById('examSuccessBox');
+      const failBox = document.getElementById('examFailBox');
+      failBox.classList.add('hidden');
+
+      if (isCompleted) {
+        const date = state.completedDates[level.id] || new Date().toLocaleDateString('pt-BR');
+        const score = state.examScores[level.id] || '3/3 (100%)';
+        document.getElementById('levelBadgePreview').innerHTML = getBadgeSvgMarkup(level, state.name, date);
+        document.getElementById('examResultHeading').textContent = level.badgeTitle;
+        document.getElementById('examResultSubtext').textContent =
+          `Nota: ${score} • Emitido em ${date}. Seu broche já está salvo no seu perfil e as aulas do próximo nível foram desbloqueadas!`;
+
+        const btnNext = document.getElementById('btnNextLevelAfterPass');
+        if (levelIdx + 1 < currentCourse.levels.length) {
+          const nextLvl = currentCourse.levels[levelIdx + 1];
+          btnNext.classList.remove('hidden');
+          btnNext.querySelector('span').textContent = `Ir para ${nextLvl.code} (Desbloqueado)`;
+          btnNext.onclick = function () {
+            selectCourseLevel(levelIdx + 1, 'lessons');
+          };
+        } else {
+          btnNext.classList.add('hidden');
+        }
+
+        successBox.classList.remove('hidden');
+      } else {
+        successBox.classList.add('hidden');
+      }
+
+      const qContainer = document.getElementById('quizQuestionsContainer');
+      qContainer.innerHTML = (level.quiz || []).map((q, qIdx) => {
+        const qType = q.type || 'multiple_choice';
+
+        if (qType === 'sql_code') {
+          const hints = Array.isArray(q.requiredKeywords) && q.requiredKeywords.length > 0
+            ? q.requiredKeywords.map(kw => `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">${kw}</span>`).join('')
+            : '';
+
+          const visibleTablesForQuestion =
+            Array.isArray(q.visibleTables) && q.visibleTables.length > 0
+              ? q.visibleTables
+              : ['apuracoes'];
+
+          const relationalSchemaHtml = renderRelationalDatabaseExplorerHtml(
+            visibleTablesForQuestion,
+            `course_q_${qIdx}`
+          );
+
+          return `
+            <div class="p-5 rounded-2xl bg-white border border-[#e5e5e5] space-y-3.5 shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#fff7f0] text-[#f87f06] border border-[#fee5cd]">
+                  ${SPLITC_ICONS.database('w-3.5 h-3.5 text-[#f87f06]')}
+                  <span>Banco Relacional SplitC no Navegador • Prática Ao Vivo</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="runLiveSqlCheck(${qIdx})"
+                  class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-2xs transition flex items-center gap-1.5"
+                >
+                  <span>Executar Query no Banco &amp; Validar</span>
+                </button>
+              </div>
+
+              <p class="text-xs sm:text-sm font-bold text-[#190d01] leading-relaxed">${q.question}</p>
+
+              <!-- Visual do Banco Relacional com as Tabelas, Chaves (PK/FK) e Registros Reais selecionados pelo Admin -->
+              ${relationalSchemaHtml}
+
+              ${
+                hints
+                  ? `<div class="flex flex-wrap items-center gap-1.5">
+                       <span class="text-[11px] text-[#525252] font-medium">Comandos esperados no exercício:</span>
+                       ${hints}
+                     </div>`
+                  : ''
+              }
+
+              <div class="rounded-xl overflow-hidden border border-[#2b1603] bg-[#190d01]">
+                <div class="px-3.5 py-1.5 bg-[#2b1603] border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-[#fee5cd]/70">
+                  <span>EDITOR SQL • BANCO EM MEMÓRIA SPLITC (ALASQL)</span>
+                  <span>Tabelas ativas: ${visibleTablesForQuestion.join(', ')}</span>
+                </div>
+                <textarea
+                  id="user_sql_input_${qIdx}"
+                  rows="5"
+                  placeholder="Digite sua query SQL consultando ${visibleTablesForQuestion.join(' / ')}... Ex:&#10;SELECT ...&#10;FROM ${visibleTablesForQuestion[0]}&#10;WHERE ...;"
+                  class="w-full bg-[#190d01] text-[#ffa84b] placeholder-[#fee5cd]/30 font-mono text-xs sm:text-sm p-3.5 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <!-- Box de Diagnóstico + Tabela Real de Resultados Retornados pelo Banco -->
+              <div id="sql_live_feedback_${qIdx}" class="hidden rounded-xl p-3 text-xs"></div>
+            </div>
+          `;
+        }
+
+        if (qType === 'open_text') {
+          return `
+            <div class="p-5 rounded-2xl bg-white border border-[#e5e5e5] space-y-3 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+                  <span>Questão Escrita / Fórmula • Correção Automática</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="runLiveSqlCheck(${qIdx})"
+                  class="px-3 py-1 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-[11px] border border-[#fee5cd] transition"
+                >
+                  Validar Resposta
+                </button>
+              </div>
+
+              <p class="text-xs sm:text-sm font-bold text-[#190d01] leading-relaxed">${q.question}</p>
+
+              <textarea
+                id="user_text_input_${qIdx}"
+                rows="3"
+                oninput="runLiveSqlCheck(${qIdx})"
+                placeholder="Escreva sua resposta ou fórmula aqui..."
+                class="w-full rounded-xl bg-[#f7f7f7] focus:bg-white border border-[#e5e5e5] focus:border-[#f87f06] p-3.5 text-xs sm:text-sm text-[#190d01] focus:outline-none transition"
+              ></textarea>
+
+              <div id="sql_live_feedback_${qIdx}" class="hidden rounded-xl p-3 text-xs"></div>
+            </div>
+          `;
+        }
+
+        // Padrão: Múltipla Escolha
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#f7f7f7]/70 border border-[#e5e5e5] space-y-2.5">
+            <p class="text-xs sm:text-sm font-bold text-[#190d01]">${q.question}</p>
+            <div class="space-y-2">
+              ${(q.options || []).map((opt, oIdx) => `
+                <label class="flex items-center gap-3 p-2.5 rounded-xl bg-white hover:bg-[#fff7f0] border border-[#e5e5e5] cursor-pointer transition">
+                  <input
+                    type="radio"
+                    name="level_question_${qIdx}"
+                    value="${oIdx}"
+                    class="w-4 h-4 accent-[#f87f06]"
+                  />
+                  <span class="text-xs sm:text-sm text-[#242424]">${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getUserAnswerForQuestion(q, qIdx) {
+      const qType = q.type || 'multiple_choice';
+      if (qType === 'sql_code') {
+        const el = document.getElementById(`user_sql_input_${qIdx}`);
+        return el ? el.value : '';
+      }
+      if (qType === 'open_text') {
+        const el = document.getElementById(`user_text_input_${qIdx}`);
+        return el ? el.value : '';
+      }
+      const selected = document.querySelector(`input[name="level_question_${qIdx}"]:checked`);
+      return selected ? selected.value : null;
+    }
+
+    function renderSqlResultTableHtml(rows, columns, titleLabel) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        return `
+          <div class="p-3 rounded-xl bg-white border border-[#e5e5e5] text-[11px] text-[#525252]">
+            A consulta executou sem erros de sintaxe, mas retornou <strong>0 linhas</strong>.
+          </div>
+        `;
+      }
+      const cols = Array.isArray(columns) && columns.length > 0 ? columns : Object.keys(rows[0] || {});
+      const headerCells = cols.map(c => `<th class="px-3 py-1.5 text-left font-mono font-bold text-[#190d01] bg-[#fff7f0] border-b border-[#fee5cd]">${c}</th>`).join('');
+      const bodyRows = rows.slice(0, 15).map(r => `
+        <tr class="border-b border-[#e5e5e5] last:border-0 hover:bg-[#fff7f0]/40">
+          ${cols.map(c => `<td class="px-3 py-1.5 font-mono text-[11px] text-[#242424]">${r[c] !== undefined && r[c] !== null ? r[c] : 'NULL'}</td>`).join('')}
+        </tr>
+      `).join('');
+
+      return `
+        <div class="rounded-xl overflow-hidden border border-[#e5e5e5] bg-white">
+          <div class="px-3 py-1.5 bg-[#190d01] text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
+            <span>${titleLabel || 'Resultado Retornado pela sua Query'}</span>
+            <span class="text-[#ffa84b] font-mono">${rows.length} ${rows.length === 1 ? 'linha' : 'linhas'}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead><tr>${headerCells}</tr></thead>
+              <tbody>${bodyRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function runLiveSqlCheck(qIdx) {
+      if (activeLevelIndex === null) return;
+      const level = currentCourse.levels[activeLevelIndex];
+      if (!level || !level.quiz || !level.quiz[qIdx]) return;
+
+      const q = level.quiz[qIdx];
+      const userVal = getUserAnswerForQuestion(q, qIdx);
+      const feedbackBox = document.getElementById(`sql_live_feedback_${qIdx}`);
+      if (!feedbackBox) return;
+
+      if (!userVal || !String(userVal).trim()) {
+        feedbackBox.classList.add('hidden');
+        return;
+      }
+
+      const result = evaluateQuizAnswer(q, userVal);
+      feedbackBox.classList.remove('hidden');
+
+      const matchedPills = (result.matchedTokens || []).map(t =>
+        `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">OK: ${t}</span>`
+      ).join(' ');
+
+      const missingPills = (result.missingTokens || []).map(t =>
+        `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">Faltou: ${t}</span>`
+      ).join(' ');
+
+      let sqlTableHtml = '';
+      if (result.sqlExecution && result.sqlExecution.executed && !result.sqlExecution.error) {
+        sqlTableHtml = renderSqlResultTableHtml(
+          result.sqlExecution.rows,
+          result.sqlExecution.columns,
+          'Tabela de Resultado da sua Query no Banco SplitC'
+        );
+      }
+
+      if (result.passed) {
+        feedbackBox.className = 'rounded-xl p-3.5 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2.5';
+      } else {
+        feedbackBox.className = 'rounded-xl p-3.5 text-xs bg-amber-50 border border-amber-200 text-amber-900 space-y-2.5';
+      }
+
+      feedbackBox.innerHTML = `
+        <div class="font-bold flex items-center justify-between gap-2">
+          <span>${result.feedback}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${result.passed ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}">
+            ${result.score}%
+          </span>
+        </div>
+        ${
+          matchedPills || missingPills
+            ? `<div class="flex flex-wrap items-center gap-1.5">${matchedPills} ${missingPills}</div>`
+            : ''
+        }
+        ${sqlTableHtml}
+      `;
+    }
+
+    function fillCorrectExamAnswers() {
+      if (activeLevelIndex === null) return;
+      const level = currentCourse.levels[activeLevelIndex];
+      if (!level) return;
+
+      (level.quiz || []).forEach((q, qIdx) => {
+        const qType = q.type || 'multiple_choice';
+        if (qType === 'sql_code') {
+          const el = document.getElementById(`user_sql_input_${qIdx}`);
+          if (el) {
+            el.value =
+              q.referenceSolution ||
+              `SELECT ${(q.requiredKeywords || ['*']).join(', ')} FROM apuracoes WHERE status = 'APROVADO' GROUP BY 1;`;
+            runLiveSqlCheck(qIdx);
+          }
+        } else if (qType === 'open_text') {
+          const el = document.getElementById(`user_text_input_${qIdx}`);
+          if (el) {
+            el.value = (q.requiredKeywords || ['Resposta completa validada']).join(' - ');
+            runLiveSqlCheck(qIdx);
+          }
+        } else {
+          const radio = document.querySelector(`input[name="level_question_${qIdx}"][value="${q.correctIndex || 0}"]`);
+          if (radio) radio.checked = true;
+        }
+      });
+    }
+
+    document.getElementById('quizForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (activeLevelIndex === null) return;
+      const level = currentCourse.levels[activeLevelIndex];
+      if (!level) return;
+
+      let correctCount = 0;
+      const quizList = level.quiz || [];
+      const total = quizList.length;
+      const detailedErrors = [];
+
+      quizList.forEach((q, qIdx) => {
+        const userVal = getUserAnswerForQuestion(q, qIdx);
+        const evalResult = evaluateQuizAnswer(q, userVal);
+
+        if ((q.type === 'sql_code' || q.type === 'open_text') && userVal) {
+          runLiveSqlCheck(qIdx);
+        }
+
+        if (evalResult.passed) {
+          correctCount++;
+        } else {
+          detailedErrors.push(`Questão #${qIdx + 1}: ${evalResult.feedback}`);
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 100;
+      const scoreText = `${correctCount}/${total} (${pct}%)`;
+      const failBox = document.getElementById('examFailBox');
+
+      // Aprova se acertar pelo menos ~66% das questões (ex: 2 de 3, 1 de 1, 2 de 2, 3 de 4)
+      const minRequired = total <= 1 ? 1 : Math.ceil(total * 0.65);
+
+      if (correctCount >= minRequired) {
+        failBox.classList.add('hidden');
+        markCourseCompleted(level.id, scoreText);
+        renderTopNavbarAndHero();
+        renderCourseOverviewData();
+        selectCourseLevel(activeLevelIndex, 'exam');
+      } else {
+        failBox.innerHTML = `
+          <div class="font-bold mb-1">Você acertou ${scoreText} (mínimo necessário: ${minRequired} de ${total}).</div>
+          <ul class="list-disc list-inside space-y-0.5 text-[11px]">
+            ${detailedErrors.map(err => `<li>${err}</li>`).join('')}
+          </ul>
+        `;
+        failBox.classList.remove('hidden');
+      }
+    });
+
+    function downloadActiveLevelBadge() {
+      if (activeLevelIndex === null) return;
+      const level = currentCourse.levels[activeLevelIndex];
+      if (!level) return;
+      downloadCourseBadge(level.id);
+    }
+
+    initCoursePage();
+  </script>
+</body>
+</html>

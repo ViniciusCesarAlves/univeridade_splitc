@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Institucional — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col justify-between relative overflow-hidden">
+
+  <!-- Detalhes decorativos sutis da paleta SplitC (#fff7f0 e #fee5cd) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-36 -left-36 w-96 h-96 bg-[#fee5cd]/60 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 -right-36 w-96 h-96 bg-[#fff7f0] rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Barra superior clean idêntica à Home -->
+  <header class="relative z-10 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center shrink-0">
+        <img
+          src="logo-universidade-splitc.png"
+          alt="Universidade SplitC"
+          class="h-11 sm:h-12 w-auto object-contain"
+        />
+      </a>
+
+      <button
+        type="button"
+        onclick="quickLogin()"
+        class="text-xs font-semibold text-[#190d01] hover:text-[#f87f06] transition flex items-center gap-1.5 bg-[#fff7f0] hover:bg-[#fee5cd]/70 border border-[#fee5cd] px-3.5 py-2 rounded-full"
+      >
+        <span>Acesso Rápido Demo</span>
+        <svg class="w-3.5 h-3.5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Card Central de Login Institucional -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md bg-white border border-[#e5e5e5] rounded-3xl shadow-xl shadow-[#190d01]/5 p-8">
+      
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff7f0] border border-[#fee5cd] text-[#9b5108] text-xs font-bold mb-4">
+        <span class="w-2 h-2 rounded-full bg-[#f87f06]"></span>
+        Acesso Restrito • Colaboradores SplitC
+      </div>
+
+      <h1 class="text-2xl font-bold text-[#190d01] tracking-tight">Entrar na Universidade</h1>
+      <p class="text-xs sm:text-sm text-[#525252] mt-1.5 leading-relaxed">
+        Utilize seu e-mail institucional <code class="text-[#9b5108] font-semibold bg-[#fff7f0] border border-[#fee5cd] px-1.5 py-0.5 rounded text-xs">@splitc.com.br</code> para acessar os cursos, provas e seus broches.
+      </p>
+
+      <form id="loginForm" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="nameInput" class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+            Seu Nome Completo
+          </label>
+          <input
+            id="nameInput"
+            type="text"
+            required
+            placeholder="Ex: Vinícius Colaborador"
+            class="w-full rounded-xl bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#190d01] placeholder-[#ababab] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+          />
+        </div>
+
+        <div>
+          <label for="emailInput" class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">
+            E-mail Institucional SplitC
+          </label>
+          <input
+            id="emailInput"
+            type="email"
+            required
+            placeholder="nome.sobrenome@splitc.com.br"
+            class="w-full rounded-xl bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#190d01] placeholder-[#ababab] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="passwordInput" class="block text-xs font-bold uppercase tracking-wider text-[#3b3b3b]">
+              Senha Corporativa
+            </label>
+            <button type="button" onclick="fillDemoCredentials()" class="text-xs text-[#f87f06] hover:text-[#cc6805] font-semibold">
+              Preencher Demo
+            </button>
+          </div>
+          <input
+            id="passwordInput"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full rounded-xl bg-white border border-[#e5e5e5] px-4 py-3 text-sm text-[#190d01] placeholder-[#ababab] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd] transition"
+          />
+        </div>
+
+        <!-- Mensagem de erro validação -->
+        <div id="errorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-medium text-rose-700"></div>
+
+        <!-- Botão no Padrão Oficial do Site SplitC (Pílula Degradê #f87f06 -> #f7a205 -> #ff5e69 + Círculo com Seta) -->
+        <button
+          type="submit"
+          class="group/btn w-full pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-sm shadow-md shadow-[#f87f06]/20 transition flex items-center justify-between gap-3"
+        >
+          <span class="flex-1 text-center pl-4">Acessar Universidade SplitC</span>
+          <span class="w-9 h-9 rounded-full bg-white/25 group-hover/btn:bg-white/35 flex items-center justify-center shrink-0 transition">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-[#e5e5e5] flex items-center justify-between text-xs text-[#525252]">
+        <span>SSO Interno SplitC</span>
+        <button type="button" onclick="quickLogin()" class="font-semibold text-[#190d01] hover:text-[#f87f06] underline underline-offset-4 transition">
+          Entrar com 1 clique (Demo)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="relative z-10 border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#525252]">
+      <div>
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span> • Cálculo Automático de Remuneração Variável
+      </div>
+      <span>Ambiente Interno de Capacitação e Certificação</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Ao abrir a tela de login, limpa a sessão atual para garantir novo login
+    setLoggedInSession(false);
+
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const errorBox = document.getElementById('errorBox');
+
+    function fillDemoCredentials() {
+      nameInput.value = 'Vinícius Colaborador';
+      emailInput.value = 'vinicius@splitc.com.br';
+      document.getElementById('passwordInput').value = 'splitc2026';
+      errorBox.classList.add('hidden');
+    }
+
+    function quickLogin() {
+      fillDemoCredentials();
+      document.getElementById('loginForm').requestSubmit();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+
+      if (!name) {
+        errorBox.textContent = 'Por favor, informe seu nome completo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!email.endsWith('@splitc.com.br') && !email.endsWith('@splitc.com') && !email.endsWith('@splitc.io')) {
+        errorBox.textContent = 'Use um e-mail institucional válido terminando em @splitc.com.br (ou @splitc.io).';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const initials = name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(p => p[0].toUpperCase())
+        .join('');
+
+      saveAppState({
+        name,
+        email,
+        avatarSeed: initials || 'SC'
+      });
+
+      // Marca a sessão como autenticada e redireciona para o sistema
+      setLoggedInSession(true);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
