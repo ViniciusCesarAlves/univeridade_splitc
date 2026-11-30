@@ -455,10 +455,19 @@
           </button>
 
           <button
-            type="submit"
+            type="button"
+            onclick="saveCurrentCourseAndPublish(true)"
+            class="px-5 py-2.5 rounded-full bg-[#fff7f0] hover:bg-[#fee5cd] text-[#9b5108] font-bold text-xs border border-[#fccc9c] transition"
+          >
+            Salvar &amp; Ir para a Home
+          </button>
+
+          <button
+            type="button"
+            onclick="saveCurrentCourseAndPublish(false)"
             class="group/btn pl-6 pr-2 py-2 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-sm shadow-md transition flex items-center gap-3"
           >
-            <span>Salvar Curso & Publicar Card</span>
+            <span>Salvar Curso &amp; Publicar Card</span>
             <span class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center shrink-0">
               <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
@@ -1501,6 +1510,48 @@
       };
     }
 
+    function saveCurrentCourseAndPublish(redirectToHome = false) {
+      syncCurrentBuilderLevelFromInputs();
+
+      const rawTitleInput = document.getElementById('fieldTitle');
+      const rawCodeInput = document.getElementById('fieldCode');
+      if (!rawTitleInput.value.trim()) {
+        rawTitleInput.focus();
+        rawTitleInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+        setTimeout(() => rawTitleInput.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200'), 2500);
+        const fb = document.getElementById('adminSaveFeedback');
+        fb.className = 'rounded-2xl bg-rose-50 border border-rose-200 p-4 text-xs sm:text-sm font-bold text-rose-800 flex items-center justify-between';
+        document.getElementById('adminSaveFeedbackText').textContent = 'Preencha o Nome do Curso antes de salvar e publicar o card.';
+        fb.classList.remove('hidden');
+        fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return null;
+      }
+
+      if (!rawCodeInput.value.trim()) {
+        rawCodeInput.value = rawTitleInput.value.trim().slice(0, 6).toUpperCase();
+      }
+
+      const courseObj = buildDraftCourseObject();
+      upsertCourseFromAdmin(courseObj);
+      editingCourseId = courseObj.id;
+
+      renderAdminCoursesQuickList();
+      document.getElementById('editingBadgeIndicator').textContent = `Salvo (${courseObj.code})`;
+      document.getElementById('btnDeleteCourse').classList.remove('hidden');
+
+      const fb = document.getElementById('adminSaveFeedback');
+      fb.className = 'rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm font-bold text-emerald-800 flex items-center justify-between';
+      document.getElementById('adminSaveFeedbackText').textContent =
+        `Curso "${courseObj.title}" (${courseObj.levels.length} níveis) salvo com sucesso! O card já foi publicado na página inicial.`;
+      fb.classList.remove('hidden');
+      fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (redirectToHome) {
+        window.location.href = 'index.html';
+      }
+      return courseObj;
+    }
+
     function updateLivePreview() {
       const draft = buildDraftCourseObject();
       const state = getAppState();
@@ -1521,21 +1572,7 @@
 
     document.getElementById('adminCourseForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      syncCurrentBuilderLevelFromInputs();
-      const courseObj = buildDraftCourseObject();
-
-      upsertCourseFromAdmin(courseObj);
-      editingCourseId = courseObj.id;
-
-      renderAdminCoursesQuickList();
-      document.getElementById('editingBadgeIndicator').textContent = `Salvo (${courseObj.code})`;
-      document.getElementById('btnDeleteCourse').classList.remove('hidden');
-
-      const fb = document.getElementById('adminSaveFeedback');
-      document.getElementById('adminSaveFeedbackText').textContent =
-        `Curso "${courseObj.title}" (${courseObj.levels.length} níveis) salvo com sucesso! O card já foi publicado na página inicial.`;
-      fb.classList.remove('hidden');
-      fb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      saveCurrentCourseAndPublish(false);
     });
 
     function handleDeleteCurrentCourse() {

@@ -743,16 +743,28 @@
       startBannerCarousel();
     }
 
-    function initHomePage() {
-      if (!requireAuthOrRedirectToLogin()) return;
+    function refreshHomeHeaderAndCatalog() {
+      loadDynamicCatalogIntoMemory();
       const state = getAppState();
       document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
-      document.getElementById('navAvatar').textContent = state.avatarSeed || 'VC';
+      renderNavbarUserAvatar(document.getElementById('navAvatar'), state);
       document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
       renderFilterDropdowns();
       renderCatalog();
+    }
+
+    function initHomePage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+      refreshHomeHeaderAndCatalog();
       startBannerCarousel();
     }
+
+    window.addEventListener('pageshow', function () {
+      if (isUserLoggedIn()) refreshHomeHeaderAndCatalog();
+    });
+    window.addEventListener('storage', function () {
+      if (isUserLoggedIn()) refreshHomeHeaderAndCatalog();
+    });
 
     // Fecha o dropdown ao clicar fora da barra de filtros
     document.addEventListener('click', function (e) {

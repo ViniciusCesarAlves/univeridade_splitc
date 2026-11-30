@@ -541,9 +541,10 @@
     }
 
     function renderTopNavbarAndHero() {
+      loadDynamicCatalogIntoMemory();
       const state = getAppState();
       document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
-      document.getElementById('navAvatar').textContent = state.avatarSeed || 'VC';
+      renderNavbarUserAvatar(document.getElementById('navAvatar'), state);
       document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
 
       document.title = `${currentCourse.title} — Universidade SplitC`;

@@ -436,8 +436,33 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
-        saveAppState({ customPhotoDataUrl: e.target.result });
-        renderProfilePage();
+        // Redimensiona a imagem para no máximo 256x256 JPEG para nunca estourar o limite de 5MB do localStorage
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 256;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          saveAppState({ customPhotoDataUrl: compressedDataUrl });
+          renderProfilePage();
+        };
+        img.onerror = function () {
+          saveAppState({ customPhotoDataUrl: e.target.result });
+          renderProfilePage();
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }

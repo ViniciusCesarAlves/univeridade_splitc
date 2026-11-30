@@ -1415,6 +1415,16 @@ const DEFAULT_KEYWORDS = [...FILTER_GROUPS.keywords.options];
 
 function loadDynamicCatalogIntoMemory() {
   try {
+    // Migra automaticamente cursos customizados salvos em chaves anteriores (v3/v4) se v5 ainda não existir
+    if (!localStorage.getItem(CUSTOM_COURSES_STORAGE_KEY)) {
+      const legacyCatalog =
+        localStorage.getItem('universidade_splitc_catalog_v4') ||
+        localStorage.getItem('universidade_splitc_catalog_v3');
+      if (legacyCatalog) {
+        localStorage.setItem(CUSTOM_COURSES_STORAGE_KEY, legacyCatalog);
+      }
+    }
+
     const rawKeywords = localStorage.getItem(CUSTOM_KEYWORDS_STORAGE_KEY);
     if (rawKeywords) {
       const parsedKw = JSON.parse(rawKeywords);
@@ -1437,8 +1447,24 @@ function loadDynamicCatalogIntoMemory() {
 }
 
 function saveCatalogToStorage(coursesArray) {
-  const list = Array.isArray(coursesArray) ? coursesArray : COURSES;
-  localStorage.setItem(CUSTOM_COURSES_STORAGE_KEY, JSON.stringify(list));
+  const list = Array.isArray(coursesArray) ? coursesArray : [...COURSES];
+  try {
+    const serialized = JSON.stringify(list);
+    localStorage.setItem(CUSTOM_COURSES_STORAGE_KEY, serialized);
+  } catch (err) {
+    console.warn('Limite do localStorage atingido com vídeo inline; salvando sem binário pesado:', err);
+    const slimList = list.map(c => ({
+      ...c,
+      levels: (c.levels || []).map(lvl => ({
+        ...lvl,
+        lessons: (lvl.lessons || []).map(les => ({
+          ...les,
+          videoUrl: les.videoUrl && les.videoUrl.startsWith('data:') ? '' : les.videoUrl
+        }))
+      }))
+    }));
+    localStorage.setItem(CUSTOM_COURSES_STORAGE_KEY, JSON.stringify(slimList));
+  }
   loadDynamicCatalogIntoMemory();
 }
 
@@ -1525,21 +1551,36 @@ function isLevelCourseUnlocked(courseId, levelIndex, state) {
 }
 
 // --- Controle de Sessão / Login Obrigatório na Entrada ---
+// Salva tanto em localStorage quanto em sessionStorage para funcionar em novas abas e rotas no Vercel
 const AUTH_SESSION_KEY = 'universidade_splitc_auth_session_v1';
 
 function setLoggedInSession(isAuth) {
-  if (isAuth) {
-    sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
-  } else {
-    sessionStorage.removeItem(AUTH_SESSION_KEY);
+  try {
+    if (isAuth) {
+      sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+      localStorage.setItem(AUTH_SESSION_KEY, 'true');
+    } else {
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      localStorage.removeItem(AUTH_SESSION_KEY);
+    }
+  } catch (e) {
+    console.warn('Erro ao atualizar sessão:', e);
   }
 }
 
 function isUserLoggedIn() {
-  return sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+  try {
+    return (
+      sessionStorage.getItem(AUTH_SESSION_KEY) === 'true' ||
+      localStorage.getItem(AUTH_SESSION_KEY) === 'true'
+    );
+  } catch (e) {
+    return true;
+  }
 }
 
 function requireAuthOrRedirectToLogin() {
+  loadDynamicCatalogIntoMemory();
   if (!isUserLoggedIn()) {
     window.location.replace('login.html');
     return false;
@@ -1559,6 +1600,23 @@ function getShortDisplayName(fullName) {
     .split(/\s+/)
     .filter(Boolean);
   return parts.slice(0, 2).join(' ');
+}
+
+function renderNavbarUserAvatar(avatarEl, state) {
+  if (!avatarEl) return;
+  const currentState = state || getAppState();
+  if (currentState.customPhotoDataUrl) {
+    avatarEl.innerHTML = `<img src="${currentState.customPhotoDataUrl}" alt="${currentState.name}" class="w-full h-full rounded-full object-cover" />`;
+  } else {
+    avatarEl.textContent = currentState.avatarSeed || 'VC';
+  }
+}
+
+// Garante que ao voltar pelo botão "Voltar" do navegador (bfcache) ou alternar abas, os cursos e o perfil estejam atualizados
+if (typeof window !== 'undefined') {
+  window.addEventListener('pageshow', function () {
+    loadDynamicCatalogIntoMemory();
+  });
 }
 
 function getAppState() {
@@ -1583,7 +1641,14 @@ function getAppState() {
 
 function saveAppState(newState) {
   const merged = { ...getAppState(), ...newState };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  } catch (err) {
+    console.warn('Imagem de perfil muito grande para o localStorage, mantendo demais dados:', err);
+    const fallback = { ...merged };
+    delete fallback.customPhotoDataUrl;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+  }
   return merged;
 }
 
