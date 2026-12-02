@@ -177,6 +177,40 @@ const SPLITC_ICONS = {
       <path d="M8 15h5"></path>
     </svg>
   `,
+  globeLanguage: (cls = 'w-5 h-5 text-[#f87f06]') => `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+  `,
+  sparklesAi: (cls = 'w-5 h-5 text-[#f87f06]') => `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
+      <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path>
+      <path d="M5 3v4"></path>
+      <path d="M3 5h4"></path>
+      <path d="M19 17v4"></path>
+      <path d="M17 19h4"></path>
+    </svg>
+  `,
+  workflowAutomation: (cls = 'w-5 h-5 text-[#f87f06]') => `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
+      <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
+      <rect x="15" y="3" width="6" height="6" rx="1.5"></rect>
+      <rect x="9" y="15" width="6" height="6" rx="1.5"></rect>
+      <path d="M9 6h6"></path>
+      <path d="M6 9v3a3 3 0 0 0 3 3"></path>
+      <path d="M18 9v3a3 3 0 0 1-3 3"></path>
+    </svg>
+  `,
+  plugConnection: (cls = 'w-5 h-5 text-[#f87f06]') => `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
+      <path d="M12 22v-5"></path>
+      <path d="M9 8V2"></path>
+      <path d="M15 8V2"></path>
+      <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+    </svg>
+  `,
   award: (cls = 'w-5 h-5 text-[#f87f06]') => `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
       <circle cx="12" cy="8" r="6"></circle>
@@ -272,7 +306,12 @@ const FILTER_GROUPS = {
       'Comunicação Corporativa',
       'Comunicação com Cliente',
       'Processos de Handoff',
-      'Processos de Dados'
+      'Processos de Dados',
+      'Gestão e Projetos',
+      'Idiomas',
+      'IA & Produtividade',
+      'n8n',
+      'APIs & Conexões'
     ]
   },
   progress: {
@@ -1400,24 +1439,1368 @@ const COURSES = [
         ]
       }
     ]
+  },
+
+  // 7. CURSO: GESTÃO E PROJETOS (Níveis I, II, III)
+  {
+    id: 'gestao-projetos',
+    code: 'PROJETOS',
+    title: 'Gestão e Projetos',
+    subtitle: 'Planejamento de Escopo, Cronogramas, Metodologias Ágeis e Governança de Entregas na SplitC',
+    categoryId: 'processos',
+    area: 'CS',
+    areas: ['CS', 'Revenue', 'Engenharia'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['Gestão e Projetos', 'SplitC', 'Processos de Handoff'],
+    topicTag: 'Projetos I ao III • Ágil & PMO',
+    instructor: 'PMO & Operações SplitC',
+    thumbGradient: 'from-[#190d01] via-[#3a1d04] to-[#f87f06]',
+    thumbLabel: 'PROJETOS • I AO III',
+    thumbIcon: 'targetGoal',
+    summary: 'Estruture projetos de ponta a ponta com escopo fechado, marcos claros, ritos ágeis (Kanban/Scrum), mitigação de riscos e previsibilidade de entrega.',
+    whatYouWillLearn: [
+      'Definir escopo, entregáveis, responsáveis (RACI) e cronograma realista com marcos (milestones)',
+      'Aplicar ritos ágeis (Kanban, sprints, dailies objetivas e priorização de backlog) no dia a dia da SplitC',
+      'Mapear riscos antecipadamente, gerenciar desvios de escopo e garantir Go-Live no prazo combinado'
+    ],
+    requirements: [
+      'Indicado para todos os times que conduzem implantações, iniciativas internas ou entregas técnicas'
+    ],
+    purpose: 'Garantir previsibilidade, organização e cumprimento rigoroso de prazos tanto na implantação de clientes quanto nos projetos estratégicos internos da SplitC.',
+    levels: [
+      {
+        id: 'proj-nivel-1',
+        roman: 'I',
+        code: 'PROJ I',
+        levelCode: 'N1',
+        title: 'Gestão e Projetos I: Escopo, Cronograma, Marcos e Matriz RACI',
+        duration: '2h 00m',
+        badgeTitle: 'Certificado Gestão e Projetos I — Fundamentos',
+        badgeColor: '#f87f06',
+        description: 'Aprenda a transformar demandas abertas em planos de projeto claros, com donos, datas e critérios de pronto.',
+        topics: ['Escopo & Não-Escopo', 'Marcos (Milestones)', 'Matriz RACI', 'Kickoff de Projeto'],
+        lessons: [
+          {
+            title: '1. Definindo Escopo, Não-Escopo e Critérios de Aceite',
+            duration: '16:30',
+            videoTitle: 'Como evitar mal-entendidos logo no primeiro dia do projeto',
+            notes: 'Documentar o que NÃO faz parte da fase atual é tão importante quanto documentar o que será entregue.'
+          },
+          {
+            title: '2. Cronograma por Marcos e Matriz de Responsabilidades (RACI)',
+            duration: '19:15',
+            videoTitle: 'Quem executa (R), quem aprova (A), quem é consultado (C) e informado (I)',
+            notes: 'Cada tarefa crítica deve ter exatamente um único dono (Accountable).'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Guia Atlassian — Gestão de Projetos e Matriz RACI',
+            type: 'Guia Prático',
+            url: 'https://www.atlassian.com/br/work-management/project-management',
+            description: 'Modelos práticos de estruturação de projetos e papéis.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Na matriz RACI de gestão de projetos, por que cada entregável deve ter clareza sobre quem é o responsável principal (Accountable)?',
+            options: [
+              'Para evitar que tarefas fiquem sem dono quando todo mundo acha que outra pessoa vai fazer',
+              'Para proibir a colaboração entre áreas',
+              'Apenas para preencher burocracia',
+              'Para eliminar prazos'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Por que devemos registrar explicitamente o "Não-Escopo" na abertura de um projeto?',
+            options: [
+              'Para alinhar expectativas desde o início e evitar aumento descontrolado de escopo (scope creep)',
+              'Para cancelar o projeto',
+              'Para esconder entregas do cliente',
+              'Porque o cronograma não tem datas'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. O que é um Milestone (Marco) dentro do cronograma de um projeto na SplitC?',
+            options: [
+              'Um ponto de controle relevante que sinaliza a conclusão de uma etapa crítica (ex: Dados Integrados, 1º Ciclo Homologado, Go-Live)',
+              'Qualquer mensagem trocada no chat',
+              'Uma tarefa sem data',
+              'Um erro no sistema'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'proj-nivel-2',
+        roman: 'II',
+        code: 'PROJ II',
+        levelCode: 'N2',
+        title: 'Gestão e Projetos II: Agilidade, Kanban, Priorização e Gestão de Riscos',
+        duration: '2h 20m',
+        badgeTitle: 'Certificado Gestão e Projetos II — Execução Ágil',
+        badgeColor: '#cc6805',
+        description: 'Gerencie o fluxo contínuo de entregas, destrave gargalos (WIP) e antecipe riscos antes que virem atrasos.',
+        topics: ['Fluxo Kanban & Limite de WIP', 'Priorização Impacto x Esforço', 'Mapeamento de Riscos', 'Status Report Executivo'],
+        lessons: [
+          {
+            title: '1. Controlando WIP (Work In Progress) e Destravando Gargalos',
+            duration: '18:10',
+            videoTitle: 'Pare de começar e comece a terminar: como ganhar vazão real nas entregas',
+            notes: 'Muitas frentes abertas ao mesmo tempo aumentam o tempo de espera de todas elas.'
+          },
+          {
+            title: '2. Gestão Proativa de Riscos e Status Report Semanal',
+            duration: '20:40',
+            videoTitle: 'Classificando probabilidade x impacto e comunicando planos de contorno',
+            notes: 'Risco identificado cedo tem plano de mitigação; risco ignorado vira crise.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Kanban Guide — Princípios de Fluxo e Limite de WIP',
+            type: 'Referência Ágil',
+            url: 'https://kanbanguides.org/',
+            description: 'Guia enxuto sobre gestão visual de fluxo e métricas de entrega.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. No método Kanban, qual é o efeito prático de limitar o WIP (quantidade de tarefas em andamento simultaneamente)?',
+            options: [
+              'Reduzir troca de contexto, expor gargalos rapidamente e concluir entregas em menos tempo (menor Lead Time)',
+              'Deixar o time ocioso',
+              'Aumentar o atraso das tarefas',
+              'Impedir novas ideias'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Qual é a estrutura ideal de um Status Report semanal de projeto?',
+            options: [
+              'Saúde do projeto (Farol Verde/Amarelo/Vermelho), o que foi concluído, próximos marcos e bloqueios/riscos com plano de ação',
+              'Um texto de 10 páginas sem datas nem responsáveis',
+              'Apenas dizer "tudo indo" sem evidências',
+              'Enviar somente após o fim do projeto'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Quando duas demandas concorrem pela mesma janela, como aplicar a Matriz Impacto x Esforço?',
+            options: [
+              'Priorizar primeiro os itens de Alto Impacto e Baixo Esforço (ganhos rápidos) e planejar os de Alto Impacto e Alto Esforço',
+              'Fazer primeiro o que tem menor impacto e maior esforço',
+              'Escolher por sorteio',
+              'Ignorar o impacto no cliente'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'proj-nivel-3',
+        roman: 'III',
+        code: 'PROJ III',
+        levelCode: 'N3',
+        title: 'Gestão e Projetos III: Governança Enterprise, Mudança de Escopo e Lições Aprendidas',
+        duration: '2h 30m',
+        badgeTitle: 'Certificado Gestão e Projetos III — Governança',
+        badgeColor: '#9b5108',
+        description: 'Conduza projetos multi-equipes de alta complexidade, controle mudanças formais e feche ciclos com melhoria contínua.',
+        topics: ['Change Request (Mudança de Escopo)', 'Gestão de Stakeholders', 'Indicadores On-Time Delivery', 'Retrospectiva & Post-Mortem'],
+        lessons: [
+          {
+            title: '1. Governança de Mudanças e Negociação de Prazo/Capacidade',
+            duration: '21:15',
+            videoTitle: 'Como absorver novos pedidos replanejando prazos de forma transparente',
+            notes: 'Toda adição relevante de escopo exige revalidação formal de prazo ou priorização.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Cases Enterprise SplitC',
+            type: 'Cases Reais',
+            url: 'https://www.splitc.com.br/clientes',
+            description: 'Veja como grandes operações estruturaram sua transformação com a SplitC.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Se durante o projeto surge um novo requisito complexo que não estava no escopo original, qual a conduta correta de governança?',
+            options: [
+              'Formalizar o impacto da mudança, negociando ajuste proporcional de prazo ou substituição de outro item de menor prioridade',
+              'Aceitar tudo mantendo a mesma data sem avisar o time técnico',
+              'Recusar sem avaliar a necessidade',
+              'Entregar sem testes'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Qual é o objetivo da reunião de Retrospectiva / Lições Aprendidas ao encerrar um projeto?',
+            options: [
+              'Identificar o que funcionou bem e o que pode ser padronizado ou melhorado nos próximos projetos da SplitC',
+              'Procurar culpados individuais',
+              'Refazer o projeto inteiro',
+              'Apenas arquivar pastas'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual indicador mede a porcentagem de projetos entregues dentro da data acordada no Kickoff?',
+            options: ['On-Time Delivery (OTD)', 'Taxa de Cliques', 'Consumo de Memória', 'Tamanho de Arquivo'],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  // 8. CURSO: ESPANHOL (Níveis I, II, III)
+  {
+    id: 'espanhol',
+    code: 'ESPANHOL',
+    title: 'Espanhol',
+    subtitle: 'Comunicação Corporativa, Reuniões e Vocabulário de Negócios e Comissões para América Latina',
+    categoryId: 'comunicacao',
+    area: 'Revenue',
+    areas: ['Revenue', 'CS', 'Engenharia'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['Idiomas', 'Comunicação com Cliente', 'SplitC'],
+    topicTag: 'Espanhol I ao III • LATAM',
+    instructor: 'Expansão & Cultura SplitC',
+    thumbGradient: 'from-[#190d01] via-[#462302] to-[#ea580c]',
+    thumbLabel: 'ESPANHOL • I AO III',
+    thumbIcon: 'globeLanguage',
+    summary: 'Elimine o "portunhol", domine falsos cognatos e conduza e-mails, demonstrações e reuniões de remuneração variável em espanhol profissional.',
+    whatYouWillLearn: [
+      'Evitar falsos amigos críticos (heterossemânticos) em reuniões e e-mails corporativos',
+      'Dominar o vocabulário de vendas, metas, comissões, planilhas e finanças em espanhol (LATAM)',
+      'Conduzir calls de descoberta, implantação e suporte consultivo com fluidez e cortesia profissional'
+    ],
+    requirements: [
+      'Aberto a todos os colaboradores de Revenue, CS e Engenharia'
+    ],
+    purpose: 'Preparar o time da SplitC para atender operações regionais e clientes na América Latina com postura executiva, clareza e confiança no idioma.',
+    levels: [
+      {
+        id: 'esp-nivel-1',
+        roman: 'I',
+        code: 'ESP I',
+        levelCode: 'N1',
+        title: 'Espanhol I: Saudações Executivas, E-mails e Falsos Cognatos',
+        duration: '2h 10m',
+        badgeTitle: 'Certificado Espanhol I — Comunicação Base',
+        badgeColor: '#f87f06',
+        description: 'Escreva e-mails claros, apresente seu cargo na SplitC e fuja das armadilhas entre português e espanhol.',
+        topics: ['Apresentação Pessoal & Cargo', 'Estrutura de E-mail Formal', 'Falsos Cognatos (Heterossemânticos)', 'Datas, Números e Moedas'],
+        lessons: [
+          {
+            title: '1. Falsos Cognatos que Todo Brasileiro Precisa Evitar em Negócios',
+            duration: '15:40',
+            videoTitle: 'Diferença real de palavras como "acordar", "escritorio", "fecha", "presupuesto" e "apellido"',
+            notes: 'Em espanhol: "fecha" é data, "presupuesto" é orçamento e "apellido" é sobrenome.'
+          },
+          {
+            title: '2. Escrevendo E-mails e Mensagens Corporativas em Espanhol',
+            duration: '18:20',
+            videoTitle: 'Abertura, pedidos de validação e fechamento cordial (Saludos cordiales)',
+            notes: 'Templates prontos para agendar calls e solicitar bases de dados.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Real Academia Española (RAE) — Dicionário Oficial',
+            type: 'Consulta Rápida',
+            url: 'https://dle.rae.es/',
+            description: 'Referência oficial de vocabulário e significados em língua espanhola.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Em uma reunião de negócios em espanhol, o que significa o termo "presupuesto"?',
+            options: ['Orçamento', 'Pressuposto teórico', 'Atraso', 'Assinatura'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Quando um cliente LATAM pergunta "Cuál es la fecha de cierre?", o que ele está perguntando?',
+            options: [
+              'Qual é a data de fechamento?',
+              'Onde fica a fechadura da porta?',
+              'Qual é a senha de acesso?',
+              'Quem fechou o contrato?'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual é a forma profissional adequada para encerrar um e-mail corporativo em espanhol?',
+            options: ['Saludos cordiales / Atentamente', 'Chau amigo', 'Hasta nunca', 'Sem despedida'],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'esp-nivel-2',
+        roman: 'II',
+        code: 'ESP II',
+        levelCode: 'N2',
+        title: 'Espanhol II: Vocabulário de Remuneração Variável, Dados e Reuniões',
+        duration: '2h 30m',
+        badgeTitle: 'Certificado Espanhol II — Negócios & RV',
+        badgeColor: '#cc6805',
+        description: 'Conduza reuniões de alinhamento explicando regras de comissão, planilhas, indicadores e integrações.',
+        topics: ['Termos de Comissões & Metas', 'Planilhas (Hojas de Cálculo) & Dados', 'Condução de Calls', 'Confirmação de Próximos Passos'],
+        lessons: [
+          {
+            title: '1. Glossário SplitC em Espanhol: Comisiones, Cuotas, Nómina e Facturación',
+            duration: '19:45',
+            videoTitle: 'Como traduzir folha de pagamento (nómina), faturamento (facturación) e atingimento (cumplimiento)',
+            notes: 'Dominar os termos exatos gera autoridade imediata com diretores financeiros e de RH.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'FundéuRAE — Espanhol de Negócios e Tecnologia',
+            type: 'Guia de Uso',
+            url: 'https://www.fundeu.es/',
+            description: 'Recomendações práticas sobre termos técnicos e corporativos em espanhol.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Como nos referimos à "folha de pagamento" e à "planilha" no espanhol corporativo?',
+            options: [
+              'Nómina (ou planilla de sueldos) e Hoja de cálculo',
+              'Hoja de árbol e Carpeta',
+              'Oficina e Apellido',
+              'Rato e Largo'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Em espanhol, a palavra "largo" ("un proceso muy largo") significa:',
+            options: ['Longo / extenso', 'Largo / amplo', 'Rápido', 'Barato'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual frase é ideal ao final de uma call em espanhol para alinhar os próximos passos?',
+            options: [
+              'Les envío un resumen con los acuerdos y próximos pasos por correo.',
+              'No hablamos más.',
+              'Cierro la llamada ahora.',
+              'Olvidemos la agenda.'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'esp-nivel-3',
+        roman: 'III',
+        code: 'ESP III',
+        levelCode: 'N3',
+        title: 'Espanhol III: Apresentações Executivas, Negociação e QBR LATAM',
+        duration: '2h 40m',
+        badgeTitle: 'Certificado Espanhol III — Fluência Executiva',
+        badgeColor: '#9b5108',
+        description: 'Apresente resultados de ROI, conduza negociações comerciais e gerencie contas estratégicas em espanhol.',
+        topics: ['Pitch de Valor SplitC em Espanhol', 'Contorno de Objeções', 'Apresentação de Dashboards e ROI'],
+        lessons: [
+          {
+            title: '1. Apresentando Economia de Tempo e Transparência da SplitC em Espanhol',
+            duration: '22:00',
+            videoTitle: 'Estruturando uma QBR e demonstração executiva para líderes LATAM',
+            notes: 'Conectando indicadores operacionais aos objetivos estratégicos do cliente.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Harvard Deusto — Artigos de Gestão e Negócios em Espanhol',
+            type: 'Leitura Executiva',
+            url: 'https://www.harvard-deusto.com/',
+            description: 'Pratique leitura de alto nível sobre vendas, liderança e tecnologia.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Qual expressão em espanhol traduz corretamente "retorno sobre o investimento" e "economia de tempo" em uma apresentação executiva?',
+            options: [
+              'Retorno de la inversión (ROI) y ahorro de tiempo operativo',
+              'Gasto de tiempo y pérdida',
+              'Cambio de escritorio',
+              'Sin indicadores'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Como pedir educadamente para compartilhar sua tela durante uma demonstração em espanhol?',
+            options: [
+              '¿Me permiten compartir mi pantalla para mostrarles el panel?',
+              'Miren aquí rápido.',
+              'Apaguen el computador.',
+              'No tengo pantalla.'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Quando um executivo menciona "los indicadores clave de rendimiento", ele está falando sobre:',
+            options: ['Os KPIs (indicadores-chave de desempenho)', 'Os cabos de rede', 'O endereço do prédio', 'As férias da equipe'],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  // 9. CURSO: INGLÊS (Níveis I, II, III)
+  {
+    id: 'ingles',
+    code: 'INGLES',
+    title: 'Inglês',
+    subtitle: 'Business & Tech English para Documentações, Reuniões, SaaS e Comunicação Internacional',
+    categoryId: 'comunicacao',
+    area: 'Engenharia',
+    areas: ['Engenharia', 'CS', 'Revenue'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['Idiomas', 'SplitC', 'Comunicação Corporativa'],
+    topicTag: 'Inglês I ao III • Business & Tech',
+    instructor: 'Desenvolvimento Global SplitC',
+    thumbGradient: 'from-[#1f2c3d] via-[#2b1806] to-[#f87f06]',
+    thumbLabel: 'INGLÊS • I AO III',
+    thumbIcon: 'globeLanguage',
+    summary: 'Domine o inglês aplicado à rotina de tecnologia, produto, dados e negócios SaaS: leitura técnica, e-mails, calls e termos de Sales Compensation.',
+    whatYouWillLearn: [
+      'Ler documentações técnicas, changelogs, APIs e materiais globais de SaaS sem depender de tradução literal',
+      'Escrever mensagens assíncronas, tickets e e-mails executivos em inglês claro e objetivo',
+      'Participar de reuniões usando o vocabulário internacional de comissões (ICM / Sales Compensation), dados e produto'
+    ],
+    requirements: [
+      'Aberto a todas as áreas da SplitC (Engenharia, CS e Revenue)'
+    ],
+    purpose: 'Ampliar o repertório técnico global da equipe e capacitar colaboradores para interações com parceiros, ferramentas globais e clientes multinacionais.',
+    levels: [
+      {
+        id: 'ing-nivel-1',
+        roman: 'I',
+        code: 'ING I',
+        levelCode: 'N1',
+        title: 'Inglês I: Leitura Técnica, Escrita Assíncrona e E-mails Profissionais',
+        duration: '2h 15m',
+        badgeTitle: 'Certificado Inglês I — Escrita & Leitura Tech',
+        badgeColor: '#f87f06',
+        description: 'Ganhe autonomia na leitura de documentações em inglês e escreva mensagens corporativas diretas.',
+        topics: ['Estrutura de E-mail em Inglês', 'Termos Essenciais de Produto & Dados', 'Phrasal Verbs do Trabalho', 'Falsos Cognatos em Inglês'],
+        lessons: [
+          {
+            title: '1. Escrevendo Mensagens e E-mails Profissionais Claros em Inglês',
+            duration: '17:20',
+            videoTitle: 'Como ir direto ao ponto com educação: I am reaching out to..., Please let me know by...',
+            notes: 'Em inglês corporativo, frases curtas e voz ativa soam muito mais naturais e profissionais.'
+          },
+          {
+            title: '2. Vocabulário Essencial de Tecnologia, Dados e Falsos Cognatos',
+            duration: '18:50',
+            videoTitle: 'Por que "actually" significa "na verdade" e "pretend" significa "fingir"',
+            notes: 'Dominando termos diários como payload, throughput, deprecation, deadline e workaround.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Cambridge Business English Dictionary',
+            type: 'Dicionário Oficial',
+            url: 'https://dictionary.cambridge.org/dictionary/english/',
+            description: 'Consulte pronúncia, exemplos corporativos e colocações naturais em inglês.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Em inglês corporativo, o que significa a palavra "actually" na frase "Actually, the report was updated yesterday"?',
+            options: ['Na verdade / de fato', 'Atualmente / hoje em dia', 'Futuramente', 'Infelizmente'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Qual frase em inglês solicita de maneira educada e profissional uma confirmação de prazo?',
+            options: [
+              'Could you please confirm if we are on track for Friday\'s deadline?',
+              'Give me now.',
+              'I pretend to finish.',
+              'You are late.'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Em documentações técnicas, o que significa dizer que um recurso está "deprecated"?',
+            options: [
+              'Está obsoleto/descontinuado e deve ser substituído pela versão mais nova recomendada',
+              'É o recurso mais novo e rápido do sistema',
+              'É obrigatório usar sempre',
+              'Está criptografado'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'ing-nivel-2',
+        roman: 'II',
+        code: 'ING II',
+        levelCode: 'N2',
+        title: 'Inglês II: Reuniões, Alinhamento de Projetos e Termos de Sales Compensation',
+        duration: '2h 35m',
+        badgeTitle: 'Certificado Inglês II — Calls & SaaS Vocabulary',
+        badgeColor: '#cc6805',
+        description: 'Participe de calls em inglês e domine os termos globais do mercado de Remuneração Variável (ICM) e SaaS.',
+        topics: ['Vocabulário Global de Comissões (Quota, Payout, Cap, Cliff)', 'Frases para Conduzir Calls', 'Métricas SaaS (ARR, Churn, NRR)'],
+        lessons: [
+          {
+            title: '1. Glossário Internacional de Remuneração Variável (Sales Compensation)',
+            duration: '20:30',
+            videoTitle: 'Entendendo Quota Attainment, Commission Tier, Accelerator, Clawback, Cap e Cliff',
+            notes: 'Esses são os termos usados por multinacionais ao desenhar planos globais de comissão.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'BBC Learning English — English at Work',
+            type: 'Prática de Áudio e Vídeo',
+            url: 'https://www.bbc.co.uk/learningenglish/english/features/english-at-work',
+            description: 'Episódios curtos focados em situações reais de reuniões e escritório.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Em planos globais de comissão de clientes multinacionais, o que significam "Quota Attainment" e "Cap"?',
+            options: [
+              'Atingimento de meta e Teto máximo de comissão',
+              'Cadastro de cliente e Cancelamento',
+              'Desconto comercial e Imposto',
+              'Férias e Benefícios'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Durante uma call em inglês, se você não ouviu bem um ponto e quer pedir para repetirem com naturalidade, qual frase usar?',
+            options: [
+              'Sorry, could you go over that last point again, please?',
+              'What?',
+              'I don\'t care.',
+              'Stop talking.'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. O que significa o termo "Clawback" em políticas de remuneração variável?',
+            options: [
+              'Estorno/reversão de comissão quando uma venda comissionada é cancelada ou inadimplente dentro do período previsto',
+              'Bônus de contratação',
+              'Aumento de salário fixo',
+              'Adiantamento de férias'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'ing-nivel-3',
+        roman: 'III',
+        code: 'ING III',
+        levelCode: 'N3',
+        title: 'Inglês III: Apresentações Executivas, Troubleshooting e Negociação Global',
+        duration: '2h 50m',
+        badgeTitle: 'Certificado Inglês III — Comunicação Executiva',
+        badgeColor: '#9b5108',
+        description: 'Apresente arquiteturas, dados e propostas de valor com segurança para lideranças internacionais.',
+        topics: ['Storytelling com Dados em Inglês', 'Comunicação de Incidentes & SLA', 'Negociação Executiva'],
+        lessons: [
+          {
+            title: '1. Apresentando Indicadores e Resultados para Stakeholders Globais',
+            duration: '22:40',
+            videoTitle: 'Estruturando contexto, impacto nos negócios e recomendação técnica em inglês',
+            notes: 'Como guiar a atenção do público usando transições claras em apresentações.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Harvard Business Review — Communication',
+            type: 'Leitura Avançada',
+            url: 'https://hbr.org/topic/subject/communication',
+            description: 'Artigos em inglês sobre comunicação executiva e liderança.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Ao apresentar um gráfico ou resultado em inglês para executivos, qual abertura destaca a conclusão principal logo de início?',
+            options: [
+              'The key takeaway from this cycle is an 80% reduction in processing time.',
+              'I don\'t know what this chart shows.',
+              'Maybe look at the numbers.',
+              'Skip this slide.'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Qual expressão em inglês significa "alinhar expectativas e definir responsáveis" ao final de uma reunião?',
+            options: [
+              'Align expectations and assign clear action owners',
+              'Close the browser window',
+              'Delay the project',
+              'Remove all metrics'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Em uma conversa técnica com o time global de TI do cliente, o que significa "Single Source of Truth (SSOT)"?',
+            options: [
+              'Fonte única da verdade (base oficial consolidada e confiável para os cálculos)',
+              'Servidor desligado',
+              'Planilha duplicada manual',
+              'Senha compartilhada'
+            ],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  // 10. CURSO: FERRAMENTAS DE IA PARA PRODUTIVIDADE (Níveis I, II, III)
+  {
+    id: 'ia-produtividade',
+    code: 'IA PROD',
+    title: 'Ferramentas de IA para Produtividade',
+    subtitle: 'Engenharia de Prompt, Aceleração de Análises, Documentação e Uso Seguro (LGPD) na SplitC',
+    categoryId: 'dados',
+    area: 'CS',
+    areas: ['CS', 'Engenharia', 'Revenue'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['IA & Produtividade', 'SplitC', 'SQL', 'Excel'],
+    topicTag: 'IA I ao III • Produtividade & LGPD',
+    instructor: 'Inovação & Produtividade SplitC',
+    thumbGradient: 'from-[#190d01] via-[#2b1806] to-[#f87f06]',
+    thumbLabel: 'IA & PRODUTIVIDADE • I AO III',
+    thumbIcon: 'sparklesAi',
+    summary: 'Multiplique sua velocidade operacional estruturando prompts precisos para revisar fórmulas/SQL, resumir reuniões e redigir materiais com 100% de segurança LGPD.',
+    whatYouWillLearn: [
+      'Estruturar prompts de alta precisão usando Papel + Contexto + Tarefa + Formato + Restrições',
+      'Aplicar rigorosamente as regras de Segurança da Informação e LGPD (anonimização de dados sensíveis ao usar IA)',
+      'Acelerar criação de documentações, atas, fórmulas de Excel, explicação de regras e revisão de queries SQL'
+    ],
+    requirements: [
+      'Obrigatório seguir a diretriz de anonimização de dados sensíveis de clientes (LGPD)'
+    ],
+    purpose: 'Dar superpoderes de produtividade aos colaboradores da SplitC eliminando tarefas repetitivas de escrita e formatação, sempre com revisão humana e conformidade total de segurança.',
+    levels: [
+      {
+        id: 'ia-nivel-1',
+        roman: 'I',
+        code: 'IA I',
+        levelCode: 'N1',
+        title: 'IA I: Engenharia de Prompt Prática e Segurança de Dados (LGPD)',
+        duration: '1h 50m',
+        badgeTitle: 'Certificado IA I — Prompts & Uso Seguro',
+        badgeColor: '#f87f06',
+        description: 'Domine a estrutura de um prompt excelente e saiba exatamente o que nunca enviar em ferramentas públicas de IA.',
+        topics: ['Framework PCTFR de Prompt', 'Anonimização & LGPD', 'Síntese de Atas e Textos', 'Verificação de Alucinações'],
+        lessons: [
+          {
+            title: '1. Regra de Ouro LGPD: Como Anonimizar Exemplos Antes de Usar IA',
+            duration: '14:50',
+            videoTitle: 'Nunca colar CPFs, nomes reais de comissionados, valores confidenciais ou chaves de API',
+            notes: 'Use sempre dados fictícios/mascarados (ex: Vendedor_A, 1000) para pedir ajuda com lógica ou estrutura.'
+          },
+          {
+            title: '2. Os 5 Blocos de um Prompt que Entrega Resultado na Primeira Tentativa',
+            duration: '18:30',
+            videoTitle: 'Papel (Role), Contexto, Tarefa, Exemplos (Few-Shot) e Formato de Saída',
+            notes: 'Quanto mais específico o formato de saída pedido (tabela, checklist, tópicos), menor o retrabalho.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Google Prompting Guide — Boas Práticas de Engenharia de Prompt',
+            type: 'Guia Oficial',
+            url: 'https://cloud.google.com/discover/what-is-prompt-engineering',
+            description: 'Fundamentos práticos para escrever instruções claras para modelos de linguagem.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Qual cuidado de segurança e LGPD é INDISPENSÁVEL ao usar ferramentas de IA no trabalho?',
+            options: [
+              'Jamais inserir CPFs, dados pessoais reais de clientes, senhas/tokens ou bases financeiras confidenciais sem anonimização',
+              'Subir a planilha inteira de folha de pagamento com CPFs reais em qualquer site público',
+              'Colar tokens de produção no prompt',
+              'Confiar no texto gerado sem nunca ler'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. O que torna um prompt muito mais eficaz do que um pedido vago de uma linha?',
+            options: [
+              'Definir contexto claro, objetivo da tarefa, restrições e o formato exato esperado na resposta (ex: tabela ou checklist)',
+              'Escrever tudo sem pontuação',
+              'Omitir o formato desejado',
+              'Usar apenas uma palavra solta'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. O que significa "alucinação" em modelos de IA generativa e como evitá-la no trabalho?',
+            options: [
+              'Quando a IA inventa uma informação com aparência convincente; evita-se fornecendo a fonte no prompt e fazendo revisão humana obrigatória',
+              'Quando o monitor pisca',
+              'Quando a internet cai',
+              'Significa que a IA nunca erra cálculos'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'ia-nivel-2',
+        roman: 'II',
+        code: 'IA II',
+        levelCode: 'N2',
+        title: 'IA II: Acelerando Fórmulas, Queries SQL, Documentação e E-mails',
+        duration: '2h 15m',
+        badgeTitle: 'Certificado IA II — Copiloto Analítico',
+        badgeColor: '#cc6805',
+        description: 'Use IA como copiloto para traduzir regras complexas, explicar fórmulas gigantes de Excel e revisar código SQL.',
+        topics: ['Explicação de Fórmulas Legadas', 'Geração e Revisão de SQL com Schema Fictício', 'Padronização de Documentação'],
+        lessons: [
+          {
+            title: '1. Traduzindo Fórmulas SE() Gigantes de Planilhas com Apoio de IA',
+            duration: '19:40',
+            videoTitle: 'Colando apenas a estrutura da fórmula (sem dados do cliente) para extrair as regras de negócio',
+            notes: 'Economize horas na leitura de planilhas antigas durante a implantação.'
+          },
+          {
+            title: '2. Revisão de Performance e Sintaxe SQL Usando Apenas o Esquema das Colunas',
+            duration: '21:10',
+            videoTitle: 'Passando apenas nomes de colunas e tipos para otimizar CTEs e Window Functions',
+            notes: 'Sempre valide o resultado final no banco real antes de homologar.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Política de Segurança e Privacidade SplitC',
+            type: 'Diretriz Interna',
+            url: 'https://www.splitc.com.br/politica-de-privacidade',
+            description: 'Diretrizes de proteção de dados aplicadas ao cotidiano operacional.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Qual a maneira segura e eficiente de pedir ajuda a uma IA para montar uma query SQL?',
+            options: [
+              'Informar apenas a estrutura/nomes das tabelas e colunas (com exemplo fictício) e depois validar a query gerada no banco real',
+              'Exportar todos os dados confidenciais dos clientes e colar no chat',
+              'Rodar em produção sem testar',
+              'Pedir sem dizer quais colunas existem'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Como a IA pode acelerar a etapa de entendimento de uma planilha complexa de comissão?',
+            options: [
+              'Decompondo uma fórmula extensa em etapas lógicas legíveis em português para conferência do analista',
+              'Substituindo a etapa de homologação com o cliente',
+              'Aprovando pagamentos sozinha sem revisão',
+              'Apagando as abas originais'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. O que é a técnica de "Few-Shot Prompting"?',
+            options: [
+              'Incluir 1 a 3 exemplos curtos do padrão de entrada e saída desejado dentro do próprio prompt para guiar o modelo',
+              'Desligar o computador rapidamente',
+              'Fazer perguntas sem verbo',
+              'Enviar prompts em branco'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'ia-nivel-3',
+        roman: 'III',
+        code: 'IA III',
+        levelCode: 'N3',
+        title: 'IA III: Templates Reutilizáveis, Assistentes de Time e Escala Operacional',
+        duration: '2h 20m',
+        badgeTitle: 'Certificado IA III — Multiplicador de Produtividade',
+        badgeColor: '#9b5108',
+        description: 'Crie bibliotecas de prompts padronizados para sua área e combine IA com fluxos de automação.',
+        topics: ['Biblioteca de Prompts por Área (CS, Dev, Revenue)', 'Padronização de Handoffs e Atas', 'IA + Fluxos Automatizados'],
+        lessons: [
+          {
+            title: '1. Construindo Prompts Padrão Reutilizáveis para Todo o Time',
+            duration: '20:15',
+            videoTitle: 'Transformando tarefas recorrentes de 40 minutos em fluxos revisados de 5 minutos',
+            notes: 'Padronizar prompts garante qualidade consistente em atas, especificações e comunicados.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Blog SplitC — Eficiência e Automação em Operações',
+            type: 'Conteúdo SplitC',
+            url: 'https://www.splitc.com.br/blog',
+            description: 'Artigos sobre escala operacional, tecnologia e gestão.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Qual o principal ganho de manter uma biblioteca interna de prompts padronizados por área (CS, Engenharia e Revenue)?',
+            options: [
+              'Garantir consistência de qualidade, segurança e velocidade para todos os membros do time, inclusive novos colaboradores',
+              'Impedir que as pessoas revisem textos',
+              'Tornar os textos confusos',
+              'Aumentar o tempo manual'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Na cultura da SplitC, quem é o responsável final pela exatidão de um e-mail, query ou documento gerado com auxílio de IA?',
+            options: [
+              'Sempre o colaborador humano que revisou, validou os números e enviou o material',
+              'Ninguém',
+              'O navegador de internet',
+              'O teclado'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Quando NÃO é recomendado usar um modelo de linguagem (LLM) puro sem apoio de calculadora/código/banco?',
+            options: [
+              'Para somar diretamente milhares de linhas financeiras no olho do texto — cálculos exatos devem rodar em SQL, Python, Excel ou no motor SplitC',
+              'Para resumir uma reunião',
+              'Para revisar a clareza de um e-mail',
+              'Para sugerir estrutura de tópicos'
+            ],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  // 11. CURSO: N8N (Níveis I, II, III)
+  {
+    id: 'n8n',
+    code: 'N8N',
+    title: 'n8n',
+    subtitle: 'Automação de Workflows, Gatilhos, Manipulação de JSON e Orquestração de Ferramentas sem Fricção',
+    categoryId: 'processos',
+    area: 'Engenharia',
+    areas: ['Engenharia', 'CS', 'Revenue'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['n8n', 'APIs & Conexões', 'IA & Produtividade', 'SplitC'],
+    topicTag: 'n8n I ao III • Automação Visual',
+    instructor: 'Automação & Operações SplitC',
+    thumbGradient: 'from-[#242424] via-[#3a1d04] to-[#ff5e69]',
+    thumbLabel: 'TRILHA N8N • I AO III',
+    thumbIcon: 'workflowAutomation',
+    summary: 'Construa fluxos automáticos no n8n conectando planilhas, CRMs, alertas internos, Webhooks e HTTP Requests para eliminar trabalho manual repetitivo.',
+    whatYouWillLearn: [
+      'Dominar os blocos fundamentais do n8n: Triggers (Schedule, Webhook, App Events), Action Nodes e Expressões {{ $json }}',
+      'Tratar, filtrar, unir (Merge) e transformar listas de itens JSON usando Set (Edit Fields), IF, Switch e Split Out',
+      'Conectar sistemas externos com HTTP Request, configurar credenciais seguras e monitorar falhas com Error Trigger'
+    ],
+    requirements: [
+      'Noções básicas de lógica (SE/ENTÃO) — não exige experiência prévia em programação'
+    ],
+    purpose: 'Automatizar rotinas operacionais de Revenue, CS e Engenharia, integrando notificações, alertas de SLA, coleta de dados e sincronização entre ferramentas.',
+    levels: [
+      {
+        id: 'n8n-nivel-1',
+        roman: 'I',
+        code: 'N8N I',
+        levelCode: 'N1',
+        title: 'n8n I: Conceitos de Workflow, Triggers, Nodes e Expressões JSON',
+        duration: '2h 15m',
+        badgeTitle: 'Certificado n8n I — Primeiros Workflows',
+        badgeColor: '#f87f06',
+        description: 'Entenda como dados fluem entre nós no n8n e crie suas primeiras automações agendadas e por evento.',
+        topics: ['Triggers vs Action Nodes', 'Estrutura de Itens JSON', 'Expressões Dinâmicas {{ $json.campo }}', 'Pin Data para Testes'],
+        lessons: [
+          {
+            title: '1. Como o n8n Pensa: Gatilhos (Triggers), Nós e Lista de Itens JSON',
+            duration: '16:45',
+            videoTitle: 'Entendendo Input, Output e como cada item percorre o fluxo automaticamente',
+            notes: 'Todo node no n8n recebe um array de objetos JSON e devolve um novo array transformado.'
+          },
+          {
+            title: '2. Mapeando Campos com Drag-and-Drop e Pin Data',
+            duration: '19:10',
+            videoTitle: 'Fixando dados de teste (Pin Data) para construir o fluxo sem disparar eventos reais toda hora',
+            notes: 'Usar Pin Data acelera em 5x a montagem e o teste do workflow.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Documentação Oficial n8n — Quickstart & Core Concepts',
+            type: 'Doc Oficial n8n',
+            url: 'https://docs.n8n.io/',
+            description: 'Guia oficial ilustrado de nós, expressões e conceitos do n8n.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. No n8n, qual é a diferença entre um nó Trigger (Gatilho) e um nó de Ação comum?',
+            options: [
+              'O Trigger inicia a execução do workflow (por horário, webhook ou evento), enquanto os nós de Ação processam ou enviam os dados em seguida',
+              'Não há diferença alguma',
+              'O Trigger só serve para apagar dados',
+              'Um workflow não pode ter Trigger'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Para que serve o recurso "Pin Data" durante a construção de um workflow no n8n?',
+            options: [
+              'Para congelar/salvar um exemplo real de resposta em um nó e testar os próximos passos sem precisar reexecutar a fonte externa repetidamente',
+              'Para bloquear a tela com senha',
+              'Para deletar credenciais',
+              'Para desligar o servidor'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual sintaxe de expressão o n8n utiliza para referenciar dinamicamente o campo "email" do item atual?',
+            options: ['{{ $json.email }}', 'SELECT email', '=PROCV(email)', '<html email>'],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'n8n-nivel-2',
+        roman: 'II',
+        code: 'N8N II',
+        levelCode: 'N2',
+        title: 'n8n II: Lógica Condicional (IF/Switch), Edit Fields, Merge e Loops',
+        duration: '2h 40m',
+        badgeTitle: 'Certificado n8n II — Transformação & Lógica',
+        badgeColor: '#cc6805',
+        description: 'Padronize campos, separe caminhos por regras de negócio, desmembre listas (Split Out) e cruze duas fontes.',
+        topics: ['Edit Fields (Set)', 'IF & Switch', 'Split Out & Aggregate', 'Merge Node (Cruzar Dados)'],
+        lessons: [
+          {
+            title: '1. Limpando Dados com Edit Fields (Set), IF e Switch',
+            duration: '21:20',
+            videoTitle: 'Roteando alertas diferentes conforme status, valor ou área responsável',
+            notes: 'Sempre padronize nomes e tipos dos campos logo após receber os dados.'
+          },
+          {
+            title: '2. Cruzando Duas Fontes no n8n com o Nó Merge (Combine by Matching Fields)',
+            duration: '23:15',
+            videoTitle: 'O equivalente visual ao JOIN do SQL e ao PROCX do Excel dentro do n8n',
+            notes: 'Perfeito para enriquecer dados de um CRM com uma planilha ou banco auxiliar.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'n8n Workflows — Galeria Oficial de Templates',
+            type: 'Templates Práticos',
+            url: 'https://n8n.io/workflows/',
+            description: 'Exemplos reais de automações prontas para estudo e inspiração.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Qual nó do n8n funciona de forma semelhante a um JOIN/PROCX para combinar dados de dois ramos diferentes usando uma chave em comum?',
+            options: ['Merge (modo Combine / Match)', 'Schedule Trigger', 'Sticky Note', 'Stop and Error'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Quando uma API devolve um único objeto contendo uma lista interna (ex: `vendas: [...]`) e queremos processar cada venda como um item separado no n8n, qual nó usamos?',
+            options: ['Split Out', 'Wait', 'No Operation', 'Webhook'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual nó é mais organizado quando precisamos direcionar o fluxo para 4 caminhos diferentes dependendo da área (CS, Engenharia, Sales ou Financeiro)?',
+            options: ['Switch', ' Cinco nós Wait seguidos', 'Apenas Sticky Note', 'Manual Trigger'],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'n8n-nivel-3',
+        roman: 'III',
+        code: 'N8N III',
+        levelCode: 'N3',
+        title: 'n8n III: Webhooks, HTTP Request, Credenciais Seguras e Monitoramento de Erros',
+        duration: '2h 50m',
+        badgeTitle: 'Certificado n8n III — Especialista em Automação',
+        badgeColor: '#9b5108',
+        description: 'Receba eventos em tempo real via Webhook, conecte qualquer API com HTTP Request e configure alertas automáticos de falha.',
+        topics: ['Webhook (Test URL vs Production URL)', 'HTTP Request & Credenciais Cofre', 'Retry On Fail & Rate Limit', 'Error Workflow (Monitoramento)'],
+        lessons: [
+          {
+            title: '1. Recebendo Eventos em Tempo Real com Webhook e Autenticação no Cofre do n8n',
+            duration: '22:30',
+            videoTitle: 'Por que nunca deixar tokens fixos no texto do nó e sempre usar Credentials do n8n',
+            notes: 'Atenção à diferença entre Test URL (enquanto edita) e Production URL (quando o workflow está Ativo).'
+          },
+          {
+            title: '2. Resiliência em Produção: Retry on Fail e Error Trigger',
+            duration: '19:50',
+            videoTitle: 'Sendo avisado automaticamente no canal da equipe se alguma execução falhar',
+            notes: 'Nenhum fluxo crítico entra em produção sem Error Workflow configurado.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'n8n Error Handling Best Practices',
+            type: 'Guia de Produção',
+            url: 'https://docs.n8n.io/flow-logic/error-handling/',
+            description: 'Como estruturar tratamento de falhas e retentativas automáticas.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Onde devemos armazenar API Keys e Bearer Tokens ao configurar um nó HTTP Request no n8n?',
+            options: [
+              'Dentro do gerenciador criptografado de Credentials (Credenciais) do n8n, nunca colados abertos no corpo/URL do workflow',
+              'Escritos no nome do workflow',
+              'Em uma Sticky Note pública',
+              'No título da planilha'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Ao ativar um workflow com nó Webhook para rodar sozinho em produção, qual URL deve ser cadastrada no sistema de origem?',
+            options: [
+              'A Production URL (e o workflow precisa estar com a chave Active ligada)',
+              'A Test URL que só funciona por 120 segundos',
+              'localhost:3000',
+              'Qualquer link sem domínio'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual recurso do n8n permite enviar um alerta automático para o time caso qualquer execução de produção apresente erro?',
+            options: ['Error Workflow (usando o nó Error Trigger)', 'Mudar a cor do fundo', 'Desativar logs', 'Executar manualmente'],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
+  },
+
+  // 12. CURSO: API — CONEXÕES & CONSUMO (Focado 100% em conectar/consumir APIs existentes, NÃO em criar backend)
+  {
+    id: 'api-conexoes',
+    code: 'API CONEX',
+    title: 'API: Conexões & Consumo',
+    subtitle: 'Como Ler Documentações, Autenticar Chaves, Testar Endpoints e Conectar ERPs/CRMs (Sem Criar Backend)',
+    categoryId: 'processos',
+    area: 'CS',
+    areas: ['CS', 'Engenharia', 'Revenue'],
+    levelCodes: ['N1', 'N2', 'N3'],
+    hasExam: true,
+    keywords: ['APIs & Conexões', 'n8n', 'Processos de Dados', 'SplitC'],
+    topicTag: 'Conexões API I ao III • Consumo Prático',
+    instructor: 'Integrações & Soluções SplitC',
+    thumbGradient: 'from-[#190d01] via-[#1f2c3d] to-[#f87f06]',
+    thumbLabel: 'CONEXÕES API • I AO III',
+    thumbIcon: 'plugConnection',
+    summary: 'Aprenda na prática a conectar ferramentas usando APIs existentes (sem programar APIs do zero): entenda Endpoints, Headers, Tokens, JSON, Paginação e Webhooks.',
+    whatYouWillLearn: [
+      'Entender como funciona a comunicação cliente-servidor ao consumir uma API (URL Base, Endpoint, GET/POST, Query Params e Status 200/401/404/429/500)',
+      'Configurar autenticações reais (API Key, Bearer Token, Basic Auth e OAuth) e testar conexões em ferramentas visuais como Postman, Insomnia ou n8n',
+      'Ler documentações de ERPs/CRMs (Swagger/OpenAPI), navegar em respostas JSON, lidar com paginação de dados e diagnosticar falhas de conexão junto ao cliente'
+    ],
+    requirements: [
+      'Não requer programação nem desenvolvimento de backend — foco 100% em conectar, autenticar e consumir APIs já existentes'
+    ],
+    purpose: 'Dar autonomia técnica para times de CS, Implantação, Dados e Revenue validarem credenciais, testarem endpoints de ERPs/CRMs (+500 fontes) e destravarem conexões com clientes da SplitC.',
+    levels: [
+      {
+        id: 'api-nivel-1',
+        roman: 'I',
+        code: 'API I',
+        levelCode: 'N1',
+        title: 'API I: Anatomia de uma Conexão, Endpoints, Métodos HTTP e Códigos de Status',
+        duration: '2h 00m',
+        badgeTitle: 'Certificado API Conexões I — Fundamentos',
+        badgeColor: '#f87f06',
+        description: 'Desmistifique o consumo de APIs: entenda o que compõe uma requisição e o que cada código de resposta significa.',
+        topics: ['O que é Consumir uma API', 'URL Base, Endpoint & Query Params', 'Métodos GET vs POST', 'Status HTTP (200, 400, 401, 403, 404, 500)'],
+        lessons: [
+          {
+            title: '1. Consumir vs Criar API: Como Sistemas Conversam na Prática',
+            duration: '15:30',
+            videoTitle: 'Entendendo Requisição (Request) e Resposta (Response) ao buscar vendas em um ERP/CRM',
+            notes: 'Na implantação e operação, nós consumimos a API pronta do ERP/CRM do cliente para trazer os dados para a SplitC.'
+          },
+          {
+            title: '2. Lendo URLs, Parâmetros de Filtro (?data_inicio=...) e Status HTTP',
+            duration: '18:45',
+            videoTitle: 'Sabendo na hora a diferença entre erro de senha (401), permissão (403) e instabilidade do ERP (500/502)',
+            notes: 'Identificar o código HTTP economiza dias de troca de e-mails com a TI do cliente.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Portal de Integrações SplitC — Conectores & APIs',
+            type: 'Documentação SplitC',
+            url: 'https://suporte.splitc.com.br/docs/integra%C3%A7%C3%B5es',
+            description: 'Veja como a SplitC se conecta a centenas de ERPs e CRMs do mercado.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Ao conectar a SplitC ao CRM de um cliente para apenas BUSCAR/CONSULTAR a lista de vendas fechadas, qual método HTTP normalmente é utilizado?',
+            options: ['GET', 'DELETE', 'DROP', 'FORMAT'],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Durante o teste de conexão com a API do ERP do cliente, o servidor respondeu com Status HTTP 401 (Unauthorized). O que isso indica?',
+            options: [
+              'A chave de API / token está ausente, vencida ou inválida (problema de autenticação)',
+              'A conexão funcionou perfeitamente e trouxe todos os dados',
+              'O computador está sem monitor',
+              'Os dados já foram calculados'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Na URL `https://api.erpcliente.com/v1/notas?mes=2026-11&status=pago`, o trecho após o `?` é chamado de:',
+            options: [
+              'Query Parameters (parâmetros de consulta usados para filtrar os dados retornados)',
+              'Senha do banco',
+              'Erro de digitação',
+              'Código de programação backend'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'api-nivel-2',
+        roman: 'II',
+        code: 'API II',
+        levelCode: 'N2',
+        title: 'API II: Autenticação (API Key, Bearer Token), Headers e Testes no Postman',
+        duration: '2h 25m',
+        badgeTitle: 'Certificado API Conexões II — Autenticação & Testes',
+        badgeColor: '#cc6805',
+        description: 'Aprenda a ler a documentação do fornecedor, configurar Headers de autenticação e testar chamadas sem escrever código.',
+        topics: ['Lendo Documentações Swagger/OpenAPI', 'Headers (Authorization, Content-Type)', 'API Key vs Bearer Token vs Basic Auth', 'Testando no Postman / Insomnia'],
+        lessons: [
+          {
+            title: '1. Como Ler a Documentação de API de um ERP/CRM em 5 Minutos',
+            duration: '20:10',
+            videoTitle: 'Onde encontrar a URL de produção, o tipo de autenticação exigido e os campos retornados',
+            notes: 'Foque sempre em 3 itens na doc: Authentication, Endpoint de Vendas/Notas e Limite por página.'
+          },
+          {
+            title: '2. Testando uma Conexão Real no Postman / Insomnia (Passo a Passo Visual)',
+            duration: '22:30',
+            videoTitle: 'Preenchendo Authorization: Bearer <token> e validando se a chave enviada pelo cliente tem acesso',
+            notes: 'Validar o token em 2 minutos no Postman antes de abrir tarefa técnica evita bloqueios na implantação.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'Postman Learning Center — Sending Your First Request',
+            type: 'Guia Prático Visual',
+            url: 'https://learning.postman.com/docs/sending-requests/requests/',
+            description: 'Como testar requisições de API visualmente sem precisar programar.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Quando a documentação de uma API pede para enviar um "Bearer Token", em qual parte da requisição ele é configurado?',
+            options: [
+              'No cabeçalho (Header) `Authorization`, no formato `Bearer SEU_TOKEN` (ou na aba Auth do Postman/n8n)',
+              'No nome do arquivo PDF',
+              'Público na assinatura do e-mail',
+              'Não precisa enviar em lugar nenhum'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. Qual a diferença prática entre receber um erro HTTP 401 e um erro HTTP 403 ao testar a chave de API enviada pelo cliente?',
+            options: [
+              '401 significa credencial inválida/não autenticada; 403 significa que a chave existe, mas aquele usuário não tem permissão para ler aquele módulo/recurso',
+              'Ambos significam sucesso',
+              '403 significa internet rápida',
+              'Não existe diferença'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Para que serve o Header `Content-Type: application/json` ao enviar dados em uma requisição POST?',
+            options: [
+              'Para avisar ao sistema de destino que o corpo (Body) da mensagem está estruturado no formato JSON',
+              'Para transformar o texto em imagem',
+              'Para apagar a tabela',
+              'Para cancelar a autenticação'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 'api-nivel-3',
+        roman: 'III',
+        code: 'API III',
+        levelCode: 'N3',
+        title: 'API III: Leitura de JSON, Paginação, Rate Limit e Webhooks na Operação',
+        duration: '2h 35m',
+        badgeTitle: 'Certificado API Conexões III — Integrações & JSON',
+        badgeColor: '#9b5108',
+        description: 'Interprete payloads JSON aninhados, entenda paginação de grandes volumes, limites de requisição e Webhooks.',
+        topics: ['Lendo Objetos e Listas JSON', 'Paginação (Page, Limit, Cursor)', 'Rate Limit (Status 429)', 'Polling vs Webhook'],
+        lessons: [
+          {
+            title: '1. Navegando em Respostas JSON e Entendendo Paginação de Dados',
+            duration: '21:00',
+            videoTitle: 'Por que uma API retorna apenas 100 registros por vez e como funcionam page, limit e next_cursor',
+            notes: 'Fundamental para conferir se 100% das notas fiscais do mês vieram na carga.'
+          },
+          {
+            title: '2. Rate Limit (HTTP 429) e Diferença entre Busca Ativa (API GET) e Webhook',
+            duration: '19:25',
+            videoTitle: 'Quando buscar dados em lote por horário e quando receber eventos automáticos via Webhook',
+            notes: 'Enquanto no GET nós perguntamos ao ERP, no Webhook o próprio ERP avisa assim que a venda acontece.'
+          }
+        ],
+        recommendations: [
+          {
+            title: 'MDN Web Docs — Códigos de Status de Respostas HTTP',
+            type: 'Consulta Rápida',
+            url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status',
+            description: 'Referência em português de todos os códigos HTTP encontrados em conexões de API.'
+          }
+        ],
+        quiz: [
+          {
+            type: 'multiple_choice',
+            question: '1. Se um cliente teve 2.500 vendas no mês, mas ao fazer uma chamada simples na API vieram apenas 100 vendas, qual conceito de API explica isso?',
+            options: [
+              'Paginação (a API divide grandes volumes em páginas, exigindo percorrer `page`/`offset` ou `cursor` até buscar todos os lotes)',
+              'As outras 2.400 vendas sumiram do ERP',
+              'O formato JSON só aceita 100 linhas no mundo todo',
+              'Erro no monitor'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '2. O que significa receber o Status HTTP 429 (Too Many Requests) durante uma sincronização?',
+            options: [
+              'Atingimos o Rate Limit (limite máximo de requisições por minuto permitido pela API de origem), sendo necessário aguardar/espaçar as chamadas',
+              'A senha foi alterada definitivamente',
+              'A URL não existe (404)',
+              'O arquivo está em branco'
+            ],
+            correctIndex: 0
+          },
+          {
+            type: 'multiple_choice',
+            question: '3. Qual a principal diferença entre consumir uma API via GET agendado e receber um Webhook?',
+            options: [
+              'No GET nós consultamos a API periodicamente; no Webhook o sistema de origem envia automaticamente uma notificação (POST) assim que um evento ocorre',
+              'Webhook é uma planilha impressa',
+              'GET só funciona uma vez por ano',
+              'Não há diferença entre os dois'
+            ],
+            correctIndex: 0
+          }
+        ]
+      }
+    ]
   }
 ];
 
 // ============================================================================
 // PERSISTÊNCIA DINÂMICA DO CATÁLOGO DE CURSOS & PALAVRAS-CHAVE (PAINEL ADMIN)
 // ============================================================================
-const CUSTOM_COURSES_STORAGE_KEY = 'universidade_splitc_catalog_v5';
-const CUSTOM_KEYWORDS_STORAGE_KEY = 'universidade_splitc_keywords_v5';
+const CUSTOM_COURSES_STORAGE_KEY = 'universidade_splitc_catalog_v6';
+const CUSTOM_KEYWORDS_STORAGE_KEY = 'universidade_splitc_keywords_v6';
+const DELETED_COURSES_STORAGE_KEY = 'universidade_splitc_deleted_ids_v6';
 
-// Guarda cópia imutável dos cursos padrão para permitir restauração
+// Guarda cópia imutável dos cursos padrão para permitir restauração e mesclagem automática de novos cursos oficiais
 const DEFAULT_COURSES = JSON.parse(JSON.stringify(COURSES));
 const DEFAULT_KEYWORDS = [...FILTER_GROUPS.keywords.options];
 
+function getDeletedDefaultCourseIds() {
+  try {
+    const raw = localStorage.getItem(DELETED_COURSES_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
 function loadDynamicCatalogIntoMemory() {
   try {
-    // Migra automaticamente cursos customizados salvos em chaves anteriores (v3/v4) se v5 ainda não existir
+    // Migra automaticamente cursos customizados salvos em chaves anteriores (v3/v4/v5) se v6 ainda não existir
     if (!localStorage.getItem(CUSTOM_COURSES_STORAGE_KEY)) {
       const legacyCatalog =
+        localStorage.getItem('universidade_splitc_catalog_v5') ||
         localStorage.getItem('universidade_splitc_catalog_v4') ||
         localStorage.getItem('universidade_splitc_catalog_v3');
       if (legacyCatalog) {
@@ -1429,16 +2812,30 @@ function loadDynamicCatalogIntoMemory() {
     if (rawKeywords) {
       const parsedKw = JSON.parse(rawKeywords);
       if (Array.isArray(parsedKw) && parsedKw.length > 0) {
-        FILTER_GROUPS.keywords.options = parsedKw;
+        const mergedKw = [...new Set([...DEFAULT_KEYWORDS, ...parsedKw])];
+        FILTER_GROUPS.keywords.options = mergedKw;
       }
+    } else {
+      FILTER_GROUPS.keywords.options = [...DEFAULT_KEYWORDS];
     }
 
     const rawCourses = localStorage.getItem(CUSTOM_COURSES_STORAGE_KEY);
     if (rawCourses) {
       const parsedCourses = JSON.parse(rawCourses);
       if (Array.isArray(parsedCourses) && parsedCourses.length > 0) {
+        const deletedIds = new Set(getDeletedDefaultCourseIds());
+        const existingIds = new Set(parsedCourses.map(c => c.id));
+        const mergedCourses = [...parsedCourses];
+
+        // Garante que novos cursos oficiais adicionados ao código apareçam automaticamente sem apagar edições do Admin
+        DEFAULT_COURSES.forEach(defCourse => {
+          if (!existingIds.has(defCourse.id) && !deletedIds.has(defCourse.id)) {
+            mergedCourses.push(JSON.parse(JSON.stringify(defCourse)));
+          }
+        });
+
         COURSES.length = 0;
-        parsedCourses.forEach(c => COURSES.push(c));
+        mergedCourses.forEach(c => COURSES.push(c));
       }
     }
   } catch (e) {
@@ -1476,6 +2873,9 @@ function saveKeywordsToStorage(keywordsArray) {
 
 function upsertCourseFromAdmin(courseObj) {
   loadDynamicCatalogIntoMemory();
+  const deletedIds = getDeletedDefaultCourseIds().filter(id => id !== courseObj.id);
+  localStorage.setItem(DELETED_COURSES_STORAGE_KEY, JSON.stringify(deletedIds));
+
   const idx = COURSES.findIndex(c => c.id === courseObj.id);
   if (idx !== -1) {
     COURSES[idx] = courseObj;
@@ -1494,6 +2894,10 @@ function upsertCourseFromAdmin(courseObj) {
 
 function deleteCourseFromAdmin(courseId) {
   loadDynamicCatalogIntoMemory();
+  const deletedIds = new Set(getDeletedDefaultCourseIds());
+  deletedIds.add(courseId);
+  localStorage.setItem(DELETED_COURSES_STORAGE_KEY, JSON.stringify([...deletedIds]));
+
   const filtered = COURSES.filter(c => c.id !== courseId);
   saveCatalogToStorage(filtered);
 }
@@ -1668,6 +3072,7 @@ function resetDemoState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_USER));
   localStorage.removeItem(CUSTOM_COURSES_STORAGE_KEY);
   localStorage.removeItem(CUSTOM_KEYWORDS_STORAGE_KEY);
+  localStorage.removeItem(DELETED_COURSES_STORAGE_KEY);
   localStorage.removeItem(FORUM_STORAGE_KEY);
   window.location.reload();
 }
@@ -2595,7 +4000,7 @@ function downloadCourseBadge(levelOrCourseId) {
 // ============================================================================
 // FÓRUM DE DISCUSSÕES POR CURSOS EM VIGOR & NÍVEIS (PERSISTÊNCIA LOCAL)
 // ============================================================================
-const FORUM_STORAGE_KEY = 'universidade_splitc_forum_v1';
+const FORUM_STORAGE_KEY = 'universidade_splitc_forum_v2';
 
 const FORUM_CATEGORIES = {
   duvida: { id: 'duvida', label: 'Dúvida Técnica' },
@@ -2741,6 +4146,60 @@ const DEFAULT_FORUM_TOPICS = [
     resolved: false,
     likedBy: ['thiago.alves@splitc.com.br'],
     replies: []
+  },
+  {
+    id: 'topic-api-conexoes-401-403',
+    courseId: 'api-conexoes',
+    levelId: 'api-nivel-2',
+    category: 'dica',
+    title: 'Como testar em 1 minuto no Postman se o Token do ERP do cliente tem permissão de leitura',
+    content: 'Depois de fazer o Nível II de API: Conexões & Consumo, passei a validar a chave enviada pelo cliente direto no Postman antes de abrir chamado para Engenharia. Se dá 401 peço para regenerar o token; se dá 403 já aviso exatamente qual escopo/módulo falta liberar no usuário de integração!',
+    codeSnippet: "GET https://api.erpcliente.com/v1/notas?limit=5\nAuthorization: Bearer <TOKEN_RECEBIDO>",
+    authorName: 'Mariana Costa',
+    authorEmail: 'mariana.costa@splitc.com.br',
+    authorRole: 'Analista de Implantação • CS',
+    authorSeed: 'MC',
+    authorPhoto: '',
+    createdAt: '02/12/2026 às 09:15',
+    resolved: false,
+    likedBy: ['vinicius@splitc.com.br', 'lucas.dados@splitc.com.br'],
+    replies: []
+  },
+  {
+    id: 'topic-n8n-webhook-alertas',
+    courseId: 'n8n',
+    levelId: 'n8n-nivel-3',
+    category: 'discussao',
+    title: 'Fluxo no n8n para avisar automaticamente quando um cliente envia base fora do padrão',
+    content: 'Alguém já montou um workflow com Webhook + IF + alerta no canal interno usando Error Trigger no n8n? Estou aplicando o Nível III para monitorar recepção de arquivos e queria trocar figurinhas sobre boas práticas.',
+    codeSnippet: '',
+    authorName: 'Thiago Alves',
+    authorEmail: 'thiago.alves@splitc.com.br',
+    authorRole: 'Tech Lead de Regras • Engenharia',
+    authorSeed: 'TA',
+    authorPhoto: '',
+    createdAt: '02/12/2026 às 08:45',
+    resolved: false,
+    likedBy: ['vinicius@splitc.com.br'],
+    replies: []
+  },
+  {
+    id: 'topic-ia-prompts-lgpd',
+    courseId: 'ia-produtividade',
+    levelId: 'ia-nivel-2',
+    category: 'dica',
+    title: 'Template de prompt seguro (sem dados do cliente) para traduzir fórmulas SE() gigantes',
+    content: 'Deixando aqui o modelo de prompt que aprendi no curso de Ferramentas de IA para Produtividade: troco os nomes de abas/clientes por termos genéricos e peço para listar cada regra de elegibilidade e faixa em formato de tabela. Economiza muito tempo!',
+    codeSnippet: '',
+    authorName: 'Camila Ferreira',
+    authorEmail: 'camila.ferreira@splitc.com.br',
+    authorRole: 'Especialista de Implantação • CS',
+    authorSeed: 'CF',
+    authorPhoto: '',
+    createdAt: '01/12/2026 às 19:20',
+    resolved: true,
+    likedBy: ['rafael.mendes@splitc.com.br'],
+    replies: []
   }
 ];
 
@@ -2762,8 +4221,21 @@ function formatForumNowTimestamp() {
 
 function loadRawForumTopics() {
   try {
-    const raw = localStorage.getItem(FORUM_STORAGE_KEY);
+    let raw = localStorage.getItem(FORUM_STORAGE_KEY);
     if (!raw) {
+      const legacyV1 = localStorage.getItem('universidade_splitc_forum_v1');
+      if (legacyV1) {
+        const parsedV1 = JSON.parse(legacyV1);
+        if (Array.isArray(parsedV1)) {
+          const existingIds = new Set(parsedV1.map(t => t.id));
+          const merged = [
+            ...parsedV1,
+            ...DEFAULT_FORUM_TOPICS.filter(d => !existingIds.has(d.id))
+          ];
+          localStorage.setItem(FORUM_STORAGE_KEY, JSON.stringify(merged));
+          return JSON.parse(JSON.stringify(merged));
+        }
+      }
       localStorage.setItem(FORUM_STORAGE_KEY, JSON.stringify(DEFAULT_FORUM_TOPICS));
       return JSON.parse(JSON.stringify(DEFAULT_FORUM_TOPICS));
     }
