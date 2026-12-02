@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fórum de Discussões — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Oficial + Busca de Tópicos -->
+      <div class="flex items-center gap-6 flex-1">
+        <a href="index.html" class="flex items-center shrink-0">
+          <img
+            src="logo-universidade-splitc.png"
+            alt="Universidade SplitC"
+            class="h-11 sm:h-12 w-auto object-contain"
+          />
+        </a>
+
+        <div class="relative hidden md:block w-full max-w-md">
+          <input
+            id="forumSearchInput"
+            type="text"
+            oninput="renderForumPageContent()"
+            placeholder="Pesquisar tópicos, dúvidas, SQL, cursos ou autores..."
+            class="w-full rounded-full bg-[#f7f7f7] border border-[#e5e5e5] pl-10 pr-4 py-2 text-xs text-[#242424] placeholder-[#525252] focus:outline-none focus:border-[#f87f06] focus:bg-white focus:ring-2 focus:ring-[#fee5cd] transition"
+          />
+          <svg class="w-4 h-4 text-[#525252] absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Navegação Direita -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a href="index.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition hidden sm:flex items-center gap-1.5">
+          <span>Cursos</span>
+        </a>
+
+        <a href="forum.html" class="text-xs font-bold bg-[#fff7f0] text-[#190d01] border border-[#fee5cd] px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            <path d="M8 11h8"></path>
+            <path d="M8 15h5"></path>
+          </svg>
+          <span>Fórum</span>
+        </a>
+
+        <a href="admin.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
+          </svg>
+          <span class="hidden sm:inline">Admin</span>
+        </a>
+
+        <a href="profile.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+          <span class="hidden lg:inline">Meus Broches</span>
+          <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fee5cd] text-[#9b5108]">2</span>
+        </a>
+
+        <a href="profile.html" class="flex items-center gap-2 border border-[#e5e5e5] hover:border-[#f87f06] bg-white px-2.5 py-1.5 rounded-full transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white overflow-hidden">
+            VC
+          </div>
+          <span id="navUserName" class="hidden md:inline text-xs font-semibold text-[#190d01] pr-1">Vinícius Colaborador</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Superior do Fórum (Identidade Oficial SplitC) -->
+  <section class="bg-gradient-to-r from-[#190d01] via-[#2b1603] to-[#462302] text-white border-b border-[#fee5cd]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f87f06]/20 border border-[#f87f06]/40 text-[#ffa84b] text-xs font-bold uppercase tracking-wider">
+            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              <path d="M8 11h8"></path>
+              <path d="M8 15h5"></path>
+            </svg>
+            <span>Comunidade Interna • Universidade SplitC</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Fórum de <span class="bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] bg-clip-text text-transparent">Cursos &amp; Níveis</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-[#fee5cd]/90 leading-relaxed max-w-2xl">
+            Tire dúvidas técnicas, compartilhe queries SQL, discuta casos práticos das aulas e troque aprendizados com os times de CS, Engenharia e Revenue sobre todos os cursos em vigor.
+          </p>
+        </div>
+
+        <!-- Indicadores Rápidos + Botão Oficial Novo Tópico -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-4 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+              <span id="statTotalTopics" class="block text-lg font-extrabold text-[#ffa84b]">0</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#fee5cd]">Tópicos</span>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+              <span id="statTotalReplies" class="block text-lg font-extrabold text-white">0</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#fee5cd]">Comentários</span>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-center">
+              <span id="statActiveCourses" class="block text-lg font-extrabold text-emerald-400">0</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#fee5cd]">Cursos Ativos</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openNewTopicComposer()"
+            class="group/btn pl-5 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-between gap-3"
+          >
+            <span>Criar Novo Tópico</span>
+            <span class="w-8 h-8 rounded-full bg-white/25 group-hover/btn:bg-white/35 flex items-center justify-center shrink-0 transition">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal: Filtro por Cursos em Vigor & Níveis (Esquerda) + Feed e Discussões (Direita) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Busca Mobile -->
+    <div class="md:hidden mb-6 relative">
+      <input
+        id="forumSearchInputMobile"
+        type="text"
+        oninput="syncMobileSearch(this.value)"
+        placeholder="Pesquisar tópicos, cursos ou níveis..."
+        class="w-full rounded-full bg-[#f7f7f7] border border-[#e5e5e5] pl-10 pr-4 py-2.5 text-xs text-[#242424] placeholder-[#525252] focus:outline-none focus:border-[#f87f06] focus:bg-white transition"
+      />
+      <svg class="w-4 h-4 text-[#525252] absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- =================================================================== -->
+      <!-- COLUNA ESQUERDA (4 Colunas): CURSOS EM VIGOR, NÍVEIS E CATEGORIAS   -->
+      <!-- =================================================================== -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+        
+        <!-- Card: Cursos em Vigor e seus Níveis -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-5 space-y-4 shadow-2xs">
+          <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-3">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-[#f87f06]">Navegação por Trilha</span>
+              <h2 class="text-base font-bold text-[#190d01]">Cursos em Vigor &amp; Níveis</h2>
+            </div>
+            <button
+              id="btnClearSidebarFilters"
+              type="button"
+              onclick="resetForumFilters()"
+              class="hidden text-[11px] font-bold text-[#f87f06] hover:text-[#cc6805] underline"
+            >
+              Ver todos
+            </button>
+          </div>
+
+          <div id="sidebarCoursesTree" class="space-y-2"></div>
+        </div>
+
+        <!-- Card: Filtro por Tipo de Tópico -->
+        <div class="bg-white border border-[#e5e5e5] rounded-3xl p-5 space-y-3 shadow-2xs">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-[#525252]">Filtrar por Categoria</span>
+          <div id="sidebarCategoriesList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+      </aside>
+
+      <!-- =================================================================== -->
+      <!-- COLUNA DIREITA (8 Colunas): CRIADOR DE TÓPICO + DISCUSSÕES          -->
+      <!-- =================================================================== -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- FORMULÁRIO EXPANSÍVEL: CRIAR NOVO TÓPICO NO FÓRUM -->
+        <section id="newTopicComposerCard" class="hidden bg-white border-2 border-[#f87f06] rounded-3xl p-6 sm:p-7 shadow-md space-y-5">
+          <div class="flex items-center justify-between border-b border-[#e5e5e5] pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center text-[#f87f06] shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  <line x1="12" y1="8" x2="12" y2="14"></line>
+                  <line x1="9" y1="11" x2="15" y2="11"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-[#190d01]">Abrir Novo Tópico de Discussão</h3>
+                <p class="text-xs text-[#525252]">Vincule seu comentário ou dúvida a um curso em vigor e ao nível correspondente.</p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="closeNewTopicComposer()"
+              class="p-2 rounded-xl text-[#525252] hover:text-[#190d01] hover:bg-[#f7f7f7] transition"
+              aria-label="Fechar criador de tópico"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <form id="newTopicForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">Curso em Vigor *</label>
+                <select
+                  id="topicCourseSelect"
+                  onchange="populateTopicLevelSelect()"
+                  class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2.5 text-xs font-bold text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd]"
+                ></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">Nível do Curso</label>
+                <select
+                  id="topicLevelSelect"
+                  class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2.5 text-xs font-semibold text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd]"
+                ></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">Categoria *</label>
+                <select
+                  id="topicCategorySelect"
+                  class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3 py-2.5 text-xs font-semibold text-[#190d01] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd]"
+                >
+                  <option value="duvida">Dúvida Técnica</option>
+                  <option value="discussao">Discussão de Aula</option>
+                  <option value="dica">Dica Prática</option>
+                  <option value="sugestao">Sugestão</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">Título do Tópico *</label>
+              <input
+                id="topicTitleInput"
+                type="text"
+                required
+                placeholder="Ex: Dúvida sobre uso de LEFT JOIN na aula 2 de SQL II..."
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-sm text-[#190d01] placeholder-[#ababab] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd]"
+              />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#3b3b3b] mb-1.5">Mensagem / Detalhes da Discussão *</label>
+              <textarea
+                id="topicContentInput"
+                rows="4"
+                required
+                placeholder="Descreva sua dúvida, insight da aula ou dica prática para os colegas..."
+                class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs sm:text-sm text-[#190d01] placeholder-[#ababab] focus:outline-none focus:border-[#f87f06] focus:ring-2 focus:ring-[#fee5cd]"
+              ></textarea>
+            </div>
+
+            <!-- Bloco Opcional de Query SQL / Fórmula -->
+            <div>
+              <button
+                type="button"
+                onclick="toggleTopicCodeField()"
+                class="text-xs font-bold text-[#9b5108] hover:text-[#f87f06] inline-flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+                <span id="toggleTopicCodeLabel">+ Anexar Query SQL ou Fórmula (Opcional)</span>
+              </button>
+
+              <div id="topicCodeWrapper" class="hidden mt-2 rounded-xl overflow-hidden border border-[#2b1603] bg-[#190d01]">
+                <div class="px-3.5 py-1.5 bg-[#2b1603] border-b border-white/10 text-[10px] font-mono text-[#fee5cd]/75">
+                  TRECHO DE CÓDIGO SQL / FÓRMULA EXCEL
+                </div>
+                <textarea
+                  id="topicCodeInput"
+                  rows="3"
+                  placeholder="Ex: SELECT id_vendedor, SUM(valor_comissao) FROM apuracoes GROUP BY id_vendedor;"
+                  class="w-full bg-[#190d01] text-[#ffa84b] placeholder-[#fee5cd]/30 font-mono text-xs p-3 focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <div id="topicFormError" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-700"></div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+              <button
+                type="button"
+                onclick="closeNewTopicComposer()"
+                class="px-4 py-2 rounded-full bg-[#f7f7f7] hover:bg-[#e5e5e5] text-xs font-bold text-[#525252] transition"
+              >
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="group/btn pl-5 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2.5"
+              >
+                <span>Publicar Tópico no Fórum</span>
+                <span class="w-7 h-7 rounded-full bg-white/25 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Barra de Contexto / Ordenação -->
+        <div class="bg-white border border-[#e5e5e5] rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="activeContextTitle" class="text-sm font-bold text-[#190d01]">Todas as Discussões</span>
+            <span id="activeContextCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">0 tópicos</span>
+            <a
+              id="btnOpenFilteredCourse"
+              href="index.html"
+              class="hidden inline-flex items-center gap-1 text-xs font-bold text-[#f87f06] hover:text-[#cc6805] ml-1"
+            >
+              <span>Acessar Curso</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="forumSortSelect" class="text-[11px] font-semibold text-[#525252]">Ordenar:</label>
+            <select
+              id="forumSortSelect"
+              onchange="renderForumPageContent()"
+              class="rounded-xl bg-[#f7f7f7] border border-[#e5e5e5] px-3 py-1.5 text-xs font-semibold text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+            >
+              <option value="recent">Mais recentes</option>
+              <option value="popular">Mais úteis / votados</option>
+              <option value="replies">Mais comentados</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista de Tópicos e Threads de Comentários -->
+        <div id="forumTopicsContainer" class="space-y-4"></div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Fórum Oficial de Colaboradores</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-[#f87f06] font-semibold transition">Coleção de Cursos</a>
+        <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil &amp; Broches</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let selectedForumCourseId = 'ALL';
+    let selectedForumLevelId = 'ALL';
+    let selectedForumCategory = 'ALL'; // 'ALL' | 'duvida' | 'discussao' | 'dica' | 'sugestao' | 'resolved'
+    let expandedTopicIds = new Set();
+    let openReplyCodeTopicIds = new Set();
+
+    function initForumPage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const paramCourse = params.get('course');
+      const paramLevel = params.get('level');
+      const paramTopic = params.get('topic');
+      const paramNew = params.get('new');
+
+      if (paramCourse && getCourseById(paramCourse)) {
+        selectedForumCourseId = paramCourse;
+        if (paramLevel) {
+          selectedForumLevelId = paramLevel;
+        }
+      }
+
+      if (paramTopic) {
+        expandedTopicIds.add(paramTopic);
+      }
+
+      refreshForumNavbar();
+      renderForumPageContent();
+
+      // Abre o primeiro tópico por padrão caso nenhum esteja aberto, para evidenciar as discussões
+      const allTopics = getForumTopics(true);
+      if (expandedTopicIds.size === 0 && allTopics.length > 0) {
+        expandedTopicIds.add(allTopics[0].id);
+        renderForumPageContent();
+      }
+
+      if (paramNew === '1') {
+        openNewTopicComposer();
+      }
+    }
+
+    function refreshForumNavbar() {
+      loadDynamicCatalogIntoMemory();
+      const state = getAppState();
+      document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
+      renderNavbarUserAvatar(document.getElementById('navAvatar'), state);
+      document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
+    }
+
+    function syncMobileSearch(val) {
+      const desktopInput = document.getElementById('forumSearchInput');
+      if (desktopInput) desktopInput.value = val;
+      renderForumPageContent();
+    }
+
+    function selectForumCourseFilter(courseId) {
+      if (selectedForumCourseId === courseId) {
+        selectedForumLevelId = 'ALL';
+      } else {
+        selectedForumCourseId = courseId;
+        selectedForumLevelId = 'ALL';
+      }
+      renderForumPageContent();
+    }
+
+    function selectForumLevelFilter(courseId, levelId, event) {
+      if (event) event.stopPropagation();
+      selectedForumCourseId = courseId;
+      selectedForumLevelId = levelId;
+      renderForumPageContent();
+    }
+
+    function selectForumCategoryFilter(catKey) {
+      selectedForumCategory = catKey;
+      renderForumPageContent();
+    }
+
+    function resetForumFilters() {
+      selectedForumCourseId = 'ALL';
+      selectedForumLevelId = 'ALL';
+      selectedForumCategory = 'ALL';
+      const s1 = document.getElementById('forumSearchInput');
+      const s2 = document.getElementById('forumSearchInputMobile');
+      if (s1) s1.value = '';
+      if (s2) s2.value = '';
+      renderForumPageContent();
+    }
+
+    function openNewTopicComposer() {
+      const card = document.getElementById('newTopicComposerCard');
+      card.classList.remove('hidden');
+
+      const courseSelect = document.getElementById('topicCourseSelect');
+      courseSelect.innerHTML = COURSES.map(c => `
+        <option value="${escapeForumHtml(c.id)}" ${selectedForumCourseId === c.id ? 'selected' : ''}>
+          ${escapeForumHtml(c.title)} (${escapeForumHtml(c.code)})
+        </option>
+      `).join('');
+
+      populateTopicLevelSelect();
+      if (selectedForumLevelId !== 'ALL' && selectedForumLevelId !== 'GENERAL') {
+        const lvlSelect = document.getElementById('topicLevelSelect');
+        if ([...lvlSelect.options].some(o => o.value === selectedForumLevelId)) {
+          lvlSelect.value = selectedForumLevelId;
+        }
+      }
+
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('topicTitleInput').focus();
+    }
+
+    function closeNewTopicComposer() {
+      document.getElementById('newTopicComposerCard').classList.add('hidden');
+      document.getElementById('topicFormError').classList.add('hidden');
+    }
+
+    function populateTopicLevelSelect() {
+      const courseId = document.getElementById('topicCourseSelect').value;
+      const course = getCourseById(courseId);
+      const lvlSelect = document.getElementById('topicLevelSelect');
+      const levels = course && Array.isArray(course.levels) ? course.levels : [];
+
+      const optionsHtml = [
+        `<option value="">Geral do Curso (Todos os Níveis)</option>`,
+        ...levels.map(lvl => `
+          <option value="${escapeForumHtml(lvl.id)}">
+            Nível ${escapeForumHtml(lvl.roman)} — ${escapeForumHtml(lvl.code)}: ${escapeForumHtml(lvl.title)}
+          </option>
+        `)
+      ];
+      lvlSelect.innerHTML = optionsHtml.join('');
+    }
+
+    function toggleTopicCodeField() {
+      const wrapper = document.getElementById('topicCodeWrapper');
+      const label = document.getElementById('toggleTopicCodeLabel');
+      const isHidden = wrapper.classList.contains('hidden');
+      if (isHidden) {
+        wrapper.classList.remove('hidden');
+        label.textContent = '- Ocultar Bloco de Código / Fórmula';
+      } else {
+        wrapper.classList.add('hidden');
+        label.textContent = '+ Anexar Query SQL ou Fórmula (Opcional)';
+      }
+    }
+
+    document.getElementById('newTopicForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const courseId = document.getElementById('topicCourseSelect').value;
+      const levelId = document.getElementById('topicLevelSelect').value;
+      const category = document.getElementById('topicCategorySelect').value;
+      const title = document.getElementById('topicTitleInput').value.trim();
+      const content = document.getElementById('topicContentInput').value.trim();
+      const codeSnippet = document.getElementById('topicCodeInput').value.trim();
+      const errBox = document.getElementById('topicFormError');
+
+      if (!title || title.length < 5) {
+        errBox.textContent = 'Informe um título claro com pelo menos 5 caracteres para o tópico.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!content || content.length < 8) {
+        errBox.textContent = 'Escreva sua dúvida ou comentário no campo de mensagem.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const created = createForumTopic({
+        courseId,
+        levelId,
+        category,
+        title,
+        content,
+        codeSnippet
+      });
+
+      document.getElementById('topicTitleInput').value = '';
+      document.getElementById('topicContentInput').value = '';
+      document.getElementById('topicCodeInput').value = '';
+      document.getElementById('topicCodeWrapper').classList.add('hidden');
+      document.getElementById('toggleTopicCodeLabel').textContent = '+ Anexar Query SQL ou Fórmula (Opcional)';
+      errBox.classList.add('hidden');
+      closeNewTopicComposer();
+
+      selectedForumCourseId = courseId;
+      selectedForumLevelId = levelId || 'ALL';
+      expandedTopicIds.add(created.id);
+      renderForumPageContent();
+    });
+
+    function toggleExpandTopic(topicId) {
+      if (expandedTopicIds.has(topicId)) {
+        expandedTopicIds.delete(topicId);
+      } else {
+        expandedTopicIds.add(topicId);
+      }
+      renderForumPageContent();
+    }
+
+    function toggleReplyCodeInput(topicId) {
+      if (openReplyCodeTopicIds.has(topicId)) {
+        openReplyCodeTopicIds.delete(topicId);
+      } else {
+        openReplyCodeTopicIds.add(topicId);
+      }
+      renderForumPageContent();
+    }
+
+    function handleLikeTopic(topicId) {
+      toggleForumTopicLike(topicId);
+      renderForumPageContent();
+    }
+
+    function handleResolveTopic(topicId) {
+      toggleForumTopicResolved(topicId);
+      renderForumPageContent();
+    }
+
+    function handleDeleteTopic(topicId) {
+      deleteForumTopic(topicId);
+      expandedTopicIds.delete(topicId);
+      renderForumPageContent();
+    }
+
+    function handleDeleteReply(topicId, replyId) {
+      deleteForumReply(topicId, replyId);
+      renderForumPageContent();
+    }
+
+    function submitForumReply(event, topicId) {
+      event.preventDefault();
+      const textEl = document.getElementById(`reply_content_${topicId}`);
+      const codeEl = document.getElementById(`reply_code_${topicId}`);
+      const content = textEl ? textEl.value.trim() : '';
+      const codeSnippet = codeEl ? codeEl.value.trim() : '';
+
+      if (!content) {
+        if (textEl) textEl.focus();
+        return;
+      }
+
+      addForumReply(topicId, { content, codeSnippet });
+      openReplyCodeTopicIds.delete(topicId);
+      expandedTopicIds.add(topicId);
+      renderForumPageContent();
+    }
+
+    function renderAuthorAvatarBadge(photoUrl, seed, sizeClass = 'w-8 h-8 text-xs') {
+      if (photoUrl) {
+        return `<img src="${photoUrl}" alt="Avatar" class="${sizeClass} rounded-full object-cover border border-[#fee5cd] shrink-0" />`;
+      }
+      return `
+        <div class="${sizeClass} rounded-full bg-[#190d01] text-[#ffa84b] font-extrabold flex items-center justify-center border border-[#f87f06]/40 shrink-0">
+          ${escapeForumHtml(seed || 'SC')}
+        </div>
+      `;
+    }
+
+    function getCategoryBadgeClasses(category) {
+      if (category === 'duvida') return 'bg-amber-50 text-[#9b5108] border-[#fccc9c]';
+      if (category === 'dica') return 'bg-[#fff7f0] text-[#f87f06] border-[#fee5cd]';
+      if (category === 'sugestao') return 'bg-slate-100 text-[#3b3b3b] border-[#e5e5e5]';
+      return 'bg-[#fff7f0] text-[#190d01] border-[#fee5cd]';
+    }
+
+    function renderForumPageContent() {
+      const state = getAppState();
+      const currentUserKey = (state.email || state.name || 'user').toLowerCase();
+      const allTopics = getForumTopics(true);
+
+      // Atualiza estatísticas do topo
+      const totalRepliesCount = allTopics.reduce((acc, t) => acc + (t.replies ? t.replies.length : 0), 0);
+      document.getElementById('statTotalTopics').textContent = allTopics.length;
+      document.getElementById('statTotalReplies').textContent = totalRepliesCount;
+      document.getElementById('statActiveCourses').textContent = COURSES.length;
+
+      // Renderiza árvore lateral de Cursos em Vigor + Níveis
+      const sidebarTree = document.getElementById('sidebarCoursesTree');
+      const allBtnActive = selectedForumCourseId === 'ALL';
+
+      let sidebarHtml = `
+        <button
+          type="button"
+          onclick="selectForumCourseFilter('ALL')"
+          class="w-full text-left px-3.5 py-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${
+            allBtnActive
+              ? 'bg-[#190d01] text-white border-[#190d01] shadow-xs'
+              : 'bg-[#f7f7f7]/70 hover:bg-[#fff7f0] text-[#190d01] border-[#e5e5e5]'
+          }"
+        >
+          <span class="text-xs font-bold">Todos os Cursos em Vigor</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+            allBtnActive ? 'bg-[#f87f06] text-white' : 'bg-white text-[#525252] border border-[#e5e5e5]'
+          }">${allTopics.length}</span>
+        </button>
+      `;
+
+      sidebarHtml += COURSES.map(course => {
+        const courseTopics = allTopics.filter(t => t.courseId === course.id);
+        const isCourseSelected = selectedForumCourseId === course.id;
+        const iconFn = SPLITC_ICONS[course.thumbIcon] || SPLITC_ICONS.chat;
+        const levels = Array.isArray(course.levels) ? course.levels : [];
+
+        const levelsSubmenuHtml = isCourseSelected
+          ? `
+            <div class="mt-2 pt-2 border-t border-[#fee5cd] flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onclick="selectForumLevelFilter('${course.id}', 'ALL', event)"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${
+                  selectedForumLevelId === 'ALL'
+                    ? 'bg-[#f87f06] text-white'
+                    : 'bg-white text-[#525252] border border-[#e5e5e5] hover:border-[#f87f06]'
+                }"
+              >
+                Todos (${courseTopics.length})
+              </button>
+              ${levels.map(lvl => {
+                const lvlCount = courseTopics.filter(t => t.levelId === lvl.id).length;
+                const isLvlActive = selectedForumLevelId === lvl.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectForumLevelFilter('${course.id}', '${lvl.id}', event)"
+                    class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${
+                      isLvlActive
+                        ? 'bg-[#f87f06] text-white'
+                        : 'bg-white text-[#525252] border border-[#e5e5e5] hover:border-[#f87f06]'
+                    }"
+                  >
+                    Nível ${escapeForumHtml(lvl.roman)} (${lvlCount})
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `
+          : '';
+
+        return `
+          <div class="rounded-2xl border transition p-3 ${
+            isCourseSelected
+              ? 'bg-[#fff7f0] border-[#f87f06] shadow-2xs'
+              : 'bg-white border-[#e5e5e5] hover:border-[#fccc9c]'
+          }">
+            <button
+              type="button"
+              onclick="selectForumCourseFilter('${course.id}')"
+              class="w-full text-left flex items-center justify-between gap-2"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center shrink-0">
+                  ${iconFn('w-4 h-4 text-[#f87f06]')}
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-xs font-bold text-[#190d01] truncate">${escapeForumHtml(course.title)}</span>
+                  <span class="block text-[10px] text-[#525252]">${levels.length} ${levels.length === 1 ? 'nível ativo' : 'níveis ativos'}</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+                isCourseSelected ? 'bg-[#f87f06] text-white' : 'bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]'
+              }">
+                ${courseTopics.length}
+              </span>
+            </button>
+            ${levelsSubmenuHtml}
+          </div>
+        `;
+      }).join('');
+
+      sidebarTree.innerHTML = sidebarHtml;
+
+      // Renderiza Categorias na lateral
+      const catOptions = [
+        { key: 'ALL', label: 'Todas' },
+        { key: 'duvida', label: 'Dúvidas Técnicas' },
+        { key: 'discussao', label: 'Discussões de Aula' },
+        { key: 'dica', label: 'Dicas Práticas' },
+        { key: 'sugestao', label: 'Sugestões' },
+        { key: 'resolved', label: 'Resolvidos' }
+      ];
+      document.getElementById('sidebarCategoriesList').innerHTML = catOptions.map(c => {
+        const active = selectedForumCategory === c.key;
+        return `
+          <button
+            type="button"
+            onclick="selectForumCategoryFilter('${c.key}')"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-[#f87f06] text-white border-[#f87f06]'
+                : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-[#fccc9c]'
+            }"
+          >
+            ${c.label}
+          </button>
+        `;
+      }).join('');
+
+      // Aplica filtros nos tópicos
+      const query = (document.getElementById('forumSearchInput').value || '').trim().toLowerCase();
+      const hasAnyFilter =
+        selectedForumCourseId !== 'ALL' ||
+        selectedForumLevelId !== 'ALL' ||
+        selectedForumCategory !== 'ALL' ||
+        query.length > 0;
+
+      const clearBtn = document.getElementById('btnClearSidebarFilters');
+      if (hasAnyFilter) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      let filtered = allTopics.filter(t => {
+        if (selectedForumCourseId !== 'ALL' && t.courseId !== selectedForumCourseId) return false;
+        if (selectedForumLevelId !== 'ALL' && t.levelId !== selectedForumLevelId) return false;
+        if (selectedForumCategory === 'resolved') {
+          if (!t.resolved) return false;
+        } else if (selectedForumCategory !== 'ALL' && t.category !== selectedForumCategory) {
+          return false;
+        }
+
+        if (!query) return true;
+        const inReplies = (t.replies || []).some(
+          r =>
+            (r.content || '').toLowerCase().includes(query) ||
+            (r.authorName || '').toLowerCase().includes(query) ||
+            (r.codeSnippet || '').toLowerCase().includes(query)
+        );
+        return (
+          (t.title || '').toLowerCase().includes(query) ||
+          (t.content || '').toLowerCase().includes(query) ||
+          (t.codeSnippet || '').toLowerCase().includes(query) ||
+          (t.authorName || '').toLowerCase().includes(query) ||
+          (t.courseTitle || '').toLowerCase().includes(query) ||
+          (t.levelCode || '').toLowerCase().includes(query) ||
+          inReplies
+        );
+      });
+
+      // Ordenação
+      const sortMode = document.getElementById('forumSortSelect').value;
+      if (sortMode === 'popular') {
+        filtered = [...filtered].sort((a, b) => (b.likedBy?.length || 0) - (a.likedBy?.length || 0));
+      } else if (sortMode === 'replies') {
+        filtered = [...filtered].sort((a, b) => (b.replies?.length || 0) - (a.replies?.length || 0));
+      }
+
+      // Atualiza barra de contexto acima da lista
+      const contextTitleEl = document.getElementById('activeContextTitle');
+      const openCourseBtn = document.getElementById('btnOpenFilteredCourse');
+      if (selectedForumCourseId === 'ALL') {
+        contextTitleEl.textContent = 'Todas as Discussões dos Cursos em Vigor';
+        openCourseBtn.classList.add('hidden');
+      } else {
+        const activeCourse = getCourseById(selectedForumCourseId);
+        const activeLvl =
+          selectedForumLevelId !== 'ALL' && activeCourse
+            ? (activeCourse.levels || []).find(l => l.id === selectedForumLevelId)
+            : null;
+        contextTitleEl.textContent = activeLvl
+          ? `${activeCourse.title} • Nível ${activeLvl.roman} (${activeLvl.code})`
+          : `Discussões de ${activeCourse ? activeCourse.title : 'Curso'}`;
+
+        openCourseBtn.href = activeLvl
+          ? `course.html?id=${encodeURIComponent(selectedForumCourseId)}&level=${encodeURIComponent(activeLvl.id)}`
+          : `course.html?id=${encodeURIComponent(selectedForumCourseId)}`;
+        openCourseBtn.classList.remove('hidden');
+      }
+      document.getElementById('activeContextCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'tópico' : 'tópicos'}`;
+
+      const listEl = document.getElementById('forumTopicsContainer');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white border border-[#e5e5e5] rounded-3xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#fff7f0] border border-[#fee5cd] flex items-center justify-center mx-auto text-[#f87f06]">
+              ${SPLITC_ICONS.chat('w-6 h-6 text-[#f87f06]')}
+            </div>
+            <h3 class="text-base font-bold text-[#190d01]">Nenhum tópico encontrado neste filtro</h3>
+            <p class="text-xs text-[#525252] max-w-md mx-auto">
+              Seja a primeira pessoa a puxar uma discussão ou tirar uma dúvida sobre este curso e nível!
+            </p>
+            <div class="pt-2 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onclick="openNewTopicComposer()"
+                class="px-5 py-2.5 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white text-xs font-bold shadow-sm transition"
+              >
+                Criar Primeiro Tópico Aqui
+              </button>
+              ${
+                hasAnyFilter
+                  ? `<button type="button" onclick="resetForumFilters()" class="px-4 py-2.5 rounded-full bg-[#f7f7f7] hover:bg-[#e5e5e5] text-xs font-semibold text-[#525252]">Limpar filtros</button>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(topic => {
+        const isExpanded = expandedTopicIds.has(topic.id);
+        const isLiked = (topic.likedBy || []).includes(currentUserKey);
+        const isAuthor = (topic.authorEmail || '').toLowerCase() === (state.email || '').toLowerCase();
+        const replies = topic.replies || [];
+        const courseLink = topic.levelId
+          ? `course.html?id=${encodeURIComponent(topic.courseId)}&level=${encodeURIComponent(topic.levelId)}`
+          : `course.html?id=${encodeURIComponent(topic.courseId)}`;
+
+        const codeBlockHtml = topic.codeSnippet
+          ? `
+            <div class="rounded-xl overflow-hidden border border-[#2b1603] bg-[#190d01] mt-3">
+              <div class="px-3 py-1 bg-[#2b1603] border-b border-white/10 text-[10px] font-mono text-[#fee5cd]/70 flex items-center justify-between">
+                <span>CÓDIGO / FÓRMULA COMPARTILHADA</span>
+                <span>${escapeForumHtml(topic.courseCode)}</span>
+              </div>
+              <pre class="p-3.5 text-xs font-mono text-[#ffa84b] overflow-x-auto whitespace-pre-wrap leading-relaxed">${escapeForumHtml(topic.codeSnippet)}</pre>
+            </div>
+          `
+          : '';
+
+        const repliesListHtml = replies.map(rep => {
+          const isRepAuthor = (rep.authorEmail || '').toLowerCase() === (state.email || '').toLowerCase();
+          const repCodeHtml = rep.codeSnippet
+            ? `
+              <div class="rounded-xl overflow-hidden border border-[#2b1603] bg-[#190d01] mt-2">
+                <pre class="p-3 text-xs font-mono text-[#ffa84b] overflow-x-auto whitespace-pre-wrap">${escapeForumHtml(rep.codeSnippet)}</pre>
+              </div>
+            `
+            : '';
+
+          return `
+            <div class="p-4 rounded-2xl bg-white border border-[#e5e5e5] space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  ${renderAuthorAvatarBadge(rep.authorPhoto, rep.authorSeed, 'w-7 h-7 text-[11px]')}
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-[#190d01]">${escapeForumHtml(rep.authorName)}</span>
+                      <span class="text-[11px] text-[#525252]">${escapeForumHtml(rep.authorRole)}</span>
+                    </div>
+                    <span class="block text-[10px] text-[#ababab]">${escapeForumHtml(rep.createdAt)}</span>
+                  </div>
+                </div>
+                ${
+                  isRepAuthor
+                    ? `<button type="button" onclick="handleDeleteReply('${topic.id}', '${rep.id}')" class="text-[11px] font-semibold text-rose-600 hover:underline">Excluir</button>`
+                    : ''
+                }
+              </div>
+              <p class="text-xs sm:text-sm text-[#242424] leading-relaxed whitespace-pre-line">${escapeForumHtml(rep.content)}</p>
+              ${repCodeHtml}
+            </div>
+          `;
+        }).join('');
+
+        const showReplyCode = openReplyCodeTopicIds.has(topic.id);
+
+        const discussionPanelHtml = isExpanded
+          ? `
+            <div class="mt-4 pt-4 border-t border-[#e5e5e5] space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#9b5108]">
+                  Discussão (${replies.length} ${replies.length === 1 ? 'comentário' : 'comentários'})
+                </span>
+              </div>
+
+              ${
+                replies.length > 0
+                  ? `<div class="space-y-3">${repliesListHtml}</div>`
+                  : `<div class="p-4 rounded-2xl bg-[#fff7f0]/50 border border-[#fee5cd] text-xs text-[#525252]">
+                       Ainda não há respostas neste tópico. Deixe o primeiro comentário abaixo!
+                     </div>`
+              }
+
+              <!-- Formulário para Comentar no Tópico -->
+              <form onsubmit="submitForumReply(event, '${topic.id}')" class="p-4 rounded-2xl bg-[#f7f7f7]/80 border border-[#e5e5e5] space-y-3">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#190d01]">
+                  Adicionar Comentário nesta Discussão
+                </label>
+                <textarea
+                  id="reply_content_${topic.id}"
+                  rows="2"
+                  required
+                  placeholder="Escreva sua resposta, solução ou comentário sobre este tópico..."
+                  class="w-full rounded-xl bg-white border border-[#e5e5e5] px-3.5 py-2.5 text-xs sm:text-sm text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+                ></textarea>
+
+                ${
+                  showReplyCode
+                    ? `
+                      <div class="rounded-xl overflow-hidden border border-[#2b1603] bg-[#190d01]">
+                        <textarea
+                          id="reply_code_${topic.id}"
+                          rows="3"
+                          placeholder="Cole uma query SQL ou fórmula de exemplo..."
+                          class="w-full bg-[#190d01] text-[#ffa84b] placeholder-[#fee5cd]/30 font-mono text-xs p-3 focus:outline-none"
+                        ></textarea>
+                      </div>
+                    `
+                    : ''
+                }
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onclick="toggleReplyCodeInput('${topic.id}')"
+                    class="text-[11px] font-bold text-[#9b5108] hover:text-[#f87f06] inline-flex items-center gap-1"
+                  >
+                    ${SPLITC_ICONS.codeTerminal('w-3.5 h-3.5 text-[#f87f06]')}
+                    <span>${showReplyCode ? 'Ocultar código' : 'Inserir SQL / Fórmula'}</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-full bg-[#f87f06] hover:bg-[#cc6805] text-white font-bold text-xs shadow-2xs transition flex items-center gap-1.5"
+                  >
+                    <span>Publicar Comentário</span>
+                    ${SPLITC_ICONS.arrowRight('w-3.5 h-3.5 text-white')}
+                  </button>
+                </div>
+              </form>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="bg-white border ${
+            isExpanded ? 'border-[#fccc9c] shadow-sm' : 'border-[#e5e5e5] hover:border-[#fccc9c]'
+          } rounded-3xl p-5 sm:p-6 transition">
+            
+            <!-- Topo do Card: Badges de Curso, Nível, Categoria e Status -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="selectForumCourseFilter('${topic.courseId}')"
+                  class="px-2.5 py-0.5 rounded text-[11px] font-extrabold bg-[#190d01] text-white hover:bg-[#f87f06] transition"
+                >
+                  ${escapeForumHtml(topic.courseTitle)}
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectForumLevelFilter('${topic.courseId}', '${topic.levelId || 'ALL'}', event)"
+                  class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd] hover:border-[#f87f06] transition"
+                >
+                  ${topic.levelRoman ? `Nível ${escapeForumHtml(topic.levelRoman)} • ${escapeForumHtml(topic.levelCode)}` : 'Geral do Curso'}
+                </button>
+
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClasses(topic.category)}">
+                  ${escapeForumHtml(topic.categoryLabel)}
+                </span>
+
+                ${
+                  topic.resolved
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                         ${SPLITC_ICONS.checkCircle('w-3 h-3 text-emerald-600')}
+                         <span>Resolvido</span>
+                       </span>`
+                    : ''
+                }
+              </div>
+
+              <a
+                href="${courseLink}"
+                class="text-[11px] font-bold text-[#525252] hover:text-[#f87f06] inline-flex items-center gap-1 transition"
+              >
+                <span>Ver Aula / Nível</span>
+                ${SPLITC_ICONS.externalLink('w-3 h-3 text-[#f87f06]')}
+              </a>
+            </div>
+
+            <!-- Título e Corpo do Tópico -->
+            <h3
+              onclick="toggleExpandTopic('${topic.id}')"
+              class="text-base sm:text-lg font-bold text-[#190d01] hover:text-[#f87f06] cursor-pointer leading-snug transition"
+            >
+              ${escapeForumHtml(topic.title)}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-[#3b3b3b] mt-2 leading-relaxed whitespace-pre-line">${escapeForumHtml(topic.content)}</p>
+
+            ${codeBlockHtml}
+
+            <!-- Autor + Barra de Ações do Tópico -->
+            <div class="mt-4 pt-3.5 border-t border-[#f2f2f2] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                ${renderAuthorAvatarBadge(topic.authorPhoto, topic.authorSeed, 'w-8 h-8 text-xs')}
+                <div>
+                  <span class="block text-xs font-bold text-[#190d01]">${escapeForumHtml(topic.authorName)}</span>
+                  <span class="block text-[11px] text-[#525252]">${escapeForumHtml(topic.authorRole)} • ${escapeForumHtml(topic.createdAt)}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Botão Útil / Curtir -->
+                <button
+                  type="button"
+                  onclick="handleLikeTopic('${topic.id}')"
+                  class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+                    isLiked
+                      ? 'bg-[#fff7f0] border-[#f87f06] text-[#f87f06]'
+                      : 'bg-white border-[#e5e5e5] text-[#525252] hover:border-[#fccc9c]'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  <span>Útil (${(topic.likedBy || []).length})</span>
+                </button>
+
+                <!-- Botão Abrir / Ocultar Comentários -->
+                <button
+                  type="button"
+                  onclick="toggleExpandTopic('${topic.id}')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+                    isExpanded
+                      ? 'bg-[#190d01] text-white border-[#190d01]'
+                      : 'bg-[#fff7f0] text-[#9b5108] border-[#fee5cd] hover:bg-[#fee5cd]'
+                  }"
+                >
+                  ${SPLITC_ICONS.chat('w-3.5 h-3.5 currentColor')}
+                  <span>${replies.length} ${replies.length === 1 ? 'Comentário' : 'Comentários'}</span>
+                </button>
+
+                <!-- Marcar como Resolvido -->
+                <button
+                  type="button"
+                  onclick="handleResolveTopic('${topic.id}')"
+                  class="px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${
+                    topic.resolved
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-white text-[#525252] border-[#e5e5e5] hover:border-emerald-300 hover:text-emerald-700'
+                  }"
+                >
+                  ${topic.resolved ? 'Reabrir' : 'Marcar Resolvido'}
+                </button>
+
+                ${
+                  isAuthor
+                    ? `<button
+                         type="button"
+                         onclick="handleDeleteTopic('${topic.id}')"
+                         class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition"
+                       >
+                         Excluir
+                       </button>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            ${discussionPanelHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('pageshow', function () {
+      if (isUserLoggedIn()) {
+        refreshForumNavbar();
+        renderForumPageContent();
+      }
+    });
+    window.addEventListener('storage', function () {
+      if (isUserLoggedIn()) {
+        refreshForumNavbar();
+        renderForumPageContent();
+      }
+    });
+
+    initForumPage();
+  </script>
+</body>
+</html>

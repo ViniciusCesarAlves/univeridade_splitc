@@ -1668,6 +1668,7 @@ function resetDemoState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_USER));
   localStorage.removeItem(CUSTOM_COURSES_STORAGE_KEY);
   localStorage.removeItem(CUSTOM_KEYWORDS_STORAGE_KEY);
+  localStorage.removeItem(FORUM_STORAGE_KEY);
   window.location.reload();
 }
 
@@ -2589,4 +2590,339 @@ function downloadCourseBadge(levelOrCourseId) {
   };
 
   img.src = url;
+}
+
+// ============================================================================
+// FÓRUM DE DISCUSSÕES POR CURSOS EM VIGOR & NÍVEIS (PERSISTÊNCIA LOCAL)
+// ============================================================================
+const FORUM_STORAGE_KEY = 'universidade_splitc_forum_v1';
+
+const FORUM_CATEGORIES = {
+  duvida: { id: 'duvida', label: 'Dúvida Técnica' },
+  dica: { id: 'dica', label: 'Dica Prática' },
+  discussao: { id: 'discussao', label: 'Discussão de Aula' },
+  sugestao: { id: 'sugestao', label: 'Sugestão' }
+};
+
+const DEFAULT_FORUM_TOPICS = [
+  {
+    id: 'topic-sql-join-auditoria',
+    courseId: 'sql',
+    levelId: 'sql-nivel-2',
+    category: 'duvida',
+    title: 'Como evitar duplicação de valor_venda ao cruzar vendas com apuracoes no LEFT JOIN?',
+    content: 'Pessoal, estou revisando a aula 2 do SQL II sobre auditoria de comissões. Quando uma mesma venda gera comissões para dois cargos diferentes (ex: SDR + Account Executive) na tabela apuracoes, fazer o JOIN direto acaba somando o valor_venda duplicado. Qual o padrão que usamos no BigQuery da SplitC para evitar isso?',
+    codeSnippet: "SELECT v.id_venda, v.valor_venda, a.valor_comissao\nFROM vendas v\nLEFT JOIN apuracoes a ON v.id_vendedor = a.id_vendedor;",
+    authorName: 'Mariana Costa',
+    authorEmail: 'mariana.costa@splitc.com.br',
+    authorRole: 'Analista de Implantação • CS',
+    authorSeed: 'MC',
+    authorPhoto: '',
+    createdAt: '01/12/2026 às 16:40',
+    resolved: true,
+    likedBy: ['vinicius@splitc.com.br', 'lucas.dados@splitc.com.br'],
+    replies: [
+      {
+        id: 'reply-sql-join-1',
+        authorName: 'Lucas Andrade',
+        authorEmail: 'lucas.dados@splitc.com.br',
+        authorRole: 'Engenheiro de Dados • Engenharia',
+        authorSeed: 'LA',
+        authorPhoto: '',
+        createdAt: '01/12/2026 às 17:05',
+        content: 'Excelente pergunta, Mari! Sempre que a cardinalidade é 1:N (1 venda para N apurações), o ideal é pré-agregar a tabela de apurações por chave antes de fazer o LEFT JOIN com vendas (usando uma CTE ou subquery). Assim você garante 1 linha por venda e nunca duplica o faturamento!',
+        codeSnippet: "WITH comissoes_por_vendedor AS (\n  SELECT id_vendedor, SUM(valor_comissao) AS total_comissao\n  FROM apuracoes\n  GROUP BY id_vendedor\n)\nSELECT vd.id_venda, vd.valor_venda, c.total_comissao\nFROM vendas vd\nLEFT JOIN comissoes_por_vendedor c ON vd.id_vendedor = c.id_vendedor;"
+      },
+      {
+        id: 'reply-sql-join-2',
+        authorName: 'Mariana Costa',
+        authorEmail: 'mariana.costa@splitc.com.br',
+        authorRole: 'Analista de Implantação • CS',
+        authorSeed: 'MC',
+        authorPhoto: '',
+        createdAt: '01/12/2026 às 17:18',
+        content: 'Ficou super claro com a CTE pré-agregada! Testei no fechamento e bateu 100%. Obrigada!',
+        codeSnippet: ''
+      }
+    ]
+  },
+  {
+    id: 'topic-sql-coalesce-n1',
+    courseId: 'sql',
+    levelId: 'sql-nivel-1',
+    category: 'dica',
+    title: 'Dica rápida para a prova de SQL I: cuidado com valores NULL em somas e filtros',
+    content: 'Compartilhando um aprendizado das aulas de SQL I: sempre que forem somar ou comparar colunas que podem vir nulas de integrações de ERP, vale envolver com COALESCE(coluna, 0). Além disso, lembrem que no desafio prático o filtro de texto exige aspas simples como \'APROVADO\'.',
+    codeSnippet: "SELECT id_vendedor, SUM(COALESCE(valor_comissao, 0)) AS total_comissao\nFROM apuracoes\nWHERE status = 'APROVADO'\nGROUP BY id_vendedor;",
+    authorName: 'Rafael Mendes',
+    authorEmail: 'rafael.mendes@splitc.com.br',
+    authorRole: 'Customer Success Manager • CS',
+    authorSeed: 'RM',
+    authorPhoto: '',
+    createdAt: '30/11/2026 às 11:20',
+    resolved: false,
+    likedBy: ['vinicius@splitc.com.br'],
+    replies: [
+      {
+        id: 'reply-sql-n1-1',
+        authorName: 'Beatriz Rocha',
+        authorEmail: 'beatriz.rocha@splitc.com.br',
+        authorRole: 'Analista de Operações • Revenue',
+        authorSeed: 'BR',
+        authorPhoto: '',
+        createdAt: '30/11/2026 às 14:12',
+        content: 'Boa! Essa dica das aspas simples e do espaço no GROUP BY me salvou no validador do navegador.',
+        codeSnippet: ''
+      }
+    ]
+  },
+  {
+    id: 'topic-excel-homologacao-n3',
+    courseId: 'excel-splitc',
+    levelId: 'excel-nivel-3',
+    category: 'discussao',
+    title: 'Diferenças de arredondamento (2 casas vs todas as casas) na Homologação Paralela',
+    content: 'No Nível III de Excel & Migração SplitC falamos sobre a Homologação Paralela. Já pegaram casos em que a planilha antiga do cliente usava ARRED() no meio da fórmula e dava centavos de diferença em relação ao cálculo exato do motor SplitC? Como vocês costumam alinhar com o ponto focal?',
+    codeSnippet: '',
+    authorName: 'Camila Ferreira',
+    authorEmail: 'camila.ferreira@splitc.com.br',
+    authorRole: 'Especialista de Implantação • CS',
+    authorSeed: 'CF',
+    authorPhoto: '',
+    createdAt: '29/11/2026 às 15:30',
+    resolved: true,
+    likedBy: ['mariana.costa@splitc.com.br'],
+    replies: [
+      {
+        id: 'reply-excel-1',
+        authorName: 'Thiago Alves',
+        authorEmail: 'thiago.alves@splitc.com.br',
+        authorRole: 'Tech Lead de Regras • Engenharia',
+        authorSeed: 'TA',
+        authorPhoto: '',
+        createdAt: '29/11/2026 às 16:05',
+        content: 'Sim! Isso é bem comum. Na reunião de homologação mostramos o extrato aberto da SplitC provando matematicamente a precisão das casas decimais e configuramos a regra de truncamento/arredondamento exatamente conforme a política assinada pelo RH/Financeiro do cliente.',
+        codeSnippet: ''
+      }
+    ]
+  },
+  {
+    id: 'topic-handoff-checklist-n1',
+    courseId: 'proc-handoff',
+    levelId: 'handoff-nivel-1',
+    category: 'dica',
+    title: 'Os 3 pontos do Dossiê de Handoff Sales → Implantação que mais aceleram o Kickoff',
+    content: 'Fiz a trilha de Processos de Handoff I e queria reforçar com o time de Sales e CS os 3 itens que mais dão velocidade quando chegam completos: 1) Exemplo real da planilha/política atual do cliente, 2) Qual ERP/CRM é a fonte oficial do faturamento, e 3) Calendário de corte da folha.',
+    codeSnippet: '',
+    authorName: 'Fernanda Lima',
+    authorEmail: 'fernanda.lima@splitc.com.br',
+    authorRole: 'Account Executive • Revenue',
+    authorSeed: 'FL',
+    authorPhoto: '',
+    createdAt: '28/11/2026 às 09:50',
+    resolved: false,
+    likedBy: ['vinicius@splitc.com.br', 'camila.ferreira@splitc.com.br', 'rafael.mendes@splitc.com.br'],
+    replies: []
+  },
+  {
+    id: 'topic-dados-qa-lgpd',
+    courseId: 'proc-dados',
+    levelId: 'proc-dados-nivel-2',
+    category: 'discussao',
+    title: 'Checklist rápido de QA numérico antes de liberar lote para aprovação do cliente',
+    content: 'Pessoal de Engenharia e Dados, além do batimento de COUNT(*) de comissionados e SUM(valor_comissao), vocês costumam rodar alguma query padrão para pegar outliers (ex: comissão maior que o teto da regra) antes de liberar o ciclo?',
+    codeSnippet: "SELECT id_vendedor, nome_vendedor, valor_comissao\nFROM apuracoes\nWHERE valor_comissao > 15000;",
+    authorName: 'Lucas Andrade',
+    authorEmail: 'lucas.dados@splitc.com.br',
+    authorRole: 'Engenheiro de Dados • Engenharia',
+    authorSeed: 'LA',
+    authorPhoto: '',
+    createdAt: '27/11/2026 às 18:10',
+    resolved: false,
+    likedBy: ['thiago.alves@splitc.com.br'],
+    replies: []
+  }
+];
+
+function escapeForumHtml(raw) {
+  return String(raw || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatForumNowTimestamp() {
+  const now = new Date();
+  const datePart = now.toLocaleDateString('pt-BR');
+  const timePart = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return `${datePart} às ${timePart}`;
+}
+
+function loadRawForumTopics() {
+  try {
+    const raw = localStorage.getItem(FORUM_STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(FORUM_STORAGE_KEY, JSON.stringify(DEFAULT_FORUM_TOPICS));
+      return JSON.parse(JSON.stringify(DEFAULT_FORUM_TOPICS));
+    }
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return parsed;
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_FORUM_TOPICS));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_FORUM_TOPICS));
+  }
+}
+
+function saveForumTopics(topicsList) {
+  const safeList = Array.isArray(topicsList) ? topicsList : [];
+  try {
+    localStorage.setItem(FORUM_STORAGE_KEY, JSON.stringify(safeList));
+  } catch (err) {
+    console.warn('Erro ao salvar tópicos do fórum no localStorage:', err);
+  }
+  return safeList;
+}
+
+/**
+ * Retorna os tópicos do fórum enriquecidos com os metadados reais dos cursos e níveis em vigor (`COURSES`).
+ * Se um curso for removido no Admin, seus tópicos deixam de aparecer quando `onlyActiveCourses = true`.
+ */
+function getForumTopics(onlyActiveCourses = true) {
+  loadDynamicCatalogIntoMemory();
+  const rawTopics = loadRawForumTopics();
+  const activeCourseMap = new Map(COURSES.map(c => [c.id, c]));
+
+  const filtered = onlyActiveCourses
+    ? rawTopics.filter(t => activeCourseMap.has(t.courseId))
+    : rawTopics;
+
+  return filtered.map(topic => {
+    const course = activeCourseMap.get(topic.courseId) || null;
+    const levels = course && Array.isArray(course.levels) ? course.levels : [];
+    const matchedLevel = topic.levelId ? levels.find(l => l.id === topic.levelId) : null;
+    const catMeta = FORUM_CATEGORIES[topic.category] || FORUM_CATEGORIES.discussao;
+
+    return {
+      ...topic,
+      replies: Array.isArray(topic.replies) ? topic.replies : [],
+      likedBy: Array.isArray(topic.likedBy) ? topic.likedBy : [],
+      categoryLabel: catMeta.label,
+      courseTitle: course ? course.title : 'Curso Geral',
+      courseCode: course ? course.code : 'GERAL',
+      levelTitle: matchedLevel ? matchedLevel.title : 'Geral do Curso',
+      levelCode: matchedLevel ? `${matchedLevel.code} (${matchedLevel.levelCode})` : 'Todos os Níveis',
+      levelRoman: matchedLevel ? matchedLevel.roman : null
+    };
+  });
+}
+
+function createForumTopic({ courseId, levelId, category, title, content, codeSnippet }) {
+  loadDynamicCatalogIntoMemory();
+  const state = getAppState();
+  const allTopics = loadRawForumTopics();
+
+  const initials = (state.avatarSeed || getShortDisplayName(state.name)
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(p => p[0].toUpperCase())
+    .join('')) || 'SC';
+
+  const newTopic = {
+    id: `topic-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    courseId: courseId || (COURSES[0] ? COURSES[0].id : 'sql'),
+    levelId: levelId || '',
+    category: FORUM_CATEGORIES[category] ? category : 'discussao',
+    title: (title || '').trim(),
+    content: (content || '').trim(),
+    codeSnippet: (codeSnippet || '').trim(),
+    authorName: getShortDisplayName(state.name),
+    authorEmail: state.email || 'colaborador@splitc.com.br',
+    authorRole: `${state.role || 'Colaborador'} • ${state.department || 'SplitC'}`,
+    authorSeed: initials,
+    authorPhoto: state.customPhotoDataUrl || '',
+    createdAt: formatForumNowTimestamp(),
+    resolved: false,
+    likedBy: [],
+    replies: []
+  };
+
+  allTopics.unshift(newTopic);
+  saveForumTopics(allTopics);
+  return newTopic;
+}
+
+function addForumReply(topicId, { content, codeSnippet }) {
+  const state = getAppState();
+  const allTopics = loadRawForumTopics();
+  const idx = allTopics.findIndex(t => t.id === topicId);
+  if (idx === -1) return null;
+
+  if (!Array.isArray(allTopics[idx].replies)) {
+    allTopics[idx].replies = [];
+  }
+
+  const initials = (state.avatarSeed || 'SC');
+  const newReply = {
+    id: `reply-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    authorName: getShortDisplayName(state.name),
+    authorEmail: state.email || 'colaborador@splitc.com.br',
+    authorRole: `${state.role || 'Colaborador'} • ${state.department || 'SplitC'}`,
+    authorSeed: initials,
+    authorPhoto: state.customPhotoDataUrl || '',
+    createdAt: formatForumNowTimestamp(),
+    content: (content || '').trim(),
+    codeSnippet: (codeSnippet || '').trim()
+  };
+
+  allTopics[idx].replies.push(newReply);
+  saveForumTopics(allTopics);
+  return newReply;
+}
+
+function toggleForumTopicLike(topicId) {
+  const state = getAppState();
+  const userKey = (state.email || state.name || 'user').toLowerCase();
+  const allTopics = loadRawForumTopics();
+  const topic = allTopics.find(t => t.id === topicId);
+  if (!topic) return null;
+
+  if (!Array.isArray(topic.likedBy)) topic.likedBy = [];
+  if (topic.likedBy.includes(userKey)) {
+    topic.likedBy = topic.likedBy.filter(u => u !== userKey);
+  } else {
+    topic.likedBy.push(userKey);
+  }
+
+  saveForumTopics(allTopics);
+  return topic;
+}
+
+function toggleForumTopicResolved(topicId) {
+  const allTopics = loadRawForumTopics();
+  const topic = allTopics.find(t => t.id === topicId);
+  if (!topic) return null;
+  topic.resolved = !topic.resolved;
+  saveForumTopics(allTopics);
+  return topic;
+}
+
+function deleteForumTopic(topicId) {
+  const allTopics = loadRawForumTopics();
+  const next = allTopics.filter(t => t.id !== topicId);
+  saveForumTopics(next);
+  return next;
+}
+
+function deleteForumReply(topicId, replyId) {
+  const allTopics = loadRawForumTopics();
+  const topic = allTopics.find(t => t.id === topicId);
+  if (!topic || !Array.isArray(topic.replies)) return null;
+  topic.replies = topic.replies.filter(r => r.id !== replyId);
+  saveForumTopics(allTopics);
+  return topic;
 }
