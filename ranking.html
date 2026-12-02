@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranking de Conhecimento — Universidade SplitC</title>
+  <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/624c31d7918c023ab9ea542c/69fb319a33f7dc2a8056567f_logo%20no%20BG%402x.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --splitc-orange: #f87f06;
+      --splitc-orange-hover: #cc6805;
+      --splitc-orange-light: #fee5cd;
+      --splitc-beige: #fff7f0;
+      --splitc-brown-dark: #190d01;
+      --splitc-gray-dark: #242424;
+    }
+    body {
+      font-family: 'Inter', 'Ubuntu', sans-serif;
+    }
+    h1, h2, h3, .font-brand {
+      font-family: 'Ubuntu', 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-[#242424] flex flex-col">
+
+  <!-- Header Clean no Padrão Oficial do Site SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#ece8e4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+      
+      <!-- Logo Oficial Universidade SplitC -->
+      <a href="index.html" class="flex items-center shrink-0">
+        <img
+          src="logo-universidade-splitc.png"
+          alt="Universidade SplitC"
+          class="h-10 sm:h-11 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Menu Central Clean (Estilo splitc.com.br) -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Cursos
+        </a>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold text-[#f87f06] bg-[#fff7f0] transition whitespace-nowrap">
+          Ranking
+        </a>
+        <a href="forum.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Fórum
+        </a>
+        <a href="cadastrar-curso.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Cadastrar Curso
+        </a>
+        <a href="admin.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Admin
+        </a>
+        <a href="profile.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>Meus Broches</span>
+          <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fee5cd] text-[#9b5108]">2</span>
+        </a>
+      </nav>
+
+      <!-- Perfil do Colaborador à Direita -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="profile.html" class="flex items-center gap-2.5 border border-[#e5e5e5] hover:border-[#f87f06] bg-white pl-1.5 pr-3.5 py-1.5 rounded-full shadow-2xs transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white overflow-hidden">
+            VC
+          </div>
+          <span id="navUserName" class="hidden sm:inline text-xs font-semibold text-[#190d01]">Vinícius Colaborador</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal Clean no Padrão Oficial SplitC -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Cabeçalho Centralizado Limpo (Mesmo Padrão da Home e do Painel Admin SplitC) -->
+    <div class="text-center max-w-3xl mx-auto space-y-2.5">
+      <span class="block text-xs font-bold uppercase tracking-widest text-[#f87f06]">
+        UNIVERSIDADE SPLITC • CLASSIFICAÇÃO OFICIAL
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold text-[#190d01] tracking-tight">
+        Ranking de <span class="bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] bg-clip-text text-transparent">Conhecimento SplitC</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-[#525252] leading-relaxed max-w-2xl mx-auto">
+        Acompanhe o domínio técnico de todos os colaboradores cadastrados na plataforma — no <strong>Conhecimento Geral</strong> ou filtrando por trilhas específicas como SQL, Excel, n8n, APIs, IA e Idiomas.
+      </p>
+    </div>
+
+    <!-- Card Clean de Desempenho do Colaborador Logado (Mesmo Padrão Minimalista do Perfil SplitC) -->
+    <section class="rounded-3xl bg-white border border-[#e5e5e5] overflow-hidden shadow-2xs">
+      <!-- Faixa Superior Suave SplitC (#fff7f0 / #fee5cd) -->
+      <div class="bg-gradient-to-r from-[#fff7f0] via-[#fee5cd]/55 to-[#fff7f0] border-b border-[#fee5cd] px-5 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#fee5cd] text-[11px] font-bold uppercase tracking-wider text-[#9b5108]">
+          <svg class="w-3.5 h-3.5 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>Sua Posição no Escopo Selecionado</span>
+        </div>
+
+        <!-- Pílulas Discretas da Regra de Pontos -->
+        <div class="hidden xl:flex items-center gap-1.5 text-[11px] text-[#525252]">
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#fee5cd]">Nível I: <strong class="text-[#190d01]">100 pts</strong></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#fee5cd]">Nível II: <strong class="text-[#190d01]">150 pts</strong></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#fee5cd]">Nível III: <strong class="text-[#190d01]">200 pts</strong></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#fee5cd]">Nível IV+: <strong class="text-[#190d01]">250 pts</strong></span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#fccc9c] text-[#9b5108]">Prova 100%: <strong>+20 pts</strong></span>
+        </div>
+
+        <!-- Botão Oficial SplitC em Tamanho Compacto Natural -->
+        <a
+          href="index.html"
+          class="group/btn inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-sm transition shrink-0"
+        >
+          <span>Fazer Provas &amp; Subir</span>
+          <span class="w-6 h-6 rounded-full bg-white/25 group-hover/btn:bg-white/35 flex items-center justify-center shrink-0 transition">
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Corpo Clean: Usuário à Esquerda + 4 Indicadores Minimalistas à Direita -->
+      <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-[#f87f06] via-[#f7a205] to-[#ff5e69] shrink-0">
+            <div id="heroMyAvatarBox" class="w-full h-full rounded-full bg-[#190d01] text-white font-extrabold text-base flex items-center justify-center overflow-hidden border-2 border-white">
+              VC
+            </div>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="heroMyUserName" class="text-lg font-bold text-[#190d01]">Vinícius Colaborador</h2>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#fff7f0] text-[#f87f06] border border-[#fee5cd]">VOCÊ</span>
+            </div>
+            <p id="heroMyUserRole" class="text-xs text-[#525252] mt-0.5">Analista de Dados &amp; Operações • Tecnologia &amp; Produto</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto shrink-0">
+          <div class="px-4 py-3 rounded-2xl bg-[#fff7f0] border border-[#fee5cd] text-center min-w-[105px]">
+            <span id="heroMyRankBadge" class="block text-lg font-extrabold text-[#f87f06]">#1</span>
+            <span class="text-[11px] font-semibold text-[#9b5108]">Posição</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-[#f7f7f7] border border-[#e5e5e5] text-center min-w-[105px]">
+            <span id="heroMyPoints" class="block text-lg font-extrabold text-[#190d01]">0</span>
+            <span class="text-[11px] font-semibold text-[#525252]">Pontos</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-white border border-[#e5e5e5] text-center min-w-[105px]">
+            <span id="heroMyBadges" class="block text-lg font-extrabold text-[#190d01]">0/0</span>
+            <span class="text-[11px] font-semibold text-[#525252]">Níveis</span>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-center min-w-[105px]">
+            <span id="heroMyPct" class="block text-lg font-extrabold text-emerald-700">0%</span>
+            <span class="text-[11px] font-semibold text-emerald-800">Domínio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL DE FILTROS: RANKING GERAL OU POR CONHECIMENTO ESPECÍFICO     -->
+    <!-- =================================================================== -->
+    <section class="bg-white border border-[#e5e5e5] rounded-3xl p-5 sm:p-6 shadow-2xs space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#e5e5e5] pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#f87f06]">Escopo de Avaliação</span>
+          <h2 class="text-lg font-bold text-[#190d01]">Filtrar Ranking por Conhecimento</h2>
+          <p class="text-xs text-[#525252]">Escolha o <strong>Conhecimento Geral</strong> (todos os cursos) ou selecione um curso/competência específica abaixo.</p>
+        </div>
+
+        <!-- Filtros Complementares: Busca de Colaborador + Competência (Tag) + Área -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative w-full sm:w-56">
+            <input
+              id="rankingSearchInput"
+              type="text"
+              oninput="renderRankingPage()"
+              placeholder="Buscar colaborador..."
+              class="w-full rounded-full bg-[#f7f7f7] border border-[#e5e5e5] pl-9 pr-3.5 py-2 text-xs text-[#242424] placeholder-[#525252] focus:outline-none focus:border-[#f87f06] focus:bg-white transition"
+            />
+            <svg class="w-3.5 h-3.5 text-[#525252] absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+
+          <select
+            id="keywordScopeSelect"
+            onchange="handleKeywordScopeChange(this.value)"
+            class="rounded-full bg-[#fff7f0] border border-[#fee5cd] px-3.5 py-2 text-xs font-bold text-[#9b5108] focus:outline-none focus:border-[#f87f06]"
+          ></select>
+
+          <select
+            id="areaScopeSelect"
+            onchange="handleAreaScopeChange(this.value)"
+            class="rounded-full bg-[#f7f7f7] border border-[#e5e5e5] px-3.5 py-2 text-xs font-semibold text-[#190d01] focus:outline-none focus:border-[#f87f06]"
+          >
+            <option value="ALL">Todas as Áreas (CS, Eng, Revenue)</option>
+            <option value="CS">Área: CS</option>
+            <option value="Engenharia">Área: Engenharia</option>
+            <option value="Revenue">Área: Revenue</option>
+          </select>
+
+          <button
+            id="btnResetRankingFilters"
+            type="button"
+            onclick="resetRankingFilters()"
+            class="hidden px-3 py-1.5 rounded-full text-xs font-bold text-[#f87f06] hover:text-[#cc6805] underline"
+          >
+            Limpar
+          </button>
+        </div>
+      </div>
+
+      <!-- Pílulas de Seleção Rápida: [Conhecimento Geral] + [Cada Curso Específico: SQL, Excel, n8n, API, IA...] -->
+      <div id="courseScopePillsContainer" class="flex flex-wrap items-center gap-2"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PÓDIO TOP 3 DO ESCOPO SELECIONADO                                   -->
+    <!-- =================================================================== -->
+    <section id="podiumSection" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end"></section>
+
+    <!-- =================================================================== -->
+    <!-- TABELA COMPLETA: TODOS OS USUÁRIOS CADASTRADOS NA PLATAFORMA        -->
+    <!-- =================================================================== -->
+    <section class="bg-white border border-[#e5e5e5] rounded-3xl overflow-hidden shadow-2xs">
+      <div class="p-5 sm:p-6 border-b border-[#e5e5e5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fff7f0]/40">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="tableScopeHeading" class="text-lg font-bold text-[#190d01]">Classificação Geral — Todos os Usuários Cadastrados</h2>
+            <span id="tableRegisteredCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#190d01] text-white">0 usuários</span>
+          </div>
+          <p id="tableScopeSubtext" class="text-xs text-[#525252] mt-0.5">
+            Exibindo todos os colaboradores registrados na Universidade SplitC e seu nível de domínio atual.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-[#9b5108] font-semibold bg-white px-3.5 py-2 rounded-full border border-[#fee5cd] shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="tableCertifiedSummary">0 com broches neste tema</span>
+        </div>
+      </div>
+
+      <!-- Lista / Linhas de Todos os Usuários Cadastrados -->
+      <div id="allUsersRankingList" class="divide-y divide-[#efefef]"></div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Clean com Identidade SplitC -->
+  <footer class="border-t border-[#e5e5e5] bg-[#fff7f0]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#525252]">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#190d01]">Universidade SplitC</span>
+        <span>•</span>
+        <span>Ranking Oficial de Conhecimento &amp; Certificações</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-[#f87f06] font-semibold transition">Coleção de Cursos</a>
+        <a href="forum.html" class="hover:text-[#f87f06] font-semibold transition">Fórum</a>
+        <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil &amp; Broches</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let selectedCourseScope = 'ALL';
+    let selectedKeywordScope = 'ALL';
+    let selectedAreaScope = 'ALL';
+    let expandedUserEmails = new Set();
+
+    function initRankingPage() {
+      if (!requireAuthOrRedirectToLogin()) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const courseParam = params.get('course');
+      const kwParam = params.get('keyword');
+      const areaParam = params.get('area');
+
+      if (courseParam && getCourseById(courseParam)) {
+        selectedCourseScope = courseParam;
+      } else if (kwParam) {
+        selectedKeywordScope = kwParam;
+      }
+      if (areaParam && ['CS', 'Engenharia', 'Revenue'].includes(areaParam)) {
+        selectedAreaScope = areaParam;
+        document.getElementById('areaScopeSelect').value = areaParam;
+      }
+
+      refreshRankingHeader();
+      populateKeywordDropdown();
+      renderRankingPage();
+    }
+
+    function refreshRankingHeader() {
+      loadDynamicCatalogIntoMemory();
+      const state = getAppState();
+      document.getElementById('navUserName').textContent = getShortDisplayName(state.name);
+      renderNavbarUserAvatar(document.getElementById('navAvatar'), state);
+      document.getElementById('navBadgeCount').textContent = state.completedCourses.length;
+    }
+
+    function populateKeywordDropdown() {
+      const selectEl = document.getElementById('keywordScopeSelect');
+      const keywords = FILTER_GROUPS.keywords.options || [];
+      selectEl.innerHTML = [
+        `<option value="ALL">Filtrar por Competência / Tag (Todas)</option>`,
+        ...keywords.map(kw => `
+          <option value="${escapeForumHtml(kw)}" ${selectedKeywordScope === kw ? 'selected' : ''}>
+            Competência: ${escapeForumHtml(kw)}
+          </option>
+        `)
+      ].join('');
+    }
+
+    function syncRankingMobileSearch(val) {
+      const desktop = document.getElementById('rankingSearchInput');
+      if (desktop) desktop.value = val;
+      renderRankingPage();
+    }
+
+    function selectCourseScope(courseId) {
+      selectedCourseScope = courseId;
+      if (courseId !== 'ALL') {
+        selectedKeywordScope = 'ALL';
+        document.getElementById('keywordScopeSelect').value = 'ALL';
+      }
+      renderRankingPage();
+    }
+
+    function handleKeywordScopeChange(kwValue) {
+      selectedKeywordScope = kwValue;
+      if (kwValue !== 'ALL') {
+        selectedCourseScope = 'ALL';
+      }
+      renderRankingPage();
+    }
+
+    function handleAreaScopeChange(areaValue) {
+      selectedAreaScope = areaValue;
+      renderRankingPage();
+    }
+
+    function resetRankingFilters() {
+      selectedCourseScope = 'ALL';
+      selectedKeywordScope = 'ALL';
+      selectedAreaScope = 'ALL';
+      document.getElementById('keywordScopeSelect').value = 'ALL';
+      document.getElementById('areaScopeSelect').value = 'ALL';
+      const s1 = document.getElementById('rankingSearchInput');
+      const s2 = document.getElementById('rankingSearchInputMobile');
+      if (s1) s1.value = '';
+      if (s2) s2.value = '';
+      renderRankingPage();
+    }
+
+    function toggleUserBadgesDrawer(email) {
+      const key = (email || '').toLowerCase();
+      if (expandedUserEmails.has(key)) {
+        expandedUserEmails.delete(key);
+      } else {
+        expandedUserEmails.add(key);
+      }
+      renderRankingPage();
+    }
+
+    function renderUserAvatarCircle(user, sizeClasses = 'w-11 h-11 text-sm') {
+      if (user.customPhotoDataUrl) {
+        return `<img src="${user.customPhotoDataUrl}" alt="${escapeForumHtml(user.name)}" class="${sizeClasses} rounded-full object-cover border-2 border-[#f87f06] shrink-0" />`;
+      }
+      return `
+        <div class="${sizeClasses} rounded-full bg-[#190d01] text-[#ffa84b] font-extrabold flex items-center justify-center border-2 border-[#f87f06]/50 shrink-0">
+          ${escapeForumHtml(user.avatarSeed || 'SC')}
+        </div>
+      `;
+    }
+
+    function getAreaPillMarkup(areaTag) {
+      if (areaTag === 'Engenharia') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#190d01] text-[#ffa84b]">Engenharia</span>`;
+      }
+      if (areaTag === 'CS') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fff7f0] text-[#f87f06] border border-[#fccc9c]">CS</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-[#9b5108] border border-[#fee5cd]">Revenue</span>`;
+    }
+
+    function renderCourseScopePills() {
+      const container = document.getElementById('courseScopePillsContainer');
+      const isGeneral = selectedCourseScope === 'ALL' && selectedKeywordScope === 'ALL';
+
+      const generalBtnHtml = `
+        <button
+          type="button"
+          onclick="selectCourseScope('ALL')"
+          class="px-4 py-2 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+            isGeneral
+              ? 'bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] text-white border-transparent shadow-sm'
+              : 'bg-white text-[#190d01] border-[#e5e5e5] hover:border-[#f87f06]'
+          }"
+        >
+          ${SPLITC_ICONS.trophy(isGeneral ? 'w-3.5 h-3.5 text-white' : 'w-3.5 h-3.5 text-[#f87f06]')}
+          <span>Conhecimento Geral (Todos os Cursos)</span>
+        </button>
+      `;
+
+      const coursePillsHtml = COURSES.map(course => {
+        const isActive = selectedCourseScope === course.id;
+        const iconFn = SPLITC_ICONS[course.thumbIcon] || SPLITC_ICONS.award;
+        return `
+          <button
+            type="button"
+            onclick="selectCourseScope('${course.id}')"
+            class="px-3.5 py-2 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-[#190d01] text-white border-[#190d01] shadow-xs'
+                : 'bg-white text-[#3b3b3b] border-[#e5e5e5] hover:border-[#fccc9c] hover:bg-[#fff7f0]/50'
+            }"
+          >
+            ${iconFn(isActive ? 'w-3.5 h-3.5 text-[#ffa84b]' : 'w-3.5 h-3.5 text-[#f87f06]')}
+            <span>${escapeForumHtml(course.title)}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = generalBtnHtml + coursePillsHtml;
+    }
+
+    function renderPodium(entries) {
+      const podiumEl = document.getElementById('podiumSection');
+      if (!entries || entries.length === 0) {
+        podiumEl.classList.add('hidden');
+        podiumEl.innerHTML = '';
+        return;
+      }
+
+      podiumEl.classList.remove('hidden');
+      const top3 = entries.slice(0, 3);
+      // Ordem visual em telas desktop: 2º (Esquerda), 1º (Centro em Destaque), 3º (Direita)
+      const orderedForDesktop =
+        top3.length === 3
+          ? [top3[1], top3[0], top3[2]]
+          : top3;
+
+      podiumEl.innerHTML = orderedForDesktop.map(user => {
+        const pos = user.displayRank;
+        const isFirst = pos === 1;
+
+        const topBadgesPreview = (user.earnedLevels || [])
+          .slice(0, 4)
+          .map(lvl => `<span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFirst ? 'bg-white/15 text-[#fff7f0]' : 'bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]'}">${escapeForumHtml(lvl.code)}</span>`)
+          .join('');
+
+        const extraCount = Math.max(0, (user.earnedLevels || []).length - 4);
+
+        if (isFirst) {
+          return `
+            <div class="order-first md:order-none bg-gradient-to-b from-[#190d01] via-[#2b1603] to-[#3a1d04] text-white border-2 border-[#f87f06] rounded-3xl p-6 shadow-xl relative overflow-hidden space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] text-white shadow-sm">
+                  ${SPLITC_ICONS.trophy('w-3.5 h-3.5 text-white')}
+                  <span>1º Lugar</span>
+                </span>
+                ${user.isCurrentUser ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white">VOCÊ</span>` : ''}
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                ${renderUserAvatarCircle(user, 'w-14 h-14 text-base')}
+                <div class="min-w-0">
+                  <h3 class="text-lg font-extrabold text-white truncate">${escapeForumHtml(user.name)}</h3>
+                  <p class="text-xs text-[#fee5cd]/85 truncate">${escapeForumHtml(user.role)}</p>
+                  <div class="mt-1">${getAreaPillMarkup(user.areaTag)}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                  <span class="block text-base font-extrabold text-[#ffa84b]">${user.points}</span>
+                  <span class="text-[10px] text-[#fee5cd]">Pontos</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                  <span class="block text-base font-extrabold text-white">${user.earnedCount}/${user.totalScopeLevels}</span>
+                  <span class="text-[10px] text-[#fee5cd]">Níveis</span>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-white/10 border border-white/15">
+                  <span class="block text-base font-extrabold text-emerald-400">${user.masteryPct}%</span>
+                  <span class="text-[10px] text-[#fee5cd]">Domínio</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 min-h-[24px]">
+                ${topBadgesPreview}
+                ${extraCount > 0 ? `<span class="text-[11px] font-bold text-[#ffa84b]">+${extraCount}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white border ${pos === 2 ? 'border-[#fccc9c]' : 'border-[#e5e5e5]'} rounded-3xl p-5 shadow-xs space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+                ${SPLITC_ICONS.award('w-3.5 h-3.5 text-[#f87f06]')}
+                <span>${pos}º Lugar</span>
+              </span>
+              ${user.isCurrentUser ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f87f06] text-white">VOCÊ</span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-3">
+              ${renderUserAvatarCircle(user, 'w-12 h-12 text-sm')}
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-[#190d01] truncate">${escapeForumHtml(user.name)}</h3>
+                <p class="text-xs text-[#525252] truncate">${escapeForumHtml(user.role)}</p>
+                <div class="mt-1">${getAreaPillMarkup(user.areaTag)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-2xl bg-[#fff7f0] border border-[#fee5cd]">
+                <span class="block text-sm font-extrabold text-[#f87f06]">${user.points}</span>
+                <span class="text-[10px] text-[#9b5108]">Pontos</span>
+              </div>
+              <div class="p-2 rounded-2xl bg-[#f7f7f7] border border-[#e5e5e5]">
+                <span class="block text-sm font-extrabold text-[#190d01]">${user.earnedCount}/${user.totalScopeLevels}</span>
+                <span class="text-[10px] text-[#525252]">Níveis</span>
+              </div>
+              <div class="p-2 rounded-2xl bg-white border border-[#e5e5e5]">
+                <span class="block text-sm font-extrabold text-[#190d01]">${user.masteryPct}%</span>
+                <span class="text-[10px] text-[#525252]">Domínio</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 min-h-[22px]">
+              ${topBadgesPreview || `<span class="text-[11px] text-[#525252]">Em jornada neste tema</span>`}
+              ${extraCount > 0 ? `<span class="text-[11px] font-bold text-[#9b5108]">+${extraCount}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRankingPage() {
+      renderCourseScopePills();
+
+      const query = (document.getElementById('rankingSearchInput').value || '').trim();
+      const hasFilters =
+        selectedCourseScope !== 'ALL' ||
+        selectedKeywordScope !== 'ALL' ||
+        selectedAreaScope !== 'ALL' ||
+        query.length > 0;
+
+      document.getElementById('btnResetRankingFilters').classList.toggle('hidden', !hasFilters);
+
+      const rankingResult = getPlatformRanking({
+        courseId: selectedCourseScope,
+        keyword: selectedKeywordScope,
+        areaFilter: selectedAreaScope,
+        searchQuery: query
+      });
+
+      // Atualiza Card Clean do Usuário Logado
+      const me = rankingResult.currentUserEntry;
+      if (me) {
+        const myNameEl = document.getElementById('heroMyUserName');
+        const myRoleEl = document.getElementById('heroMyUserRole');
+        const myAvatarEl = document.getElementById('heroMyAvatarBox');
+        if (myNameEl) myNameEl.textContent = me.name;
+        if (myRoleEl) myRoleEl.textContent = `${me.role} • ${me.department}`;
+        if (myAvatarEl) renderNavbarUserAvatar(myAvatarEl, me);
+
+        document.getElementById('heroMyRankBadge').textContent = `#${me.displayRank || me.rank} de ${rankingResult.entries.length || rankingResult.totalRegisteredCount}`;
+        document.getElementById('heroMyPoints').textContent = `${me.points}`;
+        document.getElementById('heroMyBadges').textContent = `${me.earnedCount}/${rankingResult.totalScopeLevels}`;
+        document.getElementById('heroMyPct').textContent = `${me.masteryPct}%`;
+      }
+
+      // Título dinâmico do escopo
+      let scopeLabel = 'Conhecimento Geral (Todos os Cursos)';
+      if (selectedCourseScope !== 'ALL') {
+        const c = getCourseById(selectedCourseScope);
+        scopeLabel = c ? `Conhecimento Específico: ${c.title}` : 'Curso Selecionado';
+      } else if (selectedKeywordScope !== 'ALL') {
+        scopeLabel = `Competência: ${selectedKeywordScope}`;
+      }
+
+      document.getElementById('tableScopeHeading').textContent = `${scopeLabel}`;
+      document.getElementById('tableRegisteredCountBadge').textContent =
+        `${rankingResult.entries.length} ${rankingResult.entries.length === 1 ? 'usuário listado' : 'usuários cadastrados'}`;
+      document.getElementById('tableScopeSubtext').textContent =
+        selectedAreaScope !== 'ALL'
+          ? `Filtrado pela área ${selectedAreaScope} • Avaliando ${rankingResult.totalScopeLevels} níveis disponíveis neste escopo.`
+          : `Listando todos os ${rankingResult.totalRegisteredCount} colaboradores cadastrados na plataforma (${rankingResult.totalScopeLevels} níveis avaliados neste escopo).`;
+      document.getElementById('tableCertifiedSummary').textContent =
+        `${rankingResult.certifiedInScopeCount} com certificação neste escopo`;
+
+      // Renderiza Pódio (oculta apenas se estiver fazendo busca textual específica com menos resultados)
+      if (!query) {
+        renderPodium(rankingResult.entries);
+      } else {
+        document.getElementById('podiumSection').classList.add('hidden');
+      }
+
+      // Renderiza Lista Completa de Todos os Usuários Cadastrados
+      const listEl = document.getElementById('allUsersRankingList');
+      if (rankingResult.entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-[#190d01]">Nenhum colaborador encontrado para esta busca.</p>
+            <button type="button" onclick="resetRankingFilters()" class="text-xs font-bold text-[#f87f06] underline">
+              Mostrar todos os usuários cadastrados
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = rankingResult.entries.map(user => {
+        const pos = user.displayRank;
+        const emailKey = (user.email || '').toLowerCase();
+        const isExpanded = expandedUserEmails.has(emailKey);
+
+        const posBadgeClass =
+          pos === 1
+            ? 'bg-gradient-to-r from-[#f87f06] to-[#ff5e69] text-white shadow-xs'
+            : pos === 2
+            ? 'bg-[#190d01] text-[#ffa84b]'
+            : pos === 3
+            ? 'bg-[#fff7f0] text-[#9b5108] border border-[#fccc9c]'
+            : 'bg-[#f7f7f7] text-[#525252] border border-[#e5e5e5]';
+
+        const pillsPreview = (user.earnedLevels || []).slice(0, 6).map(lvl => `
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#fff7f0] text-[#9b5108] border border-[#fee5cd]">
+            ${escapeForumHtml(lvl.code)}
+          </span>
+        `).join('');
+
+        const moreBadgesCount = Math.max(0, (user.earnedLevels || []).length - 6);
+
+        const expandedDrawerHtml = isExpanded
+          ? `
+            <div class="mt-4 pt-4 border-t border-[#fee5cd] bg-[#fff7f0]/40 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#9b5108]">
+                  Broches Conquistados por ${escapeForumHtml(getShortDisplayName(user.name))} neste escopo (${user.earnedCount})
+                </span>
+                <span class="text-[11px] text-[#525252]">Na SplitC desde ${escapeForumHtml(user.joinedAt || '2025')}</span>
+              </div>
+
+              ${
+                user.earnedLevels.length === 0
+                  ? `<p class="text-xs text-[#525252]">Este colaborador está cadastrado na plataforma, mas ainda não concluiu provas neste conhecimento específico.</p>`
+                  : `
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                      ${user.earnedLevels.map(lvl => `
+                        <a
+                          href="course.html?id=${encodeURIComponent(lvl.parentCourseId)}&level=${encodeURIComponent(lvl.id)}"
+                          class="bg-white border border-[#e5e5e5] hover:border-[#f87f06] rounded-2xl p-3 flex flex-col items-center text-center transition group"
+                        >
+                          <div class="w-20 h-20">
+                            ${getBadgeSvgMarkup(lvl)}
+                          </div>
+                          <span class="text-[11px] font-bold text-[#190d01] group-hover:text-[#f87f06] mt-1.5 line-clamp-1">${escapeForumHtml(lvl.code)}</span>
+                          <span class="text-[10px] text-[#525252] line-clamp-1">${escapeForumHtml(lvl.parentCourseTitle)}</span>
+                          <span class="mt-1 px-2 py-0.2 rounded-full text-[9px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">+${lvl.points} pts</span>
+                        </a>
+                      `).join('')}
+                    </div>
+                  `
+              }
+            </div>
+          `
+          : '';
+
+        return `
+          <div class="p-4 sm:p-5 transition ${
+            user.isCurrentUser
+              ? 'bg-[#fff7f0]/70 border-l-4 border-l-[#f87f06]'
+              : 'hover:bg-[#fcfcfc]'
+          }">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              
+              <!-- Esquerda: Posição + Avatar + Dados Cadastrais do Usuário -->
+              <div class="flex items-center gap-3.5 min-w-0 lg:w-[36%]">
+                <div class="w-9 h-9 rounded-xl font-brand font-extrabold text-xs flex items-center justify-center shrink-0 ${posBadgeClass}">
+                  ${pos}º
+                </div>
+
+                ${renderUserAvatarCircle(user, 'w-11 h-11 text-xs')}
+
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-sm font-bold text-[#190d01] truncate">${escapeForumHtml(user.name)}</h3>
+                    ${
+                      user.isCurrentUser
+                        ? `<span class="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-[#f87f06] text-white">VOCÊ</span>`
+                        : ''
+                    }
+                    ${getAreaPillMarkup(user.areaTag)}
+                  </div>
+                  <p class="text-xs text-[#525252] truncate">${escapeForumHtml(user.role)} • <span class="text-[11px] text-[#7a7a7a]">${escapeForumHtml(user.email)}</span></p>
+                </div>
+              </div>
+
+              <!-- Centro: Pílulas de Broches no Escopo + Barra de Domínio -->
+              <div class="flex-1 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span class="font-bold text-[#190d01]">${escapeForumHtml(user.tierLabel)}</span>
+                  <span class="text-[#525252] font-semibold">${user.earnedCount} de ${user.totalScopeLevels} níveis (${user.masteryPct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-[#efefef] overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] transition-all duration-300"
+                    style="width: ${user.masteryPct}%"
+                  ></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1">
+                  ${pillsPreview || `<span class="text-[11px] text-[#7a7a7a]">Sem broches neste filtro específico (${user.totalAllBadges} no total da plataforma)</span>`}
+                  ${moreBadgesCount > 0 ? `<span class="text-[10px] font-bold text-[#f87f06] ml-1">+${moreBadgesCount} broches</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Direita: Pontuação Total + Botão Ver Broches -->
+              <div class="flex items-center justify-between lg:justify-end gap-4 shrink-0 lg:w-52 pt-2 lg:pt-0 border-t lg:border-t-0 border-[#efefef]">
+                <div class="text-left lg:text-right">
+                  <span class="block text-lg font-extrabold text-[#190d01] font-brand">${user.points} <span class="text-xs font-bold text-[#f87f06]">pts</span></span>
+                  <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#525252]">Conhecimento</span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="toggleUserBadgesDrawer('${user.email}')"
+                  class="px-3.5 py-2 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+                    isExpanded
+                      ? 'bg-[#190d01] text-white border-[#190d01]'
+                      : 'bg-white hover:bg-[#fff7f0] text-[#9b5108] border-[#fccc9c]'
+                  }"
+                >
+                  <span>${isExpanded ? 'Ocultar' : 'Broches'}</span>
+                  <svg class="w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+            </div>
+
+            ${expandedDrawerHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('pageshow', function () {
+      if (isUserLoggedIn()) {
+        refreshRankingHeader();
+        populateKeywordDropdown();
+        renderRankingPage();
+      }
+    });
+    window.addEventListener('storage', function () {
+      if (isUserLoggedIn()) {
+        refreshRankingHeader();
+        populateKeywordDropdown();
+        renderRankingPage();
+      }
+    });
+
+    initRankingPage();
+  </script>
+</body>
+</html>

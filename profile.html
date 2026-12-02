@@ -28,69 +28,49 @@
 </head>
 <body class="min-h-screen bg-white text-[#242424] flex flex-col">
 
-  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <!-- Header Clean no Padrão Oficial do Site SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#ece8e4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
       
       <!-- Logo Oficial Universidade SplitC -->
-      <div class="flex items-center gap-8">
-        <a href="index.html" class="flex items-center shrink-0">
-          <img
-            src="logo-universidade-splitc.png"
-            alt="Universidade SplitC"
-            class="h-11 sm:h-12 w-auto object-contain"
-          />
-        </a>
+      <a href="index.html" class="flex items-center shrink-0">
+        <img
+          src="logo-universidade-splitc.png"
+          alt="Universidade SplitC"
+          class="h-10 sm:h-11 w-auto object-contain"
+        />
+      </a>
 
-        <!-- Links Navegação Clean -->
-        <nav class="hidden md:flex items-center gap-1">
-          <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition">
-            Coleção de Cursos
-          </a>
-          <a href="forum.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              <path d="M8 11h8"></path>
-              <path d="M8 15h5"></path>
-            </svg>
-            <span>Fórum</span>
-          </a>
-          <a href="profile.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#fff7f0] text-[#190d01] border border-[#fee5cd] flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="6"></circle>
-              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-            </svg>
-            <span>Meu Perfil & Broches</span>
-            <span id="navBadgeCount" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f87f06] text-white">2</span>
-          </a>
-          <a href="admin.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-[#525252] hover:text-[#f87f06] hover:bg-[#fff7f0] transition flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
-            </svg>
-            <span>Admin</span>
-          </a>
-        </nav>
-      </div>
-
-      <!-- Ações Direita (Botão no padrão oficial do site SplitC) -->
-      <div class="flex items-center gap-3">
-        <a
-          href="index.html"
-          class="group/btn pl-4 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-[#f87f06] via-[#f7a205] to-[#ff5e69] hover:brightness-105 text-white font-bold text-xs shadow-sm transition flex items-center gap-2"
-        >
-          <span>Explorar Cursos</span>
-          <span class="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center">
-            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
+      <!-- Menu Central Clean (Estilo splitc.com.br) -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Cursos
         </a>
-        <a
-          href="login.html"
-          class="text-xs font-semibold text-[#525252] hover:text-[#190d01] px-3 py-2 rounded-lg hover:bg-[#f7f7f7] transition"
-        >
-          Sair
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Ranking
+        </a>
+        <a href="forum.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Fórum
+        </a>
+        <a href="cadastrar-curso.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Cadastrar Curso
+        </a>
+        <a href="admin.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Admin
+        </a>
+        <a href="profile.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold text-[#f87f06] bg-[#fff7f0] transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>Meus Broches</span>
+          <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f87f06] text-white">2</span>
+        </a>
+      </nav>
+
+      <!-- Ações Direita -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="profile.html" class="hidden sm:flex items-center gap-2.5 border border-[#f87f06]/40 bg-[#fff7f0]/50 pl-1.5 pr-3.5 py-1.5 rounded-full transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white overflow-hidden">
+            VC
+          </div>
+          <span id="navUserName" class="hidden lg:inline text-xs font-semibold text-[#190d01]">Vinícius Colaborador</span>
         </a>
       </div>
     </div>
@@ -188,10 +168,10 @@
             <span id="profileStatPending" class="block text-2xl font-extrabold text-[#190d01]">12</span>
             <span class="text-[11px] font-semibold text-[#525252]">Restantes</span>
           </div>
-          <div class="px-5 py-3.5 rounded-2xl bg-white border border-[#e5e5e5] text-center">
-            <span id="profileStatRank" class="block text-2xl font-extrabold text-[#190d01]">N2</span>
-            <span class="text-[11px] font-semibold text-[#525252]">Nível Atual</span>
-          </div>
+          <a href="ranking.html" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-[#fff7f0] border border-[#e5e5e5] hover:border-[#f87f06] text-center transition">
+            <span id="profileStatRank" class="block text-2xl font-extrabold text-[#190d01]">#1</span>
+            <span class="text-[11px] font-semibold text-[#f87f06]">No Ranking</span>
+          </a>
         </div>
 
       </div>
@@ -318,6 +298,9 @@
     function renderProfilePage() {
       if (!requireAuthOrRedirectToLogin()) return;
       const state = getAppState();
+      const navNameEl = document.getElementById('navUserName');
+      if (navNameEl) navNameEl.textContent = getShortDisplayName(state.name);
+      renderNavbarUserAvatar(document.getElementById('navAvatar'), state);
 
       // Foto ou Iniciais
       const photoEl = document.getElementById('profileCustomPhoto');
@@ -343,10 +326,13 @@
       const earnedCourses = allLevels.filter(l => state.completedCourses.includes(l.id));
       const pendingCourses = allLevels.filter(l => !state.completedCourses.includes(l.id));
 
+      const rankingSummary = getPlatformRanking({ courseId: 'ALL' });
+      const myRankNum = rankingSummary.currentUserEntry ? rankingSummary.currentUserEntry.rank : '-';
+
       document.getElementById('navBadgeCount').textContent = earnedCourses.length;
       document.getElementById('profileStatBadges').textContent = earnedCourses.length;
       document.getElementById('profileStatPending').textContent = pendingCourses.length;
-      document.getElementById('profileStatRank').textContent = `N${Math.min(6, Math.max(1, earnedCourses.length))}`;
+      document.getElementById('profileStatRank').textContent = `#${myRankNum}`;
       document.getElementById('completedListCount').textContent = earnedCourses.length;
 
       // Vitrine Minimalista de Broches Redondos

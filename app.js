@@ -217,6 +217,16 @@ const SPLITC_ICONS = {
       <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
     </svg>
   `,
+  trophy: (cls = 'w-5 h-5 text-[#f87f06]') => `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+      <path d="M4 22h16"></path>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+    </svg>
+  `,
   video: (cls = 'w-5 h-5 text-[#f87f06]') => `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">
       <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -2956,6 +2966,8 @@ function isLevelCourseUnlocked(courseId, levelIndex, state) {
 
 // --- Controle de Sessão / Login Obrigatório na Entrada ---
 // Salva tanto em localStorage quanto em sessionStorage para funcionar em novas abas e rotas no Vercel
+// Acesso demonstrativo direto enquanto a autenticacao real nao esta integrada.
+const AUTH_ENABLED = false;
 const AUTH_SESSION_KEY = 'universidade_splitc_auth_session_v1';
 
 function setLoggedInSession(isAuth) {
@@ -2973,6 +2985,7 @@ function setLoggedInSession(isAuth) {
 }
 
 function isUserLoggedIn() {
+  if (!AUTH_ENABLED) return true;
   try {
     return (
       sessionStorage.getItem(AUTH_SESSION_KEY) === 'true' ||
@@ -3053,6 +3066,9 @@ function saveAppState(newState) {
     delete fallback.customPhotoDataUrl;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
   }
+  if (typeof syncActiveUserToRegistry === 'function') {
+    syncActiveUserToRegistry(merged);
+  }
   return merged;
 }
 
@@ -3074,6 +3090,9 @@ function resetDemoState() {
   localStorage.removeItem(CUSTOM_KEYWORDS_STORAGE_KEY);
   localStorage.removeItem(DELETED_COURSES_STORAGE_KEY);
   localStorage.removeItem(FORUM_STORAGE_KEY);
+  if (typeof REGISTERED_USERS_STORAGE_KEY !== 'undefined') {
+    localStorage.removeItem(REGISTERED_USERS_STORAGE_KEY);
+  }
   window.location.reload();
 }
 
@@ -4397,4 +4416,700 @@ function deleteForumReply(topicId, replyId) {
   topic.replies = topic.replies.filter(r => r.id !== replyId);
   saveForumTopics(allTopics);
   return topic;
+}
+
+// ============================================================================
+// DIRETÓRIO DE USUÁRIOS CADASTRADOS & MOTOR DE RANKING DE CONHECIMENTO SPLITC
+// ============================================================================
+const REGISTERED_USERS_STORAGE_KEY = 'universidade_splitc_users_registry_v1';
+
+const DEFAULT_REGISTERED_USERS = [
+  {
+    name: 'Lucas Andrade',
+    email: 'lucas.dados@splitc.com.br',
+    role: 'Engenheiro de Dados Sênior',
+    department: 'Engenharia',
+    areaTag: 'Engenharia',
+    joinedAt: 'Janeiro 2024',
+    avatarSeed: 'LA',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'sql-nivel-1',
+      'sql-nivel-2',
+      'sql-nivel-3',
+      'sql-nivel-4',
+      'proc-dados-nivel-1',
+      'proc-dados-nivel-2',
+      'n8n-nivel-1',
+      'n8n-nivel-2',
+      'api-nivel-1',
+      'api-nivel-2',
+      'api-nivel-3',
+      'ia-nivel-1',
+      'ia-nivel-2',
+      'ing-nivel-1',
+      'ing-nivel-2'
+    ],
+    completedDates: {
+      'sql-nivel-1': '05/09/2026',
+      'sql-nivel-2': '12/09/2026',
+      'sql-nivel-3': '20/09/2026',
+      'sql-nivel-4': '02/10/2026',
+      'api-nivel-3': '18/11/2026'
+    },
+    examScores: {
+      'sql-nivel-1': '3/3 (100%)',
+      'sql-nivel-2': '3/3 (100%)',
+      'sql-nivel-3': '3/3 (100%)',
+      'sql-nivel-4': '3/3 (100%)',
+      'proc-dados-nivel-1': '3/3 (100%)',
+      'proc-dados-nivel-2': '3/3 (100%)',
+      'api-nivel-1': '3/3 (100%)',
+      'api-nivel-2': '3/3 (100%)',
+      'api-nivel-3': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Mariana Costa',
+    email: 'mariana.costa@splitc.com.br',
+    role: 'Especialista de Implantação & Dados',
+    department: 'Customer Success',
+    areaTag: 'CS',
+    joinedAt: 'Abril 2024',
+    avatarSeed: 'MC',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'sql-nivel-1',
+      'sql-nivel-2',
+      'sql-nivel-3',
+      'excel-nivel-1',
+      'excel-nivel-2',
+      'excel-nivel-3',
+      'com-cli-nivel-1',
+      'com-cli-nivel-2',
+      'handoff-nivel-1',
+      'handoff-nivel-2',
+      'proj-nivel-1',
+      'proj-nivel-2',
+      'api-nivel-1',
+      'api-nivel-2'
+    ],
+    completedDates: {
+      'excel-nivel-3': '14/11/2026',
+      'sql-nivel-3': '22/11/2026'
+    },
+    examScores: {
+      'excel-nivel-1': '3/3 (100%)',
+      'excel-nivel-2': '3/3 (100%)',
+      'excel-nivel-3': '3/3 (100%)',
+      'sql-nivel-1': '3/3 (100%)',
+      'sql-nivel-2': '3/3 (100%)',
+      'com-cli-nivel-1': '3/3 (100%)',
+      'com-cli-nivel-2': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Thiago Alves',
+    email: 'thiago.alves@splitc.com.br',
+    role: 'Tech Lead de Regras & Automação',
+    department: 'Engenharia',
+    areaTag: 'Engenharia',
+    joinedAt: 'Fevereiro 2024',
+    avatarSeed: 'TA',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'sql-nivel-1',
+      'sql-nivel-2',
+      'sql-nivel-3',
+      'n8n-nivel-1',
+      'n8n-nivel-2',
+      'n8n-nivel-3',
+      'api-nivel-1',
+      'api-nivel-2',
+      'api-nivel-3',
+      'ia-nivel-1',
+      'ia-nivel-2',
+      'ia-nivel-3',
+      'ing-nivel-1',
+      'ing-nivel-2',
+      'ing-nivel-3'
+    ],
+    completedDates: {
+      'n8n-nivel-3': '29/11/2026',
+      'ia-nivel-3': '25/11/2026'
+    },
+    examScores: {
+      'n8n-nivel-1': '3/3 (100%)',
+      'n8n-nivel-2': '3/3 (100%)',
+      'n8n-nivel-3': '3/3 (100%)',
+      'ia-nivel-1': '3/3 (100%)',
+      'ia-nivel-2': '3/3 (100%)',
+      'ia-nivel-3': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Camila Ferreira',
+    email: 'camila.ferreira@splitc.com.br',
+    role: 'Líder de Projetos de Implantação',
+    department: 'Customer Success',
+    areaTag: 'CS',
+    joinedAt: 'Junho 2024',
+    avatarSeed: 'CF',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'excel-nivel-1',
+      'excel-nivel-2',
+      'excel-nivel-3',
+      'proj-nivel-1',
+      'proj-nivel-2',
+      'proj-nivel-3',
+      'handoff-nivel-1',
+      'handoff-nivel-2',
+      'ia-nivel-1',
+      'ia-nivel-2',
+      'sql-nivel-1',
+      'com-corp-nivel-1',
+      'com-corp-nivel-2'
+    ],
+    completedDates: {
+      'proj-nivel-3': '28/11/2026'
+    },
+    examScores: {
+      'proj-nivel-1': '3/3 (100%)',
+      'proj-nivel-2': '3/3 (100%)',
+      'proj-nivel-3': '3/3 (100%)',
+      'excel-nivel-3': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Fernanda Lima',
+    email: 'fernanda.lima@splitc.com.br',
+    role: 'Enterprise Account Executive',
+    department: 'Comercial & Revenue',
+    areaTag: 'Revenue',
+    joinedAt: 'Agosto 2024',
+    avatarSeed: 'FL',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'esp-nivel-1',
+      'esp-nivel-2',
+      'esp-nivel-3',
+      'ing-nivel-1',
+      'ing-nivel-2',
+      'handoff-nivel-1',
+      'com-cli-nivel-1',
+      'com-cli-nivel-2',
+      'com-corp-nivel-1',
+      'com-corp-nivel-2',
+      'ia-nivel-1'
+    ],
+    completedDates: {
+      'esp-nivel-3': '26/11/2026'
+    },
+    examScores: {
+      'esp-nivel-1': '3/3 (100%)',
+      'esp-nivel-2': '3/3 (100%)',
+      'esp-nivel-3': '3/3 (100%)',
+      'handoff-nivel-1': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Rafael Mendes',
+    email: 'rafael.mendes@splitc.com.br',
+    role: 'Customer Success Manager',
+    department: 'Customer Success',
+    areaTag: 'CS',
+    joinedAt: 'Outubro 2024',
+    avatarSeed: 'RM',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'sql-nivel-1',
+      'sql-nivel-2',
+      'excel-nivel-1',
+      'excel-nivel-2',
+      'com-cli-nivel-1',
+      'com-cli-nivel-2',
+      'proj-nivel-1',
+      'api-nivel-1',
+      'esp-nivel-1'
+    ],
+    completedDates: {
+      'sql-nivel-2': '24/11/2026'
+    },
+    examScores: {
+      'sql-nivel-1': '3/3 (100%)',
+      'com-cli-nivel-1': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Beatriz Rocha',
+    email: 'beatriz.rocha@splitc.com.br',
+    role: 'Analista de Revenue Operations',
+    department: 'Revenue & Financeiro',
+    areaTag: 'Revenue',
+    joinedAt: 'Janeiro 2025',
+    avatarSeed: 'BR',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'excel-nivel-1',
+      'excel-nivel-2',
+      'sql-nivel-1',
+      'n8n-nivel-1',
+      'n8n-nivel-2',
+      'ia-nivel-1',
+      'ia-nivel-2',
+      'handoff-nivel-1'
+    ],
+    completedDates: {
+      'n8n-nivel-2': '30/11/2026'
+    },
+    examScores: {
+      'excel-nivel-1': '3/3 (100%)',
+      'n8n-nivel-1': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Gabriel Oliveira',
+    email: 'gabriel.oliveira@splitc.com.br',
+    role: 'Analista de Integrações',
+    department: 'Engenharia',
+    areaTag: 'Engenharia',
+    joinedAt: 'Fevereiro 2025',
+    avatarSeed: 'GO',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'api-nivel-1',
+      'api-nivel-2',
+      'api-nivel-3',
+      'n8n-nivel-1',
+      'sql-nivel-1',
+      'proc-dados-nivel-1'
+    ],
+    completedDates: {
+      'api-nivel-3': '20/11/2026'
+    },
+    examScores: {
+      'api-nivel-1': '3/3 (100%)',
+      'api-nivel-2': '3/3 (100%)',
+      'api-nivel-3': '3/3 (100%)'
+    }
+  },
+  {
+    name: 'Juliana Santos',
+    email: 'juliana.santos@splitc.com.br',
+    role: 'Business Partner & People',
+    department: 'People & Cultura',
+    areaTag: 'Revenue',
+    joinedAt: 'Abril 2025',
+    avatarSeed: 'JS',
+    customPhotoDataUrl: '',
+    completedCourses: [
+      'com-corp-nivel-1',
+      'com-corp-nivel-2',
+      'proj-nivel-1',
+      'ing-nivel-1',
+      'esp-nivel-1',
+      'ia-nivel-1'
+    ],
+    completedDates: {
+      'com-corp-nivel-2': '18/11/2026'
+    },
+    examScores: {
+      'com-corp-nivel-1': '3/3 (100%)',
+      'com-corp-nivel-2': '3/3 (100%)'
+    }
+  },
+  {
+    name: DEFAULT_USER.name,
+    email: DEFAULT_USER.email,
+    role: DEFAULT_USER.role,
+    department: DEFAULT_USER.department,
+    areaTag: 'Engenharia',
+    joinedAt: DEFAULT_USER.joinedAt,
+    avatarSeed: DEFAULT_USER.avatarSeed,
+    customPhotoDataUrl: '',
+    completedCourses: [...DEFAULT_USER.completedCourses],
+    completedDates: { ...DEFAULT_USER.completedDates },
+    examScores: { ...DEFAULT_USER.examScores }
+  },
+  {
+    name: 'Pedro Henrique',
+    email: 'pedro.henrique@splitc.com.br',
+    role: 'SDR Outbound',
+    department: 'Comercial & Revenue',
+    areaTag: 'Revenue',
+    joinedAt: 'Novembro 2026',
+    avatarSeed: 'PH',
+    customPhotoDataUrl: '',
+    completedCourses: ['com-corp-nivel-1'],
+    completedDates: {
+      'com-corp-nivel-1': '29/11/2026'
+    },
+    examScores: {
+      'com-corp-nivel-1': '2/3 (67%)'
+    }
+  }
+];
+
+function inferUserAreaTag(departmentOrRole) {
+  const txt = String(departmentOrRole || '').toLowerCase();
+  if (txt.includes('engenharia') || txt.includes('tecnologia') || txt.includes('produto') || txt.includes('dev') || txt.includes('integra')) {
+    return 'Engenharia';
+  }
+  if (txt.includes('cs') || txt.includes('customer') || txt.includes('implanta') || txt.includes('suporte')) {
+    return 'CS';
+  }
+  return 'Revenue';
+}
+
+function loadRawRegisteredUsers() {
+  try {
+    const raw = localStorage.getItem(REGISTERED_USERS_STORAGE_KEY);
+    if (!raw) {
+      const seed = JSON.parse(JSON.stringify(DEFAULT_REGISTERED_USERS));
+      localStorage.setItem(REGISTERED_USERS_STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed;
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_REGISTERED_USERS));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_REGISTERED_USERS));
+  }
+}
+
+function saveRegisteredUsers(usersList) {
+  try {
+    localStorage.setItem(REGISTERED_USERS_STORAGE_KEY, JSON.stringify(usersList));
+  } catch (err) {
+    console.warn('Erro ao salvar lista de usuários no localStorage:', err);
+  }
+}
+
+/**
+ * Sincroniza automaticamente o usuário logado (`getAppState()`) dentro da tabela geral
+ * de todos os usuários cadastrados da plataforma.
+ */
+function syncActiveUserToRegistry(activeUserState) {
+  const st = activeUserState || getAppState();
+  if (!st || !st.email) return;
+
+  const users = loadRawRegisteredUsers();
+  const normEmail = st.email.trim().toLowerCase();
+  const idx = users.findIndex(u => (u.email || '').trim().toLowerCase() === normEmail);
+
+  const entry = {
+    name: st.name || 'Colaborador SplitC',
+    email: normEmail,
+    role: st.role || 'Colaborador SplitC',
+    department: st.department || 'Operações SplitC',
+    areaTag: st.areaTag || inferUserAreaTag(`${st.department || ''} ${st.role || ''}`),
+    joinedAt: st.joinedAt || 'Novembro 2026',
+    avatarSeed: st.avatarSeed || 'SC',
+    customPhotoDataUrl: st.customPhotoDataUrl || '',
+    completedCourses: Array.isArray(st.completedCourses) ? [...new Set(st.completedCourses)] : [],
+    completedDates: st.completedDates || {},
+    examScores: st.examScores || {}
+  };
+
+  if (idx !== -1) {
+    users[idx] = { ...users[idx], ...entry };
+  } else {
+    users.push(entry);
+  }
+
+  saveRegisteredUsers(users);
+}
+
+/**
+ * Usado na tela de Login (`login.html`): se o e-mail já existir no diretório da plataforma,
+ * restaura os broches e dados daquele colaborador; se for um novo e-mail institucional,
+ * cadastra o novo usuário na plataforma automaticamente!
+ */
+function loginOrRegisterPlatformUser({ name, email, role, department }) {
+  const normEmail = (email || '').trim().toLowerCase();
+  const cleanName = (name || 'Colaborador SplitC').trim();
+  const initials = cleanName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(p => p[0].toUpperCase())
+    .join('') || 'SC';
+
+  syncActiveUserToRegistry(getAppState());
+  const users = loadRawRegisteredUsers();
+  const existing = users.find(u => (u.email || '').trim().toLowerCase() === normEmail);
+
+  if (existing) {
+    const updatedState = {
+      ...DEFAULT_USER,
+      ...existing,
+      name: cleanName || existing.name,
+      email: normEmail,
+      avatarSeed: initials
+    };
+    return saveAppState(updatedState);
+  }
+
+  const newUserState = {
+    name: cleanName,
+    email: normEmail,
+    role: role || 'Colaborador SplitC',
+    department: department || 'Time SplitC',
+    areaTag: inferUserAreaTag(`${department || ''} ${role || ''}`),
+    joinedAt: new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }),
+    bio: 'Colaborador em jornada de capacitação e certificação na Universidade SplitC.',
+    avatarSeed: initials,
+    customPhotoDataUrl: '',
+    bannerTheme: 'orange',
+    completedCourses: [],
+    completedDates: {},
+    examScores: {}
+  };
+
+  return saveAppState(newUserState);
+}
+
+function getRegisteredPlatformUsers() {
+  syncActiveUserToRegistry(getAppState());
+  return loadRawRegisteredUsers();
+}
+
+/**
+ * Calcula quantos pontos de conhecimento cada nível concluído concede no Ranking:
+ * - Nível I (index 0): 100 pts
+ * - Nível II (index 1): 150 pts
+ * - Nível III (index 2): 200 pts
+ * - Nível IV+ (index >= 3): 250 pts
+ * - Bônus de Excelência: +20 pts quando a nota registrada na prova é 100%
+ */
+function getLevelKnowledgePoints(levelIndex, examScoreStr) {
+  const baseByOrder = [100, 150, 200, 250, 300, 350];
+  const base = baseByOrder[Math.min(levelIndex || 0, baseByOrder.length - 1)];
+  const isPerfectScore = String(examScoreStr || '').includes('100%');
+  return base + (isPerfectScore ? 20 : 0);
+}
+
+function getSpecialistBadgeLabel(masteryPct, earnedCount) {
+  if (earnedCount === 0) return 'Em Jornada';
+  if (masteryPct >= 85 || earnedCount >= 12) return 'Especialista Master';
+  if (masteryPct >= 60 || earnedCount >= 7) return 'Avançado';
+  if (masteryPct >= 30 || earnedCount >= 3) return 'Praticante';
+  return 'Iniciante Certificado';
+}
+
+/**
+ * Gera o Ranking Oficial de Conhecimento da Universidade SplitC:
+ * - `courseId`: 'ALL' (Conhecimento Total de todos os cursos) ou ID de um curso específico (ex: 'sql', 'excel-splitc', 'n8n'...)
+ * - `keyword`: 'ALL' ou uma palavra-chave/competência específica (ex: 'BigQuery', 'Idiomas', 'IA & Produtividade')
+ * - `areaFilter`: 'ALL' | 'CS' | 'Engenharia' | 'Revenue'
+ * - `searchQuery`: filtro textual por nome, cargo ou e-mail
+ */
+function getPlatformRanking({
+  courseId = 'ALL',
+  keyword = 'ALL',
+  areaFilter = 'ALL',
+  searchQuery = ''
+} = {}) {
+  loadDynamicCatalogIntoMemory();
+  const allUsers = getRegisteredPlatformUsers();
+  const activeUser = getAppState();
+  const activeEmail = (activeUser.email || '').trim().toLowerCase();
+
+  // Seleciona os cursos e níveis que compõem o escopo atual do Ranking
+  const scopedCourses = COURSES.filter(course => {
+    if (courseId !== 'ALL' && course.id !== courseId) return false;
+    if (keyword !== 'ALL') {
+      const kws = Array.isArray(course.keywords) ? course.keywords : [];
+      if (!kws.includes(keyword)) return false;
+    }
+    return true;
+  });
+
+  const scopedLevels = [];
+  scopedCourses.forEach(course => {
+    (course.levels || []).forEach((lvl, idx) => {
+      scopedLevels.push({
+        ...lvl,
+        parentCourseId: course.id,
+        parentCourseTitle: course.title,
+        parentCourseCode: course.code,
+        levelIndex: idx
+      });
+    });
+  });
+
+  const scopedLevelMap = new Map(scopedLevels.map(l => [l.id, l]));
+  const totalScopeLevels = scopedLevels.length;
+
+  // Mapa global de todos os níveis da plataforma para desempate secundário
+  const allPlatformLevels = getAllCourseLevelsFlat();
+  const allPlatformLevelIds = new Set(allPlatformLevels.map(l => l.id));
+
+  // Calcula pontuação e domínio de cada usuário cadastrado na plataforma
+  const computedUsers = allUsers.map(user => {
+    const completedSet = new Set(Array.isArray(user.completedCourses) ? user.completedCourses : []);
+    const earnedLevels = [];
+    let points = 0;
+
+    scopedLevels.forEach(lvl => {
+      if (completedSet.has(lvl.id)) {
+        const scoreStr = (user.examScores && user.examScores[lvl.id]) || '3/3 (100%)';
+        const lvlPts = getLevelKnowledgePoints(lvl.levelIndex, scoreStr);
+        points += lvlPts;
+        earnedLevels.push({
+          id: lvl.id,
+          code: lvl.code,
+          roman: lvl.roman,
+          levelCode: lvl.levelCode,
+          title: lvl.title,
+          badgeColor: lvl.badgeColor || '#f87f06',
+          parentCourseId: lvl.parentCourseId,
+          parentCourseTitle: lvl.parentCourseTitle,
+          scoreText: scoreStr,
+          completedDate: (user.completedDates && user.completedDates[lvl.id]) || 'Concluído',
+          points: lvlPts
+        });
+      }
+    });
+
+    // Quantos cursos completos (todos os níveis daquele curso concluídos) no escopo
+    const fullCoursesCompleted = scopedCourses.filter(c => {
+      const lvls = c.levels || [];
+      return lvls.length > 0 && lvls.every(l => completedSet.has(l.id));
+    }).length;
+
+    const earnedCount = earnedLevels.length;
+    const masteryPct = totalScopeLevels > 0 ? Math.round((earnedCount / totalScopeLevels) * 100) : 0;
+    const totalAllBadges = [...completedSet].filter(id => allPlatformLevelIds.has(id)).length;
+
+    return {
+      ...user,
+      areaTag: user.areaTag || inferUserAreaTag(`${user.department || ''} ${user.role || ''}`),
+      isCurrentUser: (user.email || '').trim().toLowerCase() === activeEmail,
+      points,
+      earnedCount,
+      totalScopeLevels,
+      masteryPct,
+      fullCoursesCompleted,
+      totalAllBadges,
+      earnedLevels,
+      tierLabel: getSpecialistBadgeLabel(masteryPct, earnedCount)
+    };
+  });
+
+  // Ordena para definir a posição oficial no escopo selecionado
+  computedUsers.sort((a, b) => {
+    if (b.points !== a.points) return b.points - a.points;
+    if (b.earnedCount !== a.earnedCount) return b.earnedCount - a.earnedCount;
+    if (b.totalAllBadges !== a.totalAllBadges) return b.totalAllBadges - a.totalAllBadges;
+    return (a.name || '').localeCompare(b.name || 'pt-BR');
+  });
+
+  // Atribui a posição oficial (#1, #2, #3...)
+  computedUsers.forEach((u, idx) => {
+    u.rank = idx + 1;
+  });
+
+  // Aplica filtro opcional de área ou busca por nome mantendo a visibilidade clara
+  const q = (searchQuery || '').trim().toLowerCase();
+  const visibleEntries = computedUsers.filter(u => {
+    if (areaFilter !== 'ALL' && u.areaTag !== areaFilter) return false;
+    if (!q) return true;
+    return (
+      (u.name || '').toLowerCase().includes(q) ||
+      (u.email || '').toLowerCase().includes(q) ||
+      (u.role || '').toLowerCase().includes(q) ||
+      (u.department || '').toLowerCase().includes(q)
+    );
+  });
+
+  // Reatribui posição relativa caso esteja filtrando por Área específica
+  visibleEntries.forEach((u, idx) => {
+    u.displayRank = areaFilter !== 'ALL' ? idx + 1 : u.rank;
+  });
+
+  const currentUserEntry =
+    visibleEntries.find(u => u.isCurrentUser) ||
+    computedUsers.find(u => u.isCurrentUser) ||
+    null;
+
+  return {
+    entries: visibleEntries,
+    totalRegisteredCount: computedUsers.length,
+    certifiedInScopeCount: visibleEntries.filter(u => u.earnedCount > 0).length,
+    totalScopeLevels,
+    scopedCoursesCount: scopedCourses.length,
+    currentUserEntry
+  };
+}
+
+// Cursos enviados por colaboradores só entram no catálogo após análise no Admin.
+const COURSE_SUBMISSIONS_STORAGE_KEY = 'universidade_splitc_course_submissions_v1';
+
+function getCourseSubmissions() {
+  const raw = localStorage.getItem(COURSE_SUBMISSIONS_STORAGE_KEY);
+  if (!raw) return [];
+  const entries = JSON.parse(raw);
+  if (!Array.isArray(entries)) throw new Error('Não foi possível carregar os cursos enviados.');
+  return entries;
+}
+
+function submitCourseForReview(course, submissionId = null) {
+  if (!isUserLoggedIn()) throw new Error('Entre na plataforma para enviar um curso.');
+  const state = getAppState();
+  const entries = getCourseSubmissions();
+  const existing = submissionId ? entries.find(entry => entry.id === submissionId) : null;
+  if (submissionId && (!existing || existing.status !== 'pending' || existing.authorEmail !== state.email.toLowerCase())) {
+    throw new Error('Este envio já foi analisado. Inicie um novo cadastro para enviar outro curso.');
+  }
+  // Links blob são temporários e não ficam disponíveis para quem revisa depois.
+  if ((course.levels || []).some(level => (level.lessons || []).some(lesson =>
+    String(lesson.videoUrl || '').startsWith('blob:')))) {
+    throw new Error('Para enviar à análise, use um link de vídeo ou um arquivo de até 4 MB.');
+  }
+  const id = existing ? existing.id : 'submission-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  const submittedCourse = JSON.parse(JSON.stringify(course));
+  // IDs próprios evitam sobrescrever cursos existentes com o mesmo título.
+  submittedCourse.id = existing ? existing.course.id : course.id + '-' + id;
+  submittedCourse.levels.forEach((level, index) => {
+    level.id = submittedCourse.id + '-nivel-' + (index + 1);
+  });
+  const entry = {
+    id,
+    course: submittedCourse,
+    authorName: state.name,
+    authorEmail: state.email.toLowerCase(),
+    createdAt: existing ? existing.createdAt : new Date().toISOString(),
+    status: 'pending'
+  };
+  if (existing) entries[entries.indexOf(existing)] = entry;
+  else entries.unshift(entry);
+  try {
+    localStorage.setItem(COURSE_SUBMISSIONS_STORAGE_KEY, JSON.stringify(entries));
+  } catch (err) {
+    throw new Error('Não foi possível salvar o envio. Reduza os vídeos anexados ou use links e tente novamente.');
+  }
+  return entry;
+}
+
+function reviewCourseSubmission(id, decision, reviewedCourse = null) {
+  if (!isUserLoggedIn()) throw new Error('Entre na plataforma para analisar um curso.');
+  const entries = getCourseSubmissions();
+  const entry = entries.find(item => item.id === id);
+  if (!entry || entry.status !== 'pending') throw new Error('Este envio já foi analisado ou não está disponível.');
+  if (!['approved', 'rejected'].includes(decision)) throw new Error('Decisão inválida.');
+  if (decision === 'approved') {
+    const course = JSON.parse(JSON.stringify(reviewedCourse || entry.course));
+    course.id = entry.course.id;
+    upsertCourseFromAdmin(course);
+    entry.course = course;
+  }
+  entry.status = decision;
+  entry.reviewedBy = getAppState().name;
+  entry.reviewedAt = new Date().toISOString();
+  localStorage.setItem(COURSE_SUBMISSIONS_STORAGE_KEY, JSON.stringify(entries));
+  return entry;
 }

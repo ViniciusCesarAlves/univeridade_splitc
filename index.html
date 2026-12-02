@@ -28,68 +28,49 @@
 </head>
 <body class="min-h-screen bg-white text-[#242424] flex flex-col">
 
-  <!-- Topo Clean com Logo Oficial Universidade SplitC -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <!-- Header Clean no Padrão Oficial do Site SplitC -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#ece8e4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
       
       <!-- Logo Oficial Universidade SplitC -->
-      <div class="flex items-center gap-8 flex-1">
-        <a href="index.html" class="flex items-center shrink-0">
-          <img
-            src="logo-universidade-splitc.png"
-            alt="Universidade SplitC"
-            class="h-11 sm:h-12 w-auto object-contain"
-          />
+      <a href="index.html" class="flex items-center shrink-0">
+        <img
+          src="logo-universidade-splitc.png"
+          alt="Universidade SplitC"
+          class="h-10 sm:h-11 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Menu Central Clean (Estilo splitc.com.br) -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-bold text-[#f87f06] bg-[#fff7f0] transition whitespace-nowrap">
+          Cursos
         </a>
-
-        <!-- Barra de busca clean estilo Udemy com foco Laranja SplitC -->
-        <div class="relative hidden sm:block w-full max-w-md">
-          <input
-            id="searchInput"
-            type="text"
-            oninput="renderCatalog()"
-            placeholder="Pesquisar cursos (ex: SQL, Excel, Handoff, Comunicação...)"
-            class="w-full rounded-full bg-[#f7f7f7] border border-[#e5e5e5] pl-10 pr-4 py-2 text-xs text-[#242424] placeholder-[#525252] focus:outline-none focus:border-[#f87f06] focus:bg-white focus:ring-2 focus:ring-[#fee5cd] transition"
-          />
-          <svg class="w-4 h-4 text-[#525252] absolute left-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Navegação Direita -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="forum.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            <path d="M8 11h8"></path>
-            <path d="M8 15h5"></path>
-          </svg>
-          <span>Fórum</span>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Ranking
         </a>
-
-        <a href="admin.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 6V10M18 8H14M6 13L8 15M8 15L10 17M8 15L10 13M8 15L6 17M18 16.5H14M18 13.5H14M10 8H6M5 21.5H19C20.1046 21.5 21.5 20.1046 21.5 19V5C21.5 3.89543 20.1046 2.5 19 2.5H5C3.89543 2.5 2.5 3.89543 2.5 5V19C2.5 20.1046 3.89543 21.5 5 21.5Z"></path>
-          </svg>
-          <span>Admin</span>
+        <a href="forum.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Fórum
         </a>
-
-        <a href="profile.html" class="text-xs font-semibold text-[#3b3b3b] hover:text-[#f87f06] px-3 py-2 rounded-lg hover:bg-[#fff7f0] transition flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-[#f87f06]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="6"></circle>
-            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-          </svg>
+        <a href="cadastrar-curso.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Cadastrar Curso
+        </a>
+        <a href="admin.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition whitespace-nowrap">
+          Admin
+        </a>
+        <a href="profile.html" class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium text-[#242424] hover:text-[#f87f06] hover:bg-[#fff7f0]/60 transition flex items-center gap-1.5 whitespace-nowrap">
           <span>Meus Broches</span>
           <span id="navBadgeCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fee5cd] text-[#9b5108]">2</span>
         </a>
+      </nav>
 
-        <a href="profile.html" class="flex items-center gap-2 border border-[#e5e5e5] hover:border-[#f87f06] bg-white px-2.5 py-1.5 rounded-full transition">
-          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white">
+      <!-- Perfil do Colaborador à Direita -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="profile.html" class="flex items-center gap-2.5 border border-[#e5e5e5] hover:border-[#f87f06] bg-white pl-1.5 pr-3.5 py-1.5 rounded-full shadow-2xs transition">
+          <div id="navAvatar" class="w-7 h-7 rounded-full bg-[#f87f06] flex items-center justify-center text-xs font-bold text-white overflow-hidden">
             VC
           </div>
-          <span id="navUserName" class="hidden md:inline text-xs font-semibold text-[#190d01] pr-1">Vinícius Colaborador</span>
+          <span id="navUserName" class="hidden sm:inline text-xs font-semibold text-[#190d01]">Vinícius Colaborador</span>
         </a>
       </div>
     </div>
@@ -470,7 +451,6 @@
       <div class="flex items-center gap-4">
         <a href="forum.html" class="hover:text-[#f87f06] font-semibold transition">Fórum de Discussões</a>
         <a href="profile.html" class="hover:text-[#f87f06] font-semibold transition">Meu Perfil & Broches</a>
-        <a href="login.html" class="hover:text-[#f87f06] font-semibold transition">Login Institucional</a>
       </div>
     </div>
   </footer>
@@ -958,7 +938,8 @@
 
     function renderCatalog() {
       const state = getAppState();
-      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const searchEl = document.getElementById('searchInput');
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const container = document.getElementById('catalogContainer');
       const countEl = document.getElementById('filterResultCount');
       const clearBtn = document.getElementById('clearFiltersBtn');
